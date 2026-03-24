@@ -314,15 +314,24 @@ public class Item
     }
 
     /// <summary>
-    /// Gets or sets the item's <see cref="ItemTierFlags"/>.
+    /// Gets or sets the item's <see cref="ItemFlags"/>.
     /// <para>
     /// Flags are not saved and are discarded when the item is dropped.
     /// </para>
     /// </summary>
-    public ItemTierFlags TierFlags
+    public ItemFlags TierFlags
     {
-        get => Base.TierFlags;
-        set => Base.TierFlags = value;
+        get => Base.Flags;
+        set => Base.Flags = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the item's rarity.
+    /// </summary>
+    public ItemRarity Rarity
+    {
+        get => Base.Rarity;
+        set => Base.Rarity = value;
     }
 
     /// <summary>

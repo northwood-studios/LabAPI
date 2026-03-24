@@ -1,4 +1,5 @@
 ﻿using CommandSystem;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using PlayerRoles;
 using PlayerStatsSystem;

@@ -2,6 +2,7 @@
 using CommandSystem;
 using CustomPlayerEffects;
 using InventorySystem.Configs;
+using InventorySystem.Items;
 using LabApi.Features.Permissions;
 using LabApi.Features.Permissions.Providers;
 using Mirror;

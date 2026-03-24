@@ -1,4 +1,5 @@
-﻿using LabApi.Events.Arguments.Interfaces;
+﻿using InventorySystem.Items;
+using LabApi.Events.Arguments.Interfaces;
 using LabApi.Features.Wrappers;
 using System;
 using BaseAmmoPickup = InventorySystem.Items.Firearms.Ammo.AmmoPickup;

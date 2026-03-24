@@ -1,5 +1,6 @@
 ﻿using System;
 using CommandSystem;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 
 namespace CommandsPlugin.Commands.Fun;
