@@ -384,9 +384,14 @@ public class Pickup
     public ItemCategory Category => InventoryItemLoader.AvailableItems.TryGetValue(Type, out var itemBase) ? itemBase.Category : ItemCategory.None;
 
     /// <summary>
-    /// Gets the pickup's <see cref="ItemTierFlags"/>.
+    /// Gets the pickup's <see cref="ItemFlags"/>.
     /// </summary>
-    public ItemTierFlags Tier => InventoryItemLoader.AvailableItems.TryGetValue(Type, out var itemBase) ? itemBase.TierFlags : ItemTierFlags.Common;
+    public ItemFlags Tier => InventoryItemLoader.AvailableItems.TryGetValue(Type, out var itemBase) ? itemBase.Flags : ItemFlags.None;
+
+    /// <summary>
+    /// Gets the item's <see cref="ItemRarity"/>.
+    /// </summary>
+    public ItemRarity Rarity => InventoryItemLoader.AvailableItems.TryGetValue(Type, out var itemBase) ? itemBase.Rarity : ItemRarity.Common;
 
     /// <summary>
     /// Gets the <see cref="Wrappers.Room"/> at the pickup's current position.

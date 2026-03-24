@@ -1,4 +1,5 @@
 ﻿using InventorySystem;
+using InventorySystem.Items;
 using InventorySystem.Items.MicroHID.Modules;
 using LabApi.Features.Console;
 using System.Collections.Generic;
@@ -92,6 +93,7 @@ public class MicroHIDPickup : Pickup
         {
             return EnergyManagerModule.GetEnergy(Serial);
         }
+
         set
         {
             if (!InventoryItemLoader.TryGetItem(ItemType.MicroHID, out InventorySystem.Items.MicroHID.MicroHIDItem item))

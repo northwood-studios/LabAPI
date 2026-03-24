@@ -1,4 +1,5 @@
-﻿using MapGeneration.Distributors;
+﻿using InventorySystem.Items;
+using MapGeneration.Distributors;
 using NorthwoodLib.Pools;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

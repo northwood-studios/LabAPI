@@ -1,6 +1,7 @@
 ﻿using Footprinting;
 using InventorySystem;
 using InventorySystem.Items;
+using InventorySystem.Items.Identifiers;
 using InventorySystem.Items.Pickups;
 using InventorySystem.Items.ThrowableProjectiles;
 using LabApi.Features.Wrappers;
