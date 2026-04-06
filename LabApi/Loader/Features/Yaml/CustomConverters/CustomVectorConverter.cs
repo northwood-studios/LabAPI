@@ -25,7 +25,7 @@ public class CustomVectorConverter : IYamlTypeConverter
         int idx = 0;
         try
         {
-            while (!parser.TryConsume(out MappingEnd _))
+            while (!parser.TryConsume<MappingEnd>(out _))
             {
                 if (!parser.TryReadMapping(out string key, out string val))
                 {
@@ -69,7 +69,7 @@ public class CustomVectorConverter : IYamlTypeConverter
     }
 
     /// <inheritdoc/>
-    public void WriteYaml(IEmitter emitter, object? value, Type _)
+    public void WriteYaml(IEmitter emitter, object? value, Type type)
     {
         emitter.Emit(new MappingStart(AnchorName.Empty, TagName.Empty, isImplicit: true, MappingStyle.Block));
         switch (value)

@@ -146,7 +146,8 @@ public static class EventManager
     /// <returns>The formated error message.</returns>
     public static string FormatErrorMessage(Delegate eventHandler, Exception exception)
     {
-        if (eventHandler.Target == null) // Static methods
+        // Static methods
+        if (eventHandler.Target == null)
         {
             return $"'{exception.GetType().Name}' occurred while invoking '{eventHandler.Method.Name}' on '{eventHandler.Method.DeclaringType}': '{exception.Message}', stack trace:\n{exception.StackTrace}";
         }

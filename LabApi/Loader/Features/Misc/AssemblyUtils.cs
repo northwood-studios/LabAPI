@@ -78,6 +78,7 @@ public static class AssemblyUtils
     public static IEnumerable<string> GetMissingDependencies(Assembly assembly)
     {
         HashSet<string> loadedAssemblies = GetLoadedAssemblies().ToHashSet();
+
         // Using the same format, we will get the missing dependencies.
         return assembly.GetReferencedAssemblies().Select(FormatAssemblyName).Where(name => !loadedAssemblies.Contains(name));
     }
@@ -131,6 +132,7 @@ public static class AssemblyUtils
         {
             dataStream.CopyTo(file);
         }
+
         LoadAssemblyIfMissing(path);
     }
 

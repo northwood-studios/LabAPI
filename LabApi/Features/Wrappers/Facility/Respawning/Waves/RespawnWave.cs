@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using PlayerRoles;
+﻿using PlayerRoles;
 using Respawning;
-using Respawning.Config;
 using Respawning.Waves;
 using Respawning.Waves.Generic;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace LabApi.Features.Wrappers;
 

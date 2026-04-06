@@ -32,7 +32,12 @@ public static class YamlMappingExtensions
         key = string.Empty;
         value = string.Empty;
 
-        if (!parser.TryConsume(out Scalar keyScalar) || !parser.TryConsume(out Scalar valueScalar))
+        if (!parser.TryConsume<Scalar>(out Scalar? keyScalar) || !parser.TryConsume<Scalar>(out Scalar? valueScalar))
+        {
+            return false;
+        }
+
+        if (keyScalar == null || valueScalar == null)
         {
             return false;
         }

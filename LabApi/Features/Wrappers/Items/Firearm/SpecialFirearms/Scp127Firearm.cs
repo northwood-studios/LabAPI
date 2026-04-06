@@ -44,7 +44,13 @@ public class Scp127Firearm : FirearmItem
 
             foreach (uint netId in friendNetIds)
             {
-                yield return Player.Get(netId);
+                Player? player = Player.Get(netId);
+                if (player == null)
+                {
+                    continue;
+                }
+
+                yield return player;
             }
         }
     }

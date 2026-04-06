@@ -248,12 +248,12 @@ internal class MyCustomEventsHandler : CustomEventsHandler
 
     public override void OnPlayerFlippingCoin(PlayerFlippingCoinEventArgs ev)
     {
-        Logger.Info($"{nameof(OnPlayerFlippingCoin)} triggered by {ev.Player.UserId}. Item Serial {ev.Item.Serial}");
+        Logger.Info($"{nameof(OnPlayerFlippingCoin)} triggered by {ev.Player.UserId}. Item Serial {ev.CoinItem.Serial}");
     }
 
     public override void OnPlayerFlippedCoin(PlayerFlippedCoinEventArgs ev)
     {
-        Logger.Info($"{nameof(OnPlayerFlippedCoin)} triggered by {ev.Player.UserId}. Item Serial {ev.Item.Serial}");
+        Logger.Info($"{nameof(OnPlayerFlippedCoin)} triggered by {ev.Player.UserId}. Item Serial {ev.CoinItem.Serial}");
     }
 
     public override void OnPlayerGroupChanging(PlayerGroupChangingEventArgs ev)

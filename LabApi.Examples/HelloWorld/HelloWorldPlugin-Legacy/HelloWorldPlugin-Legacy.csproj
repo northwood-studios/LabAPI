@@ -3,6 +3,7 @@
     <PropertyGroup>
         <TargetFramework>net48</TargetFramework>
         <OutputType>Library</OutputType>
+        <PlatformTarget>x64</PlatformTarget>
 
         <LangVersion>12.0</LangVersion>
         <Platforms>AnyCPU</Platforms>

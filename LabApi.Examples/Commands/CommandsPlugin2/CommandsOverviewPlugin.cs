@@ -20,7 +20,7 @@ namespace CommandsPlugin2
         /// <summary>
         /// Singleton reference to this plugin class.
         /// </summary>
-        public static CommandsOverviewPlugin Singleton { get; private set; }
+        public static CommandsOverviewPlugin Singleton { get; private set; } = default!;
 
         public override string Name => "Commands Example Plugin";
 
@@ -35,13 +35,11 @@ namespace CommandsPlugin2
         /// <summary>
         /// Events handler object.
         /// </summary>
-        public GravityEventHandler EventsHandler { get; private set; }
+        public GravityEventHandler EventsHandler { get; private set; } = new();
 
         public override void Enable()
         {
             Singleton = this;
-
-            EventsHandler = new GravityEventHandler();
 
             CustomHandlersManager.RegisterEventsHandler(EventsHandler);
         }

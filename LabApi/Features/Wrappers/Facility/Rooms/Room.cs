@@ -324,7 +324,7 @@ public class Room
                 return _adjacentRooms;
             }
 
-            List<Room> rooms = [.. ConnectedRooms.Select(Get)];
+            List<Room> rooms = [.. ConnectedRooms.Where(static room => room != null).Select(static room => Get(room)!)];
 
             // Check if the room has elevator
             Elevator? target = null;

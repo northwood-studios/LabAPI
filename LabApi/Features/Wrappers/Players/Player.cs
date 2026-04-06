@@ -1,4 +1,4 @@
-﻿using CentralAuth;
+using CentralAuth;
 using CommandSystem;
 using CustomPlayerEffects;
 using Footprinting;
@@ -76,6 +76,12 @@ public class Player
     /// The host player is not counted as an NPC.
     /// </remarks>
     public static IEnumerable<Player> NpcList => List.Where(static x => x.IsNpc);
+
+    /// <summary>
+    /// A reference to all <see cref="Player"/> instance that are real players and are authenticated.
+    /// </summary>
+    public static IEnumerable<Player> AuthenticatedList => List.Where(static x => x.IsPlayer && x.IsReady);
+
 
     /// <summary>
     /// A reference to all <see cref="Player"/> instance that are real players but are not authenticated yet.
@@ -358,7 +364,7 @@ public class Player
             return false;
         }
 
-        if (UserIdCache.TryGetValue(userId!, out player) && player.IsOnline)
+        if (UserIdCache.TryGetValue(userId!, out player) && !player.IsDestroyed)
         {
             return true;
         }
@@ -1238,7 +1244,16 @@ public class Player
     /// </summary>
     public Quaternion Rotation
     {
-        get => GameObject.transform.rotation;
+        get
+        {
+            if (GameObject == null)
+            {
+                return Quaternion.identity;
+            }
+
+            return GameObject.transform.rotation;
+        }
+
         set => ReferenceHub.TryOverrideRotation(value.eulerAngles);
     }
 
