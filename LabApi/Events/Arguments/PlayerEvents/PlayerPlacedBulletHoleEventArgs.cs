@@ -1,11 +1,10 @@
 ﻿using Decals;
+using LabApi.Events.Arguments.Interfaces;
 using LabApi.Features.Wrappers;
 using System;
 using UnityEngine;
 
 namespace LabApi.Events.Arguments.PlayerEvents;
-
-using Interfaces;
 
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.PlayerEvents.PlacedBulletHole"/> event.

@@ -298,7 +298,7 @@ public static class Warhead
     /// </summary>
     private static void OnWaitingForPlayers()
     {
-        BaseOutsidePanel = UnityEngine.Object.FindObjectOfType<AlphaWarheadOutsitePanel>();
+        BaseOutsidePanel = UnityEngine.Object.FindFirstObjectByType<AlphaWarheadOutsitePanel>();
 
         StartScenarios = BaseController!.StartScenarios.Select((x, i) => new DetonationScenario(x, (byte)i, WarheadScenarioType.Start)).ToArray();
         ResumeScenarios = BaseController.ResumeScenarios.Select((x, i) => new DetonationScenario(x, (byte)i, WarheadScenarioType.Resume)).ToArray();
@@ -347,6 +347,7 @@ public static class Warhead
         internal DetonationScenario(AlphaWarheadController.DetonationScenario detonationScenario, byte id, WarheadScenarioType type)
         {
             TimeToDetonate = detonationScenario.TimeToDetonate;
+
             // TODO: Remove the cast on 2.0.0 and change additional time to float
             AdditionalTime = (int)detonationScenario.AdditionalTime;
             Type = type;

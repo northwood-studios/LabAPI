@@ -205,7 +205,8 @@ public class Generator : Structure
 
         Room? room = Room.Get(Base.ParentRoom);
 
-        if (room == null) // Room is null after round restart, try find it by iterating over the existing dictionary
+        // Room is null after round restart, try find it by iterating over the existing dictionary
+        if (room == null)
         {
             Room? potentialRoom = null;
             foreach (var kvp in GeneratorsByRoom)

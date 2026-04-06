@@ -13,16 +13,6 @@ namespace LabApi.Features.Wrappers;
 public class Window
 {
     /// <summary>
-    /// Initializes the <see cref="Window"/> wrapper by subscribing to <see cref="BreakableWindow"/> events.
-    /// </summary>
-    [InitializeWrapper]
-    internal static void Initialize()
-    {
-        BreakableWindow.OnAdded += OnAdded;
-        BreakableWindow.OnDestroyed += OnRemoved;
-    }
-
-    /// <summary>
     /// Contains all the cached structures, accessible through their <see cref="BreakableWindow"/>.
     /// </summary>
     public static Dictionary<BreakableWindow, Window> Dictionary { get; } = [];
@@ -33,6 +23,68 @@ public class Window
     public static IReadOnlyCollection<Window> List => Dictionary.Values;
 
     /// <summary>
+    /// Gets the structure wrapper from the <see cref="Dictionary"/> or creates a new one if it doesn't exist and the provided <see cref="BreakableWindow"/> was not <see langword="null"/>.
+    /// </summary>
+    /// <param name="breakableWindow">The <see cref="Base"/> of the window.</param>
+    /// <returns>The requested structure or <see langword="null"/>.</returns>
+    [return: NotNullIfNotNull(nameof(breakableWindow))]
+    public static Window? Get(BreakableWindow? breakableWindow)
+    {
+        if (breakableWindow == null)
+        {
+            return null;
+        }
+
+        return Dictionary.TryGetValue(breakableWindow, out Window structure) ? structure : new Window(breakableWindow);
+    }
+
+    /// <summary>
+    /// Tries to get the window wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="breakableWindow">The <see cref="Base"/> of the window.</param>
+    /// <param name="window">The requested window.</param>
+    /// <returns><see langword="true"/> of the structure exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BreakableWindow? breakableWindow, [NotNullWhen(true)] out Window? window)
+    {
+        window = Get(breakableWindow);
+        return window != null;
+    }
+
+    /// <summary>
+    /// Initializes the <see cref="Window"/> wrapper by subscribing to <see cref="BreakableWindow"/> events.
+    /// </summary>
+    [InitializeWrapper]
+    internal static void Initialize()
+    {
+        BreakableWindow.OnAdded += OnAdded;
+        BreakableWindow.OnDestroyed += OnRemoved;
+    }
+
+    /// <summary>
+    /// Private method to handle the creation of new windows in the server.
+    /// </summary>
+    /// <param name="structure">The <see cref="BreakableWindow"/> that was created.</param>
+    private static void OnAdded(BreakableWindow structure)
+    {
+        if (!Dictionary.ContainsKey(structure))
+        {
+            _ = new Window(structure);
+        }
+    }
+
+    /// <summary>
+    /// Private method to handle the removal of windows from the server.
+    /// </summary>
+    /// <param name="spawnableStructure">The <see cref="BreakableWindow"/> that was removed.</param>
+    private static void OnRemoved(BreakableWindow spawnableStructure)
+    {
+        if (Dictionary.TryGetValue(spawnableStructure, out Window structure))
+        {
+            structure.OnRemove();
+        }
+    }
+
+    /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
     /// <param name="breakableWindow">The base <see cref="BreakableWindow"/> object.</param>
@@ -41,15 +93,9 @@ public class Window
         Base = breakableWindow;
 
         if (CanCache)
+        {
             Dictionary.Add(breakableWindow, this);
-    }
-
-    /// <summary>
-    /// An internal method to remove itself from the cache when the base object is destroyed.
-    /// </summary>
-    internal virtual void OnRemove()
-    {
-        Dictionary.Remove(Base);
+        }
     }
 
     /// <summary>
@@ -66,11 +112,6 @@ public class Window
     /// Gets the structure's <see cref="UnityEngine.Transform"/>.
     /// </summary>
     public Transform Transform => Base.transform;
-
-    /// <summary>
-    /// Whether to cache the wrapper.
-    /// </summary>
-    protected internal bool CanCache => !IsDestroyed && Base.isActiveAndEnabled;
 
     /// <summary>
     /// Gets whether the window gameobject was destroyed.
@@ -110,6 +151,11 @@ public class Window
         get => Transform.rotation;
     }
 
+    /// <summary>
+    /// Gets whether this instance can be cached.
+    /// </summary>
+    protected internal bool CanCache => !IsDestroyed && Base.isActiveAndEnabled;
+
     /// <inheritdoc />
     public override string ToString()
     {
@@ -117,48 +163,10 @@ public class Window
     }
 
     /// <summary>
-    /// Gets the structure wrapper from the <see cref="Dictionary"/> or creates a new one if it doesn't exist and the provided <see cref="BreakableWindow"/> was not <see langword="null"/>.
+    /// An internal method to remove itself from the cache when the base object is destroyed.
     /// </summary>
-    /// <param name="breakableWindow">The <see cref="Base"/> of the window.</param>
-    /// <returns>The requested structure or <see langword="null"/>.</returns>
-    [return: NotNullIfNotNull(nameof(breakableWindow))]
-    public static Window? Get(BreakableWindow? breakableWindow)
+    internal virtual void OnRemove()
     {
-        if (breakableWindow == null)
-            return null;
-
-        return Dictionary.TryGetValue(breakableWindow, out Window structure) ? structure : new Window(breakableWindow);
-    }
-
-    /// <summary>
-    /// Tries to get the window wrapper from the <see cref="Dictionary"/>.
-    /// </summary>
-    /// <param name="breakableWindow">The <see cref="Base"/> of the window.</param>
-    /// <param name="window">The requested window.</param>
-    /// <returns><see langword="true"/> of the structure exists, otherwise <see langword="false"/>.</returns>
-    public static bool TryGet(BreakableWindow? breakableWindow, [NotNullWhen(true)] out Window? window)
-    {
-        window = Get(breakableWindow);
-        return window != null;
-    }
-
-    /// <summary>
-    /// Private method to handle the creation of new windows in the server.
-    /// </summary>
-    /// <param name="structure">The <see cref="BreakableWindow"/> that was created.</param>
-    private static void OnAdded(BreakableWindow structure)
-    {
-        if (!Dictionary.ContainsKey(structure))
-            _ = new Window(structure);
-    }
-
-    /// <summary>
-    /// Private method to handle the removal of windows from the server.
-    /// </summary>
-    /// <param name="spawnableStructure">The <see cref="BreakableWindow"/> that was removed.</param>
-    private static void OnRemoved(BreakableWindow spawnableStructure)
-    {
-        if (Dictionary.TryGetValue(spawnableStructure, out Window structure))
-            structure.OnRemove();
+        Dictionary.Remove(Base);
     }
 }

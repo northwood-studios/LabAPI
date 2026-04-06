@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
-using PlayerRoles;
-using System.Diagnostics.CodeAnalysis;
-using InventorySystem;
+﻿using InventorySystem;
 using InventorySystem.Configs;
+using PlayerRoles;
 using PlayerRoles.FirstPersonControl;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
 namespace LabApi.Features.Extensions;
