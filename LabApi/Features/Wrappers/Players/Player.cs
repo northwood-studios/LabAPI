@@ -1536,6 +1536,22 @@ public class Player
     }
 
     /// <summary>
+    /// Throws the specified <see cref="ItemBase"/> from the player's inventory.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <param name="shouldThrow"><see langword="true"/> if the item should be thrown with velocity (as if the "Throw Item" key was pressed), <see langword="false"/> if it should simply fall to the ground (as if it was dropped from the inventory with the right mouse button).</param>
+    public void ThrowItem(Item item, bool shouldThrow = true)
+        => Inventory.ServerDropItem(item.Serial, shouldThrow);
+
+    /// <summary>
+    /// Throws the item with the specified serial from the player's inventory.
+    /// </summary>
+    /// <param name="serial">The serial of the item.</param>
+    /// <param name="shouldThrow"><see langword="true"/> if the item should be thrown with velocity (as if the "Throw Item" key was pressed), <see langword="false"/> if it should simply fall to the ground (as if it was dropped from the inventory with the right mouse button).</param>
+    public void ThrowItem(ushort serial, bool shouldThrow = true)
+        => Inventory.ServerDropItem(serial, shouldThrow);
+
+    /// <summary>
     /// Sets the ammo amount of a specific ammo type.
     /// </summary>
     /// <param name="item">The type of ammo.</param>
