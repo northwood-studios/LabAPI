@@ -82,7 +82,6 @@ public class Player
     /// </summary>
     public static IEnumerable<Player> AuthenticatedList => List.Where(static x => x.IsPlayer && x.IsReady);
 
-
     /// <summary>
     /// A reference to all <see cref="Player"/> instance that are real players but are not authenticated yet.
     /// </summary>
