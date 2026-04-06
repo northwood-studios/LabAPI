@@ -6,7 +6,7 @@ namespace LabApi.Features.Wrappers;
 
 /// <summary>
 /// Adapter for handling the base game <see cref="Scp914ItemProcessor"/>.
-/// Used when <see cref="Scp914.GetItemProcessor(ItemType)"/> is used on a <see cref="ItemType"/> which is using a base game item processor.
+/// Used when <see cref="Scp914.GetItemProcessor(InventorySystem.Items.ItemType)"/> is used on a <see cref="InventorySystem.Items.ItemType"/> which is using a base game item processor.
 /// </summary>
 public class BaseGameItemProcessor : IScp914ItemProcessor
 {
