@@ -7,7 +7,7 @@ namespace LabApi.Events.Arguments.Scp173Events;
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.Scp173Events.Snapped"/> event.
 /// </summary>
-public class Scp173SnappedEventArgs : EventArgs, IPlayerEvent, ITargetEvent
+public class Scp173SnappedEventArgs : EventArgs, IPlayerEvent, ITargetEvent, IAttackerPlayerEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Scp173SnappedEventArgs"/> class.
@@ -29,4 +29,7 @@ public class Scp173SnappedEventArgs : EventArgs, IPlayerEvent, ITargetEvent
     /// Gets the player that has been snapped.
     /// </summary>
     public Player Target { get; }
+
+    /// <inheritdoc />
+    public Player? Attacker => Player;
 }

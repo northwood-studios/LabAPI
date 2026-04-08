@@ -7,7 +7,7 @@ namespace LabApi.Events.Arguments.Scp049Events;
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.Scp049Events.Attacked"/> event.
 /// </summary>
-public class Scp049AttackedEventArgs : EventArgs, IPlayerEvent, ITargetEvent
+public class Scp049AttackedEventArgs : EventArgs, IPlayerEvent, ITargetEvent, IAttackerPlayerEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Scp049AttackedEventArgs"/> class.
@@ -33,6 +33,9 @@ public class Scp049AttackedEventArgs : EventArgs, IPlayerEvent, ITargetEvent
     /// The player that SCP-049 has attacked.
     /// </summary>
     public Player Target { get; }
+
+    /// <inheritdoc />
+    public Player? Attacker => Player;
 
     /// <summary>
     /// Gets whether the attack was an instant kill.

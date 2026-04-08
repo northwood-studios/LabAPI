@@ -7,7 +7,7 @@ namespace LabApi.Events.Arguments.Scp106Events;
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.Scp106Events.TeleportingPlayer"/> event.
 /// </summary>
-public class Scp106TeleportingPlayerEvent : EventArgs, IPlayerEvent, ITargetEvent, ICancellableEvent
+public class Scp106TeleportingPlayerEvent : EventArgs, IPlayerEvent, ITargetEvent, IAttackerPlayerEvent, ICancellableEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Scp106TeleportingPlayerEvent"/> class.
@@ -30,6 +30,9 @@ public class Scp106TeleportingPlayerEvent : EventArgs, IPlayerEvent, ITargetEven
     /// Gets the player that is being teleported.
     /// </summary>
     public Player Target { get; }
+
+    /// <inheritdoc />
+    public Player? Attacker => Player;
 
     /// <inheritdoc />
     public bool IsAllowed { get; set; }

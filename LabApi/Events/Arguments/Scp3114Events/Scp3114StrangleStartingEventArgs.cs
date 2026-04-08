@@ -7,7 +7,7 @@ namespace LabApi.Events.Arguments.Scp3114Events;
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.Scp3114Events.StrangleStarting"/> events.
 /// </summary>
-public class Scp3114StrangleStartingEventArgs : EventArgs, IPlayerEvent, ITargetEvent, ICancellableEvent
+public class Scp3114StrangleStartingEventArgs : EventArgs, IPlayerEvent, ITargetEvent, IAttackerPlayerEvent, ICancellableEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Scp3114StrangleStartingEventArgs"/> class.
@@ -30,6 +30,9 @@ public class Scp3114StrangleStartingEventArgs : EventArgs, IPlayerEvent, ITarget
     /// The strangle target.
     /// </summary>
     public Player Target { get; }
+
+    /// <inheritdoc />
+    public Player? Attacker => Player;
 
     /// <inheritdoc />
     public bool IsAllowed { get; set; }

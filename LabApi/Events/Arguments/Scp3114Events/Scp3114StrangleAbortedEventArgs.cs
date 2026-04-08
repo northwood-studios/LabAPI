@@ -7,7 +7,7 @@ namespace LabApi.Events.Arguments.Scp3114Events;
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.Scp3114Events.StrangleAborted"/> events.
 /// </summary>
-public class Scp3114StrangleAbortedEventArgs : EventArgs, IPlayerEvent, ITargetEvent
+public class Scp3114StrangleAbortedEventArgs : EventArgs, IPlayerEvent, ITargetEvent, IAttackerPlayerEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Scp3114StrangleAbortedEventArgs"/> class.
@@ -29,4 +29,7 @@ public class Scp3114StrangleAbortedEventArgs : EventArgs, IPlayerEvent, ITargetE
     /// The strangle target.
     /// </summary>
     public Player Target { get; }
+
+    /// <inheritdoc />
+    public Player? Attacker => Player;
 }
