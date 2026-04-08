@@ -7,7 +7,7 @@ namespace LabApi.Events.Arguments.Scp173Events;
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.Scp173Events.Snapping"/> event.
 /// </summary>
-public class Scp173SnappingEventArgs : EventArgs, IPlayerEvent, ITargetEvent
+public class Scp173SnappingEventArgs : EventArgs, IPlayerEvent, ITargetEvent, IAttackerPlayerEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Scp173SnappingEventArgs"/> class.
@@ -30,6 +30,9 @@ public class Scp173SnappingEventArgs : EventArgs, IPlayerEvent, ITargetEvent
     /// Gets or sets the player to snap.
     /// </summary>
     public Player Target { get; set; }
+
+    /// <inheritdoc />
+    public Player? Attacker => Player;
 
     /// <summary>
     /// Gets or sets whether the SCP-173 player can snap the target.<para/>

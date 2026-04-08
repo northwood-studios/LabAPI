@@ -7,7 +7,7 @@ namespace LabApi.Events.Arguments.Scp939Events;
 /// <summary>
 /// Represents the event arguments for when SCP-939 is attacking a player.
 /// </summary>
-public class Scp939AttackingEventArgs : EventArgs, IPlayerEvent, ITargetEvent, ICancellableEvent
+public class Scp939AttackingEventArgs : EventArgs, IPlayerEvent, ITargetEvent, IAttackerPlayerEvent, ICancellableEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Scp939AttackingEventArgs"/> class.
@@ -32,6 +32,9 @@ public class Scp939AttackingEventArgs : EventArgs, IPlayerEvent, ITargetEvent, I
     /// The SCP-939 player instance.
     /// </summary>
     public Player Player { get; }
+
+    /// <inheritdoc />
+    public Player? Attacker => Player;
 
     /// <summary>
     /// The damage dealt.

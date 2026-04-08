@@ -8,7 +8,7 @@ namespace LabApi.Events.Arguments.PlayerEvents;
 /// <summary>
 /// Represents the arguments for the <see cref="Handlers.PlayerEvents.PlacingBlood"/> event.
 /// </summary>
-public class PlayerPlacingBloodEventArgs : EventArgs, IPlayerEvent, ICancellableEvent
+public class PlayerPlacingBloodEventArgs : EventArgs, IPlayerEvent, IAttackerPlayerEvent, ICancellableEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PlayerPlacingBloodEventArgs"/> class.
