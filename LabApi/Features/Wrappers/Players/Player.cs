@@ -493,7 +493,9 @@ public class Player
     /// <returns>The created player wrapper.</returns>
     private static Player CreatePlayerWrapper(ReferenceHub referenceHub)
     {
-        Player player = new(referenceHub);
+        Player player = referenceHub.IsDummy
+            ? new Dummy(referenceHub)
+            : new Player(referenceHub);
 
         if (referenceHub.isLocalPlayer)
         {
@@ -561,7 +563,7 @@ public class Player
     /// <param name="referenceHub">The reference hub of the player.</param>
     internal Player(ReferenceHub referenceHub)
     {
-        Dictionary.Add(referenceHub, this);
+        Dictionary.TryAdd(referenceHub, this);
 
         ReferenceHub = referenceHub;
         CustomDataStoreManager.AddPlayer(this);
@@ -858,6 +860,40 @@ public class Player
         set
         {
             FpcGravityController.ServerSetGravity(ReferenceHub, value);
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whenever the noclip is active.
+    /// </summary>
+    public bool IsNoclipActive
+    {
+        get
+        {
+            if (ReferenceHub.roleManager.CurrentRole is not IFpcRole fpcRole)
+            {
+                return false;
+            }
+
+            return fpcRole.FpcModule.Noclip.IsActive;
+        }
+
+        set
+        {
+            if (ReferenceHub.roleManager.CurrentRole is not IFpcRole fpcRole)
+            {
+                return;
+            }
+
+            fpcRole.FpcModule.Noclip.IsActive = value;
+            if (value)
+            {
+                FpcNoclip.PermitPlayer(ReferenceHub);
+            }
+            else
+            {
+                FpcNoclip.UnpermitPlayer(ReferenceHub);
+            }
         }
     }
 
