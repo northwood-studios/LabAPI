@@ -1,7 +1,6 @@
 ﻿using Interactables.Interobjects.DoorUtils;
 using InventorySystem.Items;
 using InventorySystem.Items.Pickups;
-using NorthwoodLib.Pools;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -158,22 +157,18 @@ public class LockerChamber
     /// <summary>
     /// Gets all <see cref="Pickup"/> instances currently in the chamber.
     /// </summary>
-    /// <returns>The result set of all <see cref="Pickup"/> instances.</returns>
-    public HashSet<Pickup> GetAllItems()
+    /// <returns>An <see cref="IEnumerable{T}"/> containing every <see cref="Pickup"/> in this chamber.</returns>
+    public IEnumerable<Pickup> GetAllItems()
     {
-        HashSet<Pickup> items = HashSetPool<Pickup>.Shared.Rent();
         foreach (ItemPickupBase pickupBase in Base.Content.ToArray())
         {
             if (pickupBase == null)
             {
-                Base.Content.Remove(pickupBase);
                 continue;
             }
 
-            items.Add(Pickup.Get(pickupBase));
+            yield return Pickup.Get(pickupBase);
         }
-
-        return items;
     }
 
     /// <summary>

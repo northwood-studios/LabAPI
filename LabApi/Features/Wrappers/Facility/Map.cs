@@ -1,5 +1,4 @@
 ﻿using MapGeneration;
-using MapGeneration.Distributors;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -404,7 +403,7 @@ public static class Map
     /// <param name="zones">The zones to turn off the lights.</param>
     public static void TurnOffLights(IEnumerable<FacilityZone> zones)
     {
-        IEnumerable<FacilityZone> facilityZones = zones as FacilityZone[] ?? zones.ToArray();
+        ICollection<FacilityZone> facilityZones = zones as ICollection<FacilityZone> ?? [.. zones];
 
         // TODO: use zone wrapper.
         foreach (LightsController lc in LightsController.List)

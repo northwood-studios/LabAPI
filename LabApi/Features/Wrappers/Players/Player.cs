@@ -14,7 +14,6 @@ using LabApi.Features.Stores;
 using MapGeneration;
 using Mirror;
 using Mirror.LiteNetLib4Mirror;
-using NorthwoodLib.Pools;
 using PlayerRoles;
 using PlayerRoles.FirstPersonControl;
 using PlayerRoles.FirstPersonControl.NetworkMessages;
@@ -187,14 +186,10 @@ public class Player
     /// Gets a list of players from a list of reference hubs.
     /// </summary>
     /// <param name="referenceHubs">The reference hubs of the players.</param>
-    /// <returns>A list of players.</returns>
-    public static List<Player> Get(IEnumerable<ReferenceHub> referenceHubs)
+    /// <returns>A collection of players.</returns>
+    public static IEnumerable<Player> Get(IEnumerable<ReferenceHub> referenceHubs)
     {
-        // We rent a list from the pool to avoid unnecessary allocations.
-        // We don't care if the developer forgets to return the list to the pool
-        // as at least it will be more efficient than always allocating a new list.
-        List<Player> list = ListPool<Player>.Shared.Rent();
-        return GetNonAlloc(referenceHubs, list);
+        return referenceHubs.Select(Get)!;
     }
 
     /// <summary>
@@ -458,13 +453,11 @@ public class Player
     /// Tries to get players by name by seeing if their name starts with the input.
     /// </summary>
     /// <param name="input">The input to search for.</param>
-    /// <param name="players">The output players if found.</param>
+    /// <param name="players">The players that were found.</param>
     /// <returns>True if the players are found, false otherwise.</returns>
     public static bool TryGetPlayersByName(string input, out List<Player> players)
     {
-        players = GetNonAlloc(
-            ReferenceHub.AllHubs.Where(x => x.nicknameSync.Network_myNickSync.StartsWith(input, StringComparison.OrdinalIgnoreCase)),
-            ListPool<Player>.Shared.Rent());
+        players = Get(ReferenceHub.AllHubs.Where(x => x.nicknameSync.Network_myNickSync.StartsWith(input, StringComparison.OrdinalIgnoreCase))).ToList();
 
         return players.Count > 0;
     }
@@ -939,22 +932,13 @@ public class Player
     }
 
     /// <summary>
-    /// Gets a pooled list of players who are currently spectating this player.
+    /// Gets a collection of players who are currently spectating this player.
     /// </summary>
-    public List<Player> CurrentSpectators
+    public IEnumerable<Player> CurrentSpectators
     {
         get
         {
-            List<Player> list = ListPool<Player>.Shared.Rent();
-            foreach (Player player in List)
-            {
-                if (ReferenceHub.IsSpectatedBy(player.ReferenceHub))
-                {
-                    list.Add(player);
-                }
-            }
-
-            return list;
+            return List.Where(player => ReferenceHub.IsSpectatedBy(player.ReferenceHub));
         }
     }
 
@@ -1573,16 +1557,13 @@ public class Player
     /// <summary>
     /// Drops all items from the player's inventory.
     /// </summary>
-    /// <returns>The pooled list of dropped items. Please return when your done with it.</returns>
-    public List<Pickup> DropAllItems()
+    /// <returns>The collection of dropped items.</returns>
+    public IEnumerable<Pickup> DropAllItems()
     {
-        List<Pickup> items = ListPool<Pickup>.Shared.Rent();
         foreach (Item item in Items.ToArray())
         {
-            items.Add(DropItem(item));
+            yield return DropItem(item);
         }
-
-        return items;
     }
 
     /// <summary>
@@ -1627,17 +1608,16 @@ public class Player
     /// <summary>
     /// Drops all ammo from the player's inventory.
     /// </summary>
-    /// <returns>The list of dropped ammo.</returns>
-    public List<AmmoPickup> DropAllAmmo()
+    /// <returns>The collection of dropped ammo.</returns>
+    public IEnumerable<AmmoPickup> DropAllAmmo()
     {
-        List<AmmoPickup> ammo = ListPool<AmmoPickup>.Shared.Rent();
-
-        foreach (KeyValuePair<ItemType, ushort> pair in Ammo.ToDictionary(e => e.Key, e => e.Value))
+        foreach (KeyValuePair<ItemType, ushort> pair in Ammo.ToArray())
         {
-            ammo.AddRange(DropAmmo(pair.Key, pair.Value));
+            foreach (AmmoPickup ammo in DropAmmo(pair.Key, pair.Value))
+            {
+                yield return ammo;
+            }
         }
-
-        return ammo;
     }
 
     /// <summary>

@@ -115,8 +115,8 @@ public class ExperimentalWeaponLocker : Locker
     /// <summary>
     /// Gets all <see cref="Pickup"/> instances currently in the experimental weapon locker.
     /// </summary>
-    /// <returns>The result set of all <see cref="Pickup"/> instances.</returns>
-    public HashSet<Pickup> GetAllItems() => Chamber.GetAllItems();
+    /// <returns>An <see cref="IEnumerable{T}"/> containing all <see cref="Pickup"/> instances.</returns>
+    public IEnumerable<Pickup> GetAllItems() => Chamber.GetAllItems();
 
     /// <summary>
     /// Removes all <see cref="Pickup"/> instances from the experimental weapon locker.
