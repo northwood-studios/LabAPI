@@ -115,8 +115,8 @@ public class PedestalLocker : Locker
     /// <summary>
     /// Gets all <see cref="Pickup"/> instances currently in the pedestal.
     /// </summary>
-    /// <returns>The result set of all <see cref="Pickup"/> instances.</returns>
-    public HashSet<Pickup> GetAllItems() => Chamber.GetAllItems();
+    /// <returns>An <see cref="IEnumerable{T}"/> containing every <see cref="Pickup"/> in this pedestal.</returns>
+    public IEnumerable<Pickup> GetAllItems() => Chamber.GetAllItems();
 
     /// <summary>
     /// Removes all <see cref="Pickup"/> instances from the pedestal.

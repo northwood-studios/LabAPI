@@ -389,20 +389,17 @@ public static class Server
     /// <summary>
     /// Gets all banned players.
     /// </summary>
-    /// <returns>A pooled list of all banned players.</returns>
+    /// <returns>A list of all banned players.</returns>
     public static List<BanDetails> GetAllBannedPlayers()
     {
-        List<BanDetails> bans = ListPool<BanDetails>.Shared.Rent();
-        bans.AddRange(GetBans(BanType.UserId));
-        bans.AddRange(GetBans(BanType.IP));
-        return bans;
+        return [.. GetBans(BanType.UserId), .. GetBans(BanType.IP)];
     }
 
     /// <summary>
     /// Gets all banned players by ban type.
     /// </summary>
     /// <param name="banType">The type of ban.</param>
-    /// <returns>A pooled list of specified ban types.</returns>
+    /// <returns>A list of specified ban types.</returns>
     public static List<BanDetails> GetAllBannedPlayers(BanType banType) => GetBans(banType);
 
     #endregion

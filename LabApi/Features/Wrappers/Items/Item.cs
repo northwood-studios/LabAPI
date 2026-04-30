@@ -5,7 +5,7 @@ using InventorySystem.Items.Armor;
 using InventorySystem.Items.Coin;
 using InventorySystem.Items.Firearms;
 using InventorySystem.Items.Usables;
-using NorthwoodLib.Pools;
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -102,27 +102,23 @@ public class Item
     }
 
     /// <summary>
-    /// Gets a pooled list of items having the same <see cref="ItemType"/>.
+    /// Gets a collection of items having the same <see cref="ItemType"/>.
     /// </summary>
     /// <param name="type">Target type.</param>
-    /// <returns>A List of items.</returns>
-    public static List<Item> GetAll(ItemType type)
+    /// <returns>An <see cref="IEnumerable{T}"/> containing every <see cref="Item"/> of the given type.</returns>
+    public static IEnumerable<Item> GetAll(ItemType type)
     {
-        List<Item> list = ListPool<Item>.Shared.Rent();
-        list.AddRange(List.Where(n => n.Type == type));
-        return list;
+        return List.Where(n => n.Type == type);
     }
 
     /// <summary>
-    /// Gets a pooled list of items having the same <see cref="ItemCategory"/>.
+    /// Gets a collection of items having the same <see cref="ItemCategory"/>.
     /// </summary>
     /// <param name="category">Target category.</param>
-    /// <returns>A List of items.</returns>
-    public static List<Item> GetAll(ItemCategory category)
+    /// <returns>An <see cref="IEnumerable{T}"/> containing every <see cref="Item"/> of the given category.</returns>
+    public static IEnumerable<Item> GetAll(ItemCategory category)
     {
-        List<Item> list = ListPool<Item>.Shared.Rent();
-        list.AddRange(List.Where(n => n.Category == category));
-        return list;
+        return List.Where(n => n.Category == category);
     }
 
     /// <summary>

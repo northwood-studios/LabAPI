@@ -1,5 +1,4 @@
 ﻿using LabApi.Loader.Features.Paths;
-using NorthwoodLib.Pools;
 using System.Collections.Generic;
 
 namespace LabApi.Features.Wrappers;
@@ -77,7 +76,6 @@ public static class ReservedSlots
         ReservedSlot.Users.Remove(userId);
         FileManager.WriteToFile(lines, FilePath, true);
 
-        ListPool<string>.Shared.Return(lines);
         return result > 0;
     }
 
