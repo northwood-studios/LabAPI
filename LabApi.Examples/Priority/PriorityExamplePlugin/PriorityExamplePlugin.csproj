@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net48</TargetFramework>
+        <OutputType>Library</OutputType>
+	<PlatformTarget>x64</PlatformTarget>
+
+        <LangVersion>12.0</LangVersion>
+        <Nullable>enable</Nullable>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+        <AssemblyName>PriorityExamplePlugin</AssemblyName>
+        <RootNamespace>PriorityExamplePlugin</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp" HintPath="$(SL_REFERENCES)\Assembly-CSharp.dll" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\LabApi\LabApi.csproj" />
+    </ItemGroup>
+</Project>

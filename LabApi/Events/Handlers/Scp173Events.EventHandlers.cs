@@ -10,70 +10,70 @@ public static partial class Scp173Events
     /// <summary>
     /// Gets called when the breakneck speed of SCP-173 is changing.
     /// </summary>
-    public static event LabEventHandler<Scp173BreakneckSpeedChangingEventArgs>? BreakneckSpeedChanging;
+    public static LabEvent<Scp173BreakneckSpeedChangingEventArgs> BreakneckSpeedChanging = new();
 
     /// <summary>
     /// Gets called when the breakneck speed of SCP-173 has changed.
     /// </summary>
-    public static event LabEventHandler<Scp173BreakneckSpeedChangedEventArgs>? BreakneckSpeedChanged;
+    public static LabEvent<Scp173BreakneckSpeedChangedEventArgs> BreakneckSpeedChanged = new();
 
     /// <summary>
     /// Gets called when a new observer is being added to SCP-173.
     /// </summary>
-    public static event LabEventHandler<Scp173AddingObserverEventArgs>? AddingObserver;
+    public static LabEvent<Scp173AddingObserverEventArgs> AddingObserver = new();
 
     /// <summary>
     /// Gets called when a new observer has been added to SCP-173.
     /// </summary>
-    public static event LabEventHandler<Scp173AddedObserverEventArgs>? AddedObserver;
+    public static LabEvent<Scp173AddedObserverEventArgs> AddedObserver = new();
 
     /// <summary>
     /// Gets called when an observer is being removed from SCP-173.
     /// </summary>
-    public static event LabEventHandler<Scp173RemovingObserverEventArgs>? RemovingObserver;
+    public static LabEvent<Scp173RemovingObserverEventArgs> RemovingObserver = new();
 
     /// <summary>
     /// Gets called when an observer has been removed from SCP-173.
     /// </summary>
-    public static event LabEventHandler<Scp173RemovedObserverEventArgs>? RemovedObserver;
+    public static LabEvent<Scp173RemovedObserverEventArgs> RemovedObserver = new();
 
     /// <summary>
     /// Gets called when SCP-173 is creating a tantrum.
     /// </summary>
-    public static event LabEventHandler<Scp173CreatingTantrumEventArgs>? CreatingTantrum;
+    public static LabEvent<Scp173CreatingTantrumEventArgs> CreatingTantrum = new();
 
     /// <summary>
     /// Gets called when SCP-173 has created a tantrum.
     /// </summary>
-    public static event LabEventHandler<Scp173CreatedTantrumEventArgs>? CreatedTantrum;
+    public static LabEvent<Scp173CreatedTantrumEventArgs> CreatedTantrum = new();
 
     /// <summary>
     /// Gets called when SCP-173 is playing a sound.
     /// </summary>
-    public static event LabEventHandler<Scp173PlayingSoundEventArgs>? PlayingSound;
+    public static LabEvent<Scp173PlayingSoundEventArgs> PlayingSound = new();
 
     /// <summary>
     /// Gets called when SCP-173 has played a sound.
     /// </summary>
-    public static event LabEventHandler<Scp173PlayedSoundEventArgs>? PlayedSound;
+    public static LabEvent<Scp173PlayedSoundEventArgs> PlayedSound = new();
 
     /// <summary>
     /// Gets called when SCP-173 is teleporting.
     /// </summary>
-    public static event LabEventHandler<Scp173TeleportingEventArgs>? Teleporting;
+    public static LabEvent<Scp173TeleportingEventArgs> Teleporting = new();
 
     /// <summary>
     /// Gets called when SCP-173 has teleported.
     /// </summary>
-    public static event LabEventHandler<Scp173TeleportedEventArgs>? Teleported;
+    public static LabEvent<Scp173TeleportedEventArgs> Teleported = new();
 
     /// <summary>
     /// Gets called when SCP-173 is attempting to snap a target.
     /// </summary>
-    public static event LabEventHandler<Scp173SnappingEventArgs>? Snapping;
+    public static LabEvent<Scp173SnappingEventArgs> Snapping = new();
 
     /// <summary>
     /// Gets called when SCP-173 has snapped a target.
     /// </summary>
-    public static event LabEventHandler<Scp173SnappedEventArgs>? Snapped;
+    public static LabEvent<Scp173SnappedEventArgs> Snapped = new();
 }

@@ -1,3 +1,4 @@
+using LabApi.Loader.Features.Plugins.Enums;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -30,13 +31,12 @@ public static partial class CustomHandlersManager
         where T : CustomEventsHandler
     {
         // We can simply iterate through the internal dictionary and remove the events.
-        foreach (KeyValuePair<EventInfo, Delegate> pair in handler.InternalEvents)
+        foreach (KeyValuePair<LabEvent, Delegate> pair in handler.InternalEvents)
         {
-            EventInfo eventInfo = pair.Key;
+            LabEvent labEvent = pair.Key;
             Delegate del = pair.Value;
 
-            // We simply remove the event from the handler.
-            eventInfo.RemoveEventHandler(null, del);
+            labEvent.Remove(del);
         }
 
         // And we clear the internal dictionary.
@@ -73,15 +73,41 @@ public static partial class CustomHandlersManager
             return;
         }
 
-        // We get the event from the event type.
-        EventInfo eventInfo = eventType.GetEvent(eventName);
+        // We get the field from the event type.
+        FieldInfo fieldInfo = eventType.GetField(eventName);
 
-        // Then we create a delegate from the method and subscribe it to the event.
-        Delegate del = Delegate.CreateDelegate(eventInfo.EventHandlerType, handler, method);
+        // We check if the field is a LabEvent, if not we quit.
+        object? labEventObject = fieldInfo.GetValue(null);
+        if (labEventObject is not LabEvent labEvent)
+        {
+            return;
+        }
+
+        // These are required for creating a delegate and the generic delegate too.
+        Delegate del;
+        Type[] genericArgument = fieldInfo.FieldType.GetGenericArguments();
+
+        // Check if the generic argument is empty, that means it is a normal handler.
+        if (genericArgument.Length == 0)
+        {
+            del = Delegate.CreateDelegate(typeof(LabEventHandler), handler, method);
+        }
+        else
+        {
+            // We get the generic and create a type for it.
+            Type argType = genericArgument[0];
+            Type eventHandlerType = typeof(LabEventHandler<>).MakeGenericType(argType);
+
+            // Then we create a generic delegate.
+            del = Delegate.CreateDelegate(eventHandlerType, handler, method);
+        }
+
+        // Get the priority then add the delegate.
+        LoadPriority priority = LabEvent.GetPriority(del);
+        labEvent.Add(del, priority);
 
         // We add the event and the delegate to the internal dictionary.
-        eventInfo.AddEventHandler(null, del);
-        handler.InternalEvents.Add(eventInfo, del);
+        handler.InternalEvents.Add(labEvent, del);
     }
 
     /// <summary>
