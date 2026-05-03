@@ -10,120 +10,120 @@ public static partial class Scp079Events
     /// <summary>
     /// Gets called when SCP-079 is blacking out a room.
     /// </summary>
-    public static event LabEventHandler<Scp079BlackingOutRoomEventsArgs>? BlackingOutRoom;
+    public static LabEvent<Scp079BlackingOutRoomEventsArgs> BlackingOutRoom = new();
 
     /// <summary>
     /// Gets called when SCP-079 has blacked out a room.
     /// </summary>
-    public static event LabEventHandler<Scp079BlackedOutRoomEventArgs>? BlackedOutRoom;
+    public static LabEvent<Scp079BlackedOutRoomEventArgs> BlackedOutRoom = new();
 
     /// <summary>
     /// Gets called when SCP-079 is blacking out a zone.
     /// </summary>
-    public static event LabEventHandler<Scp079BlackingOutZoneEventArgs>? BlackingOutZone;
+    public static LabEvent<Scp079BlackingOutZoneEventArgs> BlackingOutZone = new();
 
     /// <summary>
     /// Gets called when SCP-079 has blacked out a zone.
     /// </summary>
-    public static event LabEventHandler<Scp079BlackedOutZoneEventArgs>? BlackedOutZone;
+    public static LabEvent<Scp079BlackedOutZoneEventArgs> BlackedOutZone = new();
 
     /// <summary>
     /// Gets called when SCP-079 is changing a camera.
     /// </summary>
-    public static event LabEventHandler<Scp079ChangingCameraEventArgs>? ChangingCamera;
+    public static LabEvent<Scp079ChangingCameraEventArgs> ChangingCamera = new();
 
     /// <summary>
     /// Gets called when SCP-079 has changed a camera.
     /// </summary>
-    public static event LabEventHandler<Scp079ChangedCameraEventArgs>? ChangedCamera;
+    public static LabEvent<Scp079ChangedCameraEventArgs> ChangedCamera = new();
 
     /// <summary>
     /// Gets called when SCP-079 is cancelling a room lockdown.
     /// </summary>
-    public static event LabEventHandler<Scp079CancellingRoomLockdownEventArgs>? CancellingRoomLockdown;
+    public static LabEvent<Scp079CancellingRoomLockdownEventArgs> CancellingRoomLockdown = new();
 
     /// <summary>
     /// Gets called when SCP-079 has cancelled a room lockdown.
     /// </summary>
-    public static event LabEventHandler<Scp079CancelledRoomLockdownEventArgs>? CancelledRoomLockdown;
+    public static LabEvent<Scp079CancelledRoomLockdownEventArgs> CancelledRoomLockdown = new();
 
     /// <summary>
     /// Gets called when SCP-079 is gaining experience.
     /// </summary>
-    public static event LabEventHandler<Scp079GainingExperienceEventArgs>? GainingExperience;
+    public static LabEvent<Scp079GainingExperienceEventArgs> GainingExperience = new();
 
     /// <summary>
     /// Gets called when SCP-079 has gained experience.
     /// </summary>
-    public static event LabEventHandler<Scp079GainedExperienceEventArgs>? GainedExperience;
+    public static LabEvent<Scp079GainedExperienceEventArgs> GainedExperience = new();
 
     /// <summary>
     /// Gets called when SCP-079 is leveling up.
     /// </summary>
-    public static event LabEventHandler<Scp079LevelingUpEventArgs>? LevelingUp;
+    public static LabEvent<Scp079LevelingUpEventArgs> LevelingUp = new();
 
     /// <summary>
     /// Gets called when SCP-079 has leveled up.
     /// </summary>
-    public static event LabEventHandler<Scp079LeveledUpEventArgs>? LeveledUp;
+    public static LabEvent<Scp079LeveledUpEventArgs> LeveledUp = new();
 
     /// <summary>
     /// Gets called when SCP-079 is locking a door.
     /// </summary>
-    public static event LabEventHandler<Scp079LockingDoorEventArgs>? LockingDoor;
+    public static LabEvent<Scp079LockingDoorEventArgs> LockingDoor = new();
 
     /// <summary>
     /// Gets called when SCP-079 has locked a door.
     /// </summary>
-    public static event LabEventHandler<Scp079LockedDoorEventArgs>? LockedDoor;
+    public static LabEvent<Scp079LockedDoorEventArgs> LockedDoor = new();
 
     /// <summary>
     /// Gets called when SCP-079 is locking down a room.
     /// </summary>
-    public static event LabEventHandler<Scp079LockingDownRoomEventArgs>? LockingDownRoom;
+    public static LabEvent<Scp079LockingDownRoomEventArgs> LockingDownRoom = new();
 
     /// <summary>
     /// Gets called when SCP-079 has locked down a room.
     /// </summary>
-    public static event LabEventHandler<Scp079LockedDownRoomEventArgs>? LockedDownRoom;
+    public static LabEvent<Scp079LockedDownRoomEventArgs> LockedDownRoom = new();
 
     /// <summary>
     /// Gets called when SCP-079 is being recontained.
     /// </summary>
-    public static event LabEventHandler<Scp079RecontainingEventArgs>? Recontaining;
+    public static LabEvent<Scp079RecontainingEventArgs> Recontaining = new();
 
     /// <summary>
     /// Gets called when SCP-079 has been recontained.
     /// </summary>
-    public static event LabEventHandler<Scp079RecontainedEventArgs>? Recontained;
+    public static LabEvent<Scp079RecontainedEventArgs> Recontained = new();
 
     /// <summary>
     /// Gets called when SCP-079 is unlocking a door.
     /// </summary>
-    public static event LabEventHandler<Scp079UnlockingDoorEventArgs>? UnlockingDoor;
+    public static LabEvent<Scp079UnlockingDoorEventArgs> UnlockingDoor = new();
 
     /// <summary>
     /// Gets called when SCP-079 has unlocked a door.
     /// </summary>
-    public static event LabEventHandler<Scp079UnlockedDoorEventArgs>? UnlockedDoor;
+    public static LabEvent<Scp079UnlockedDoorEventArgs> UnlockedDoor = new();
 
     /// <summary>
     /// Gets called when SCP-079 is using a tesla.
     /// </summary>
-    public static event LabEventHandler<Scp079UsingTeslaEventArgs>? UsingTesla;
+    public static LabEvent<Scp079UsingTeslaEventArgs> UsingTesla = new();
 
     /// <summary>
     /// Gets called when SCP-079 has used a tesla.
     /// </summary>
-    public static event LabEventHandler<Scp079UsedTeslaEventArgs>? UsedTesla;
+    public static LabEvent<Scp079UsedTeslaEventArgs> UsedTesla = new();
 
     /// <summary>
     /// Gets called when SCP-079 is using ping ability.
     /// </summary>
-    public static event LabEventHandler<Scp079PingingEventArgs>? Pinging;
+    public static LabEvent<Scp079PingingEventArgs> Pinging = new();
 
     /// <summary>
     /// Gets called when SCP-079 used ping ability.
     /// </summary>
-    public static event LabEventHandler<Scp079PingedEventArgs>? Pinged;
+    public static LabEvent<Scp079PingedEventArgs> Pinged = new();
 }

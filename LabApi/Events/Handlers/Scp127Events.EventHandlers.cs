@@ -10,30 +10,30 @@ public static partial class Scp127Events
     /// <summary>
     /// Gets called when the SCP-127 is gaining experience.
     /// </summary>
-    public static event LabEventHandler<Scp127GainingExperienceEventArgs>? GainingExperience;
+    public static LabEvent<Scp127GainingExperienceEventArgs> GainingExperience = new();
 
     /// <summary>
     /// Gets called when the SCP-127 is gained experience.
     /// </summary>
-    public static event LabEventHandler<Scp127GainExperienceEventArgs>? GainExperience;
+    public static LabEvent<Scp127GainExperienceEventArgs> GainExperience = new();
 
     /// <summary>
     /// Gets called when the SCP-127 is levelling up.
     /// </summary>
-    public static event LabEventHandler<Scp127LevellingUpEventArgs>? LevellingUp;
+    public static LabEvent<Scp127LevellingUpEventArgs> LevellingUp = new();
 
     /// <summary>
     /// Gets called when the SCP-127 level up.
     /// </summary>
-    public static event LabEventHandler<Scp127LevelUpEventArgs>? LevelUp;
+    public static LabEvent<Scp127LevelUpEventArgs> LevelUp = new();
 
     /// <summary>
     /// Gets called when SCP-127 is about to play a voiceline.
     /// </summary>
-    public static event LabEventHandler<Scp127TalkingEventArgs>? Talking;
+    public static LabEvent<Scp127TalkingEventArgs> Talking = new();
 
     /// <summary>
     /// Gets called when SCP-127 played a voiceline.
     /// </summary>
-    public static event LabEventHandler<Scp127TalkedEventArgs>? Talked;
+    public static LabEvent<Scp127TalkedEventArgs> Talked = new();
 }

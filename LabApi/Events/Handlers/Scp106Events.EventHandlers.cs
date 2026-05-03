@@ -10,50 +10,50 @@ public static partial class Scp106Events
     /// <summary>
     /// Gets called when SCP-106 changes its stalk mode.
     /// </summary>
-    public static event LabEventHandler<Scp106ChangingStalkModeEventArgs>? ChangingStalkMode;
+    public static LabEvent<Scp106ChangingStalkModeEventArgs> ChangingStalkMode = new();
 
     /// <summary>
     /// Gets called when SCP-106 has changed its stalk mode.
     /// </summary>
-    public static event LabEventHandler<Scp106ChangedStalkModeEventArgs>? ChangedStalkMode;
+    public static LabEvent<Scp106ChangedStalkModeEventArgs> ChangedStalkMode = new();
 
     /// <summary>
     /// Gets called when SCP-106 is changing its vigor.
     /// </summary>
-    public static event LabEventHandler<Scp106ChangingVigorEventArgs>? ChangingVigor;
+    public static LabEvent<Scp106ChangingVigorEventArgs> ChangingVigor = new();
 
     /// <summary>
     /// Gets called when SCP-106 has changed its vigor.
     /// </summary>
-    public static event LabEventHandler<Scp106ChangedVigorEventArgs>? ChangedVigor;
+    public static LabEvent<Scp106ChangedVigorEventArgs> ChangedVigor = new();
 
     /// <summary>
     /// Gets called when SCP-106 uses the Hunter Atlas.
     /// </summary>
-    public static event LabEventHandler<Scp106UsedHunterAtlasEventArgs>? UsedHunterAtlas;
+    public static LabEvent<Scp106UsedHunterAtlasEventArgs> UsedHunterAtlas = new();
 
     /// <summary>
     /// Gets called when SCP-106 is using the Hunter Atlas.
     /// </summary>
-    public static event LabEventHandler<Scp106UsingHunterAtlasEventArgs>? UsingHunterAtlas;
+    public static LabEvent<Scp106UsingHunterAtlasEventArgs> UsingHunterAtlas = new();
 
     /// <summary>
     /// Gets called when SCP-106 is changing its submersion status.
     /// </summary>
-    public static event LabEventHandler<Scp106ChangingSubmersionStatusEventArgs>? ChangingSubmersionStatus;
+    public static LabEvent<Scp106ChangingSubmersionStatusEventArgs> ChangingSubmersionStatus = new();
 
     /// <summary>
     /// Gets called when SCP-106 has changed its submersion status.
     /// </summary>
-    public static event LabEventHandler<Scp106ChangedSubmersionStatusEventArgs>? ChangedSubmersionStatus;
+    public static LabEvent<Scp106ChangedSubmersionStatusEventArgs> ChangedSubmersionStatus = new();
 
     /// <summary>
     /// Gets called when SCP-106 is teleporting a player.
     /// </summary>
-    public static event LabEventHandler<Scp106TeleportingPlayerEvent>? TeleportingPlayer;
+    public static LabEvent<Scp106TeleportingPlayerEvent> TeleportingPlayer = new();
 
     /// <summary>
     /// Gets called when SCP-106 has teleported a player.
     /// </summary>
-    public static event LabEventHandler<Scp106TeleportedPlayerEvent>? TeleportedPlayer;
+    public static LabEvent<Scp106TeleportedPlayerEvent> TeleportedPlayer = new();
 }

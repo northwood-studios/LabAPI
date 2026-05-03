@@ -1,4 +1,5 @@
 using LabApi.Events.Arguments.ServerEvents;
+using System;
 
 namespace LabApi.Events.Handlers;
 
@@ -10,300 +11,300 @@ public static partial class ServerEvents
     /// <summary>
     /// Gets called when the server is loaded and waiting for players.
     /// </summary>
-    public static event LabEventHandler? WaitingForPlayers;
+    public static LabEvent WaitingForPlayers = new();
 
     /// <summary>
     /// Gets called when the round is restarted.
     /// </summary>
-    public static event LabEventHandler? RoundRestarted;
+    public static LabEvent RoundRestarted = new();
 
     /// <summary>
     /// Gets called when the server shuts down.
     /// </summary>
-    public static event LabEventHandler? Shutdown;
+    public static LabEvent Shutdown = new();
 
     /// <summary>
     /// Gets called when Deadman Sequence is activated.
     /// </summary>
-    public static event LabEventHandler? DeadmanSequenceActivated;
+    public static LabEvent DeadmanSequenceActivated = new();
 
     /// <summary>
     /// Gets called when Deadman Sequence is activating.
     /// </summary>
-    public static event LabEventHandler<DeadmanSequenceActivatingEventArgs>? DeadmanSequenceActivating;
+    public static LabEvent<DeadmanSequenceActivatingEventArgs> DeadmanSequenceActivating = new();
 
     /// <summary>
     /// Gets called when round end conditions are checked.
     /// </summary>
-    public static event LabEventHandler<RoundEndingConditionsCheckEventArgs>? RoundEndingConditionsCheck;
+    public static LabEvent<RoundEndingConditionsCheckEventArgs> RoundEndingConditionsCheck = new();
 
     /// <summary>
     /// Gets called when the round is ending.
     /// </summary>
-    public static event LabEventHandler<RoundEndingEventArgs>? RoundEnding;
+    public static LabEvent<RoundEndingEventArgs> RoundEnding = new();
 
     /// <summary>
     /// Gets called when the round has ended.
     /// </summary>
-    public static event LabEventHandler<RoundEndedEventArgs>? RoundEnded;
+    public static LabEvent<RoundEndedEventArgs> RoundEnded = new();
 
     /// <summary>
     /// Gets called when the round is starting.
     /// </summary>
-    public static event LabEventHandler<RoundStartingEventArgs>? RoundStarting;
+    public static LabEvent<RoundStartingEventArgs> RoundStarting = new();
 
     /// <summary>
     /// Gets called when the round has started.
     /// </summary>
-    public static event LabEventHandler? RoundStarted;
+    public static LabEvent RoundStarted = new();
 
     /// <summary>
     /// Gets called when the server is issuing a ban.
     /// </summary>
-    public static event LabEventHandler<BanIssuingEventArgs>? BanIssuing;
+    public static LabEvent<BanIssuingEventArgs> BanIssuing = new();
 
     /// <summary>
     /// Gets called when the server has issued a ban.
     /// </summary>
-    public static event LabEventHandler<BanIssuedEventArgs>? BanIssued;
+    public static LabEvent<BanIssuedEventArgs> BanIssued = new();
 
     /// <summary>
     /// Gets called when the server is revoking a ban.
     /// </summary>
-    public static event LabEventHandler<BanRevokingEventArgs>? BanRevoking;
+    public static LabEvent<BanRevokingEventArgs> BanRevoking = new();
 
     /// <summary>
     /// Gets called when the server has revoked a ban.
     /// </summary>
-    public static event LabEventHandler<BanRevokedEventArgs>? BanRevoked;
+    public static LabEvent<BanRevokedEventArgs> BanRevoked = new();
 
     /// <summary>
     /// Gets called when the server is updating a ban.
     /// </summary>
-    public static event LabEventHandler<BanUpdatingEventArgs>? BanUpdating;
+    public static LabEvent<BanUpdatingEventArgs> BanUpdating = new();
 
     /// <summary>
     /// Gets called when the server has updated a ban.
     /// </summary>
-    public static event LabEventHandler<BanUpdatedEventArgs>? BanUpdated;
+    public static LabEvent<BanUpdatedEventArgs> BanUpdated = new();
 
     /// <summary>
     /// Gets called when the server is executing a command.
     /// </summary>
-    public static event LabEventHandler<CommandExecutingEventArgs>? CommandExecuting;
+    public static LabEvent<CommandExecutingEventArgs> CommandExecuting = new();
 
     /// <summary>
     /// Gets called when the server has executed a command.
     /// </summary>
-    public static event LabEventHandler<CommandExecutedEventArgs>? CommandExecuted;
+    public static LabEvent<CommandExecutedEventArgs> CommandExecuted = new();
 
     /// <summary>
     /// Gets called when the server is queuing a C.A.S.S.I.E SCP termination announcement.
     /// </summary>
-    public static event LabEventHandler<CassieQueuingScpTerminationEventArgs>? CassieQueuingScpTermination;
+    public static LabEvent<CassieQueuingScpTerminationEventArgs> CassieQueuingScpTermination = new();
 
     /// <summary>
     /// Gets called when the server has queued a C.A.S.S.I.E SCP termination announcement.
     /// </summary>
-    public static event LabEventHandler<CassieQueuedScpTerminationEventArgs>? CassieQueuedScpTermination;
+    public static LabEvent<CassieQueuedScpTerminationEventArgs> CassieQueuedScpTermination = new();
 
     /// <summary>
     /// Gets called when the server is respawning a wave.
     /// </summary>
-    public static event LabEventHandler<WaveRespawningEventArgs>? WaveRespawning;
+    public static LabEvent<WaveRespawningEventArgs> WaveRespawning = new();
 
     /// <summary>
     /// Gets called when the server has respawned a wave.
     /// </summary>
-    public static event LabEventHandler<WaveRespawnedEventArgs>? WaveRespawned;
+    public static LabEvent<WaveRespawnedEventArgs> WaveRespawned = new();
 
     /// <summary>
     /// Gets called when the server is selecting a team for the wave.
     /// </summary>
-    public static event LabEventHandler<WaveTeamSelectingEventArgs>? WaveTeamSelecting;
+    public static LabEvent<WaveTeamSelectingEventArgs> WaveTeamSelecting = new();
 
     /// <summary>
     /// Gets called when the server has selected a team for the wave.
     /// </summary>
-    public static event LabEventHandler<WaveTeamSelectedEventArgs>? WaveTeamSelected;
+    public static LabEvent<WaveTeamSelectedEventArgs> WaveTeamSelected = new();
 
     /// <summary>
     /// Gets called when the server announced LCZ decontamination.
     /// </summary>
-    public static event LabEventHandler<LczDecontaminationAnnouncedEventArgs>? LczDecontaminationAnnounced;
+    public static LabEvent<LczDecontaminationAnnouncedEventArgs> LczDecontaminationAnnounced = new();
 
     /// <summary>
     /// Gets called when the server starts LCZ decontamination.
     /// </summary>
-    public static event LabEventHandler<LczDecontaminationStartingEventArgs>? LczDecontaminationStarting;
+    public static LabEvent<LczDecontaminationStartingEventArgs> LczDecontaminationStarting = new();
 
     /// <summary>
     /// Gets called when the server started LCZ decontamination.
     /// </summary>
-    public static event LabEventHandler? LczDecontaminationStarted;
+    public static LabEvent LczDecontaminationStarted = new();
 
     /// <summary>
     /// Gets called when the server starts generating map.
     /// </summary>
-    public static event LabEventHandler<MapGeneratingEventArgs>? MapGenerating;
+    public static LabEvent<MapGeneratingEventArgs> MapGenerating = new();
 
     /// <summary>
     /// Gets called when the server generated map.
     /// </summary>
-    public static event LabEventHandler<MapGeneratedEventArgs>? MapGenerated;
+    public static LabEvent<MapGeneratedEventArgs> MapGenerated = new();
 
     /// <summary>
     /// Gets called when the server has created a new pickup.
     /// </summary>
-    public static event LabEventHandler<PickupCreatedEventArgs>? PickupCreated;
+    public static LabEvent<PickupCreatedEventArgs> PickupCreated = new();
 
     /// <summary>
     /// Gets called when the server has destroyed a pickup.
     /// </summary>
-    public static event LabEventHandler<PickupDestroyedEventArgs>? PickupDestroyed;
+    public static LabEvent<PickupDestroyedEventArgs> PickupDestroyed = new();
 
     /// <summary>
     /// Gets called when the server is sending an Admin Chat message.
     /// </summary>
-    public static event LabEventHandler<SendingAdminChatEventArgs>? SendingAdminChat;
+    public static LabEvent<SendingAdminChatEventArgs> SendingAdminChat = new();
 
     /// <summary>
     /// Gets called when the server sent an Admin Chat message.
     /// </summary>
-    public static event LabEventHandler<SentAdminChatEventArgs>? SentAdminChat;
+    public static LabEvent<SentAdminChatEventArgs> SentAdminChat = new();
 
     /// <summary>
     /// Gets called when the server is spawning item on map.
     /// </summary>
-    public static event LabEventHandler<ItemSpawningEventArgs>? ItemSpawning;
+    public static LabEvent<ItemSpawningEventArgs> ItemSpawning = new();
 
     /// <summary>
     /// Gets called when the server spawned item on map.
     /// </summary>
-    public static event LabEventHandler<ItemSpawnedEventArgs>? ItemSpawned;
+    public static LabEvent<ItemSpawnedEventArgs> ItemSpawned = new();
 
     /// <summary>
     /// Gets called when the server starts playing C.A.S.S.I.E sentence.
     /// </summary>
-    public static event LabEventHandler<CassieAnnouncingEventArgs>? CassieAnnouncing;
+    public static LabEvent<CassieAnnouncingEventArgs> CassieAnnouncing = new();
 
     /// <summary>
     /// Gets called when the server played C.A.S.S.I.E sentence.
     /// </summary>
-    public static event LabEventHandler<CassieAnnouncedEventArgs>? CassieAnnounced;
+    public static LabEvent<CassieAnnouncedEventArgs> CassieAnnounced = new();
 
     /// <summary>
     /// Gets called when the server will explode projectile.
     /// </summary>
-    public static event LabEventHandler<ProjectileExplodingEventArgs>? ProjectileExploding;
+    public static LabEvent<ProjectileExplodingEventArgs> ProjectileExploding = new();
 
     /// <summary>
     /// Gets called when the server exploded projectile.
     /// </summary>
-    public static event LabEventHandler<ProjectileExplodedEventArgs>? ProjectileExploded;
+    public static LabEvent<ProjectileExplodedEventArgs> ProjectileExploded = new();
 
     /// <summary>
     /// Gets called when harmable explosion is spawning.
     /// </summary>
-    public static event LabEventHandler<ExplosionSpawningEventArgs>? ExplosionSpawning;
+    public static LabEvent<ExplosionSpawningEventArgs> ExplosionSpawning = new();
 
     /// <summary>
     /// Gets called when explosion has spawned.
     /// </summary>
-    public static event LabEventHandler<ExplosionSpawnedEventArgs>? ExplosionSpawned;
+    public static LabEvent<ExplosionSpawnedEventArgs> ExplosionSpawned = new();
 
     /// <summary>
     /// Gets called when the server will activate generator.
     /// </summary>
-    public static event LabEventHandler<GeneratorActivatingEventArgs>? GeneratorActivating;
+    public static LabEvent<GeneratorActivatingEventArgs> GeneratorActivating = new();
 
     /// <summary>
     /// Gets called when the server activated generator.
     /// </summary>
-    public static event LabEventHandler<GeneratorActivatedEventArgs>? GeneratorActivated;
+    public static LabEvent<GeneratorActivatedEventArgs> GeneratorActivated = new();
 
     /// <summary>
     /// Gets called when elevator's sequence has changed.
     /// </summary>
-    public static event LabEventHandler<ElevatorSequenceChangedEventArgs>? ElevatorSequenceChanged;
+    public static LabEvent<ElevatorSequenceChangedEventArgs> ElevatorSequenceChanged = new();
 
     /// <summary>
     /// Gets called when a faction's influence is changing.
     /// </summary>
-    public static event LabEventHandler<ModifyingFactionInfluenceEventArgs>? ModifyingFactionInfluence;
+    public static LabEvent<ModifyingFactionInfluenceEventArgs> ModifyingFactionInfluence = new();
 
     /// <summary>
     /// Gets called when a faction's influence has changed.
     /// </summary>
-    public static event LabEventHandler<ModifiedFactionInfluenceEventArgs>? ModifiedFactionInfluence;
+    public static LabEvent<ModifiedFactionInfluenceEventArgs> ModifiedFactionInfluence = new();
 
     /// <summary>
     /// Gets called when a faction is achieving a milestone.
     /// </summary>
-    public static event LabEventHandler<AchievingMilestoneEventArgs>? AchievingMilestone;
+    public static LabEvent<AchievingMilestoneEventArgs> AchievingMilestone = new();
 
     /// <summary>
     /// Gets called when a faction achieved a milestone.
     /// </summary>
-    public static event LabEventHandler<AchievedMilestoneEventArgs>? AchievedMilestone;
+    public static LabEvent<AchievedMilestoneEventArgs> AchievedMilestone = new();
 
     /// <summary>
     /// Gets called when a blast door changes state.
     /// </summary>
-    public static event LabEventHandler<BlastDoorChangingEventArgs>? BlastDoorChanging;
+    public static LabEvent<BlastDoorChangingEventArgs> BlastDoorChanging = new();
 
     /// <summary>
     /// Gets called when a blast door is changed state.
     /// </summary>
-    public static event LabEventHandler<BlastDoorChangedEventArgs>? BlastDoorChanged;
+    public static LabEvent<BlastDoorChangedEventArgs> BlastDoorChanged = new();
 
     /// <summary>
     /// Gets called when a room's light is changed.
     /// </summary>
-    public static event LabEventHandler<RoomLightChangedEventArgs>? RoomLightChanged;
+    public static LabEvent<RoomLightChangedEventArgs> RoomLightChanged = new();
 
     /// <summary>
     /// Gets called when a room's color is changed.
     /// </summary>
-    public static event LabEventHandler<RoomColorChangedEventArgs>? RoomColorChanged;
+    public static LabEvent<RoomColorChangedEventArgs> RoomColorChanged = new();
 
     /// <summary>
     /// Gets called when a door's lock state is changed.
     /// </summary>
-    public static event LabEventHandler<DoorLockChangedEventArgs>? DoorLockChanged;
+    public static LabEvent<DoorLockChangedEventArgs> DoorLockChanged = new();
 
     /// <summary>
     /// Gets called when a door is repairing.
     /// </summary>
-    public static event LabEventHandler<DoorRepairingEventArgs>? DoorRepairing;
+    public static LabEvent<DoorRepairingEventArgs> DoorRepairing = new();
 
     /// <summary>
     /// Gets called when a door is repaired.
     /// </summary>
-    public static event LabEventHandler<DoorRepairedEventArgs>? DoorRepaired;
+    public static LabEvent<DoorRepairedEventArgs> DoorRepaired = new();
 
     /// <summary>
     /// Gets called when a door is damaging.
     /// </summary>
-    public static event LabEventHandler<DoorDamagingEventArgs>? DoorDamaging;
+    public static LabEvent<DoorDamagingEventArgs> DoorDamaging = new();
 
     /// <summary>
     /// Gets called when a door is damaged.
     /// </summary>
-    public static event LabEventHandler<DoorDamagedEventArgs>? DoorDamaged;
+    public static LabEvent<DoorDamagedEventArgs> DoorDamaged = new();
 
     /// <summary>
     /// Gets called when a checkpoint door sequence is changing.
     /// </summary>
-    public static event LabEventHandler<CheckpointDoorSequenceChangingEventArgs>? CheckpointDoorSequenceChanging;
+    public static LabEvent<CheckpointDoorSequenceChangingEventArgs> CheckpointDoorSequenceChanging = new();
 
     /// <summary>
     /// Gets called when a checkpoint door sequence is changed.
     /// </summary>
-    public static event LabEventHandler<CheckpointDoorSequenceChangedEventArgs>? CheckpointDoorSequenceChanged;
+    public static LabEvent<CheckpointDoorSequenceChangedEventArgs>? CheckpointDoorSequenceChanged = new();
 
     /// <summary>
     /// Gets called when all the plugins are enabled.
     /// </summary>
-    public static event LabEventHandler? PluginsEnabled;
+    public static LabEvent PluginsEnabled = new();
 }

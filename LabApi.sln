@@ -32,6 +32,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		StyleCopAnalyzers.ruleset = StyleCopAnalyzers.ruleset
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Priority", "Priority", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PriorityExamplePlugin", "LabApi.Examples\Priority\PriorityExamplePlugin\PriorityExamplePlugin.csproj", "{6CC1BF83-67C8-976C-D3D5-FB8F8169488C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -70,6 +74,10 @@ Global
 		{295205EA-B4A2-42CF-8B91-7F9BF6909694}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{295205EA-B4A2-42CF-8B91-7F9BF6909694}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{295205EA-B4A2-42CF-8B91-7F9BF6909694}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CC1BF83-67C8-976C-D3D5-FB8F8169488C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CC1BF83-67C8-976C-D3D5-FB8F8169488C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CC1BF83-67C8-976C-D3D5-FB8F8169488C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CC1BF83-67C8-976C-D3D5-FB8F8169488C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -82,5 +90,10 @@ Global
 		{3BE1413D-1D59-4FA8-B860-F733FBC411C2} = {7E890945-2C1C-4026-9CEE-A95BA7C05BD0}
 		{DFDB27D3-70C9-44A6-B2D3-6D8D0716D6FC} = {3BE1413D-1D59-4FA8-B860-F733FBC411C2}
 		{295205EA-B4A2-42CF-8B91-7F9BF6909694} = {3BE1413D-1D59-4FA8-B860-F733FBC411C2}
+		{02EA681E-C7D8-13C7-8484-4AC65E1B71E8} = {7E890945-2C1C-4026-9CEE-A95BA7C05BD0}
+		{6CC1BF83-67C8-976C-D3D5-FB8F8169488C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3A0AB271-39DC-4823-9310-B99BC7375D19}
 	EndGlobalSection
 EndGlobal

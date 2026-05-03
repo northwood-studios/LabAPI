@@ -10,30 +10,30 @@ public static partial class WarheadEvents
     /// <summary>
     /// Gets called when the warhead countdown is starting.
     /// </summary>
-    public static event LabEventHandler<WarheadStartingEventArgs>? Starting;
+    public static LabEvent<WarheadStartingEventArgs> Starting = new();
 
     /// <summary>
     /// Gets called when the warhead countdown has started.
     /// </summary>
-    public static event LabEventHandler<WarheadStartedEventArgs>? Started;
+    public static LabEvent<WarheadStartedEventArgs> Started = new();
 
     /// <summary>
     /// Gets called when the warhead countdown is stopping.
     /// </summary>
-    public static event LabEventHandler<WarheadStoppingEventArgs>? Stopping;
+    public static LabEvent<WarheadStoppingEventArgs> Stopping = new();
 
     /// <summary>
     /// Gets called when the warhead countdown has stopped.
     /// </summary>
-    public static event LabEventHandler<WarheadStoppedEventArgs>? Stopped;
+    public static LabEvent<WarheadStoppedEventArgs> Stopped = new();
 
     /// <summary>
     /// Gets called when the warhead is being detonated.
     /// </summary>
-    public static event LabEventHandler<WarheadDetonatingEventArgs>? Detonating;
+    public static LabEvent<WarheadDetonatingEventArgs> Detonating = new();
 
     /// <summary>
     /// Gets called when the warhead has been detonated.
     /// </summary>
-    public static event LabEventHandler<WarheadDetonatedEventArgs>? Detonated;
+    public static LabEvent<WarheadDetonatedEventArgs> Detonated = new();
 }

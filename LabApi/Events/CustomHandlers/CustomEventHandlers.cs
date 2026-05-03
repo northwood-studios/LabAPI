@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 
 namespace LabApi.Events.CustomHandlers;
 
@@ -12,5 +11,5 @@ public abstract partial class CustomEventsHandler
     /// <summary>
     /// Internal dictionary to store the registered events and their delegates.
     /// </summary>
-    internal Dictionary<EventInfo, Delegate> InternalEvents { get; } = [];
+    internal Dictionary<LabEvent, Delegate> InternalEvents { get; } = [];
 }

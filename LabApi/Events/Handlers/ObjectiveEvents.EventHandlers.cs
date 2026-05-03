@@ -14,7 +14,7 @@ public static partial class ObjectiveEvents
     /// <remarks>
     /// This event is called <b>after</b> the very specific objective event has been triggered.
     /// </remarks>
-    public static event LabEventHandler<ObjectiveCompletingBaseEventArgs>? Completing;
+    public static LabEvent<ObjectiveCompletingBaseEventArgs> Completing = new();
 
     /// <summary>
     /// Gets called when <b>any</b> objective has been completed.<br/>
@@ -23,55 +23,55 @@ public static partial class ObjectiveEvents
     /// <remarks>
     /// This event is called <b>after</b> the very specific objective event has been triggered.
     /// </remarks>
-    public static event LabEventHandler<ObjectiveCompletedBaseEventArgs>? Completed;
+    public static LabEvent<ObjectiveCompletedBaseEventArgs> Completed = new();
 
     /// <summary>
     /// Gets called when the enemy kill objective is being completed.
     /// </summary>
-    public static event LabEventHandler<EnemyKillingObjectiveEventArgs>? KillingEnemyCompleting;
+    public static LabEvent<EnemyKillingObjectiveEventArgs> KillingEnemyCompleting = new();
 
     /// <summary>
     /// Gets called when the enemy kill objective has been completed.
     /// </summary>
-    public static event LabEventHandler<EnemyKilledObjectiveEventArgs>? KilledEnemyCompleted;
+    public static LabEvent<EnemyKilledObjectiveEventArgs> KilledEnemyCompleted = new();
 
     /// <summary>
     /// Gets called when the player escape objective is being completed.
     /// </summary>
-    public static event LabEventHandler<EscapingObjectiveEventArgs>? EscapingCompleting;
+    public static LabEvent<EscapingObjectiveEventArgs> EscapingCompleting = new();
 
     /// <summary>
     /// Gets called when the player escape objective has been completed.
     /// </summary>
-    public static event LabEventHandler<EscapedObjectiveEventArgs>? EscapedCompleted;
+    public static LabEvent<EscapedObjectiveEventArgs> EscapedCompleted = new();
 
     /// <summary>
     /// Gets called when the generator activated objective is being completed.
     /// </summary>
-    public static event LabEventHandler<GeneratorActivatingObjectiveEventArgs>? ActivatingGeneratorCompleting;
+    public static LabEvent<GeneratorActivatingObjectiveEventArgs> ActivatingGeneratorCompleting = new();
 
     /// <summary>
     /// Gets called when the generator activated objective has been completed.
     /// </summary>
-    public static event LabEventHandler<GeneratorActivatedObjectiveEventArgs>? ActivatedGeneratorCompleted;
+    public static LabEvent<GeneratorActivatedObjectiveEventArgs> ActivatedGeneratorCompleted = new();
 
     /// <summary>
     /// Gets called when the scp damage objective is being completed.
     /// </summary>
-    public static event LabEventHandler<ScpDamagingObjectiveEventArgs>? DamagingScpCompleting;
+    public static LabEvent<ScpDamagingObjectiveEventArgs> DamagingScpCompleting = new();
 
     /// <summary>
     /// Gets called when the scp damage objective has been completed.
     /// </summary>
-    public static event LabEventHandler<ScpDamagedObjectiveEventArgs>? DamagedScpCompleted;
+    public static LabEvent<ScpDamagedObjectiveEventArgs> DamagedScpCompleted = new();
 
     /// <summary>
     /// Gets called when the scp item pickup objective is being completed.
     /// </summary>
-    public static event LabEventHandler<ScpItemPickingObjectiveEventArgs>? PickingScpItemCompleting;
+    public static LabEvent<ScpItemPickingObjectiveEventArgs> PickingScpItemCompleting = new();
 
     /// <summary>
     /// Gets called when the scp item pickup objective has been completed.
     /// </summary>
-    public static event LabEventHandler<ScpItemPickedObjectiveEventArgs>? PickedScpItemCompleted;
+    public static LabEvent<ScpItemPickedObjectiveEventArgs> PickedScpItemCompleted = new();
 }

@@ -12,31 +12,23 @@ namespace LabApi.SourceGenerators;
 [Generator]
 public class EventSourceGenerator : IIncrementalGenerator
 {
-    private static readonly DiagnosticDescriptor NonNullableEventHandlerRule = new (
-        id: "EVT001",
-        title: "Event handler should be nullable",
-        messageFormat: "The event handler '{0}' should be declared as nullable",
-        category: "Usage",
-        DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        IncrementalValuesProvider<(EventFieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName, Diagnostic? diagnostic)> eventFieldsProvider =
-            context.SyntaxProvider.CreateSyntaxProvider(predicate: (s, _) => IsEventField(s), transform: (ctx, _) => GetEventField(ctx)).Where(t => t != null)
+        IncrementalValuesProvider<(FieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName)> eventFieldsProvider =
+            context.SyntaxProvider.CreateSyntaxProvider(predicate: (s, _) => IsField(s), transform: (ctx, _) => GetField(ctx)).Where(t => t != null)
                 .Select((t, _) => t!.Value);
 
         context.RegisterSourceOutput(context.CompilationProvider.Combine(eventFieldsProvider.Collect()), (ctx, t) => GenerateCode(ctx, t.Right));
     }
 
-    private static bool IsEventField(SyntaxNode syntaxNode)
+    private static bool IsField(SyntaxNode syntaxNode)
     {
-        return syntaxNode is EventFieldDeclarationSyntax;
+        return syntaxNode is FieldDeclarationSyntax;
     }
 
-    private static (EventFieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName, Diagnostic? diagnostic)? GetEventField(GeneratorSyntaxContext context)
+    private static (FieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName)? GetField(GeneratorSyntaxContext context)
     {
-        if (context.Node is not EventFieldDeclarationSyntax fieldDeclaration)
+        if (context.Node is not FieldDeclarationSyntax fieldDeclaration)
             return null;
 
         VariableDeclaratorSyntax? variable = fieldDeclaration.Declaration.Variables.FirstOrDefault();
@@ -55,32 +47,20 @@ public class EventSourceGenerator : IIncrementalGenerator
         string className = classDeclaration.Identifier.Text;
 
         string? eventArgsType = null;
-        Diagnostic? diagnostic = null;
 
-        if (fieldDeclaration.Declaration.Type is NullableTypeSyntax {ElementType: GenericNameSyntax genericName})
+        if (fieldDeclaration.Declaration.Type is GenericNameSyntax genericName)
             eventArgsType = genericName.TypeArgumentList.Arguments.FirstOrDefault()?.ToString();
-        else if (fieldDeclaration.Declaration.Type is GenericNameSyntax)
-        {
-            // Create diagnostic if the event handler is not nullable
-            diagnostic = Diagnostic.Create(NonNullableEventHandlerRule, fieldDeclaration.GetLocation(), variable.Identifier.Text);
-            return (fieldDeclaration, className, eventArgsType, variable.Identifier.Text, diagnostic);
-        }
 
         string eventName = variable.Identifier.Text;
 
-        return (fieldDeclaration, className, eventArgsType, eventName, diagnostic);
+        return (fieldDeclaration, className, eventArgsType, eventName);
     }
 
     private static void GenerateCode(SourceProductionContext context,
-        ImmutableArray<(EventFieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName, Diagnostic? diagnostic)> eventFields)
+        ImmutableArray<(FieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName)> eventFields)
     {
-        foreach ((EventFieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName, Diagnostic? diagnostic) eventField in eventFields)
-        {
-            if (eventField.diagnostic != null)
-                context.ReportDiagnostic(eventField.diagnostic);
-        }
-        List<IGrouping<string, (EventFieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName, Diagnostic?)>> eventGroups =
-            eventFields.Where(e => e.diagnostic == null).GroupBy(e => e.eventClass).ToList();
+        List<IGrouping<string, (FieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName)>> eventGroups =
+            eventFields.GroupBy(e => e.eventClass).ToList();
 
         StringBuilder registerEventsBuilder = new ();
         registerEventsBuilder.AppendLine("using System;");
@@ -93,13 +73,14 @@ public class EventSourceGenerator : IIncrementalGenerator
         registerEventsBuilder.AppendLine("    static partial void RegisterEvents<T>(T handler, Type handlerType) where T : CustomEventsHandler");
         registerEventsBuilder.AppendLine("    {");
 
-        foreach (IGrouping<string, (EventFieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName, Diagnostic?)> group in eventGroups)
+        foreach (IGrouping<string, (FieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName)> group in eventGroups)
         {
             string eventType = group.Key;
             string trimmedEventType = eventType.Replace("Events", "");
 
             StringBuilder invokeEventsBuilder = new ();
             invokeEventsBuilder.AppendLine("using System;");
+            invokeEventsBuilder.AppendLine("using System.Collections.Generic;");
             invokeEventsBuilder.AppendLine($"using {Core.EventArgumentsNamespace}.{eventType};");
             invokeEventsBuilder.AppendLine();
             invokeEventsBuilder.AppendLine($"namespace {Core.EventHandlerNamespace};");
@@ -120,7 +101,7 @@ public class EventSourceGenerator : IIncrementalGenerator
             customEventHandlerBuilder.AppendLine("{");
 
             bool isFirstMethod = true;
-            foreach ((EventFieldDeclarationSyntax syntax, _, string? eventArgsType, string eventName, _) in group)
+            foreach ((FieldDeclarationSyntax syntax, _, string? eventArgsType, string eventName) in group)
             {
                 bool isObsolete = TryGetObsoleteAttribute(syntax, out string? obsoleteSyntax);
                 
@@ -160,7 +141,7 @@ public class EventSourceGenerator : IIncrementalGenerator
                         customEventHandlerBuilder.Append("    ").AppendLine(obsoleteSyntax);
                     }
                     
-                    invokeEventsBuilder.AppendLine($"    public static void On{eventName}({eventArgsType} {Core.EventArgsName}) => {eventName}.InvokeEvent({Core.EventArgsName});");
+                    invokeEventsBuilder.AppendLine($"    public static void On{eventName}({eventArgsType} {Core.EventArgsName}) => {eventName}.Invoke({Core.EventArgsName});");
 
                     customEventHandlerBuilder.AppendLine($"    public virtual void On{trimmedEventType}{eventName}({eventArgsType} {Core.EventArgsName}) {{ }}");
                 }
@@ -173,7 +154,7 @@ public class EventSourceGenerator : IIncrementalGenerator
                         customEventHandlerBuilder.Append("    ").AppendLine(obsoleteSyntax);
                     }
                     
-                    invokeEventsBuilder.AppendLine($"    public static void On{eventName}() => {eventName}.InvokeEvent();");
+                    invokeEventsBuilder.AppendLine($"    public static void On{eventName}() => {eventName}.Invoke();");
 
                     customEventHandlerBuilder.AppendLine($"    public virtual void On{trimmedEventType}{eventName}() {{ }}");
                 }

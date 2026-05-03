@@ -10,70 +10,70 @@ public static partial class Scp096Events
     /// <summary>
     /// Gets called when SCP-096 is getting a target added.
     /// </summary>
-    public static event LabEventHandler<Scp096AddingTargetEventArgs>? AddingTarget;
+    public static LabEvent<Scp096AddingTargetEventArgs> AddingTarget = new();
 
     /// <summary>
     /// Gets called when SCP-096 has got a target added.
     /// </summary>
-    public static event LabEventHandler<Scp096AddedTargetEventArgs>? AddedTarget;
+    public static LabEvent<Scp096AddedTargetEventArgs> AddedTarget = new();
 
     /// <summary>
     /// Gets called when SCP-096 is changing a state.
     /// </summary>
-    public static event LabEventHandler<Scp096ChangingStateEventArgs>? ChangingState;
+    public static LabEvent<Scp096ChangingStateEventArgs> ChangingState = new();
 
     /// <summary>
     /// Gets called when SCP-096 has changed a state.
     /// </summary>
-    public static event LabEventHandler<Scp096ChangedStateEventArgs>? ChangedState;
+    public static LabEvent<Scp096ChangedStateEventArgs> ChangedState = new();
 
     /// <summary>
     /// Gets called when SCP-096 is charging.
     /// </summary>
-    public static event LabEventHandler<Scp096ChargingEventArgs>? Charging;
+    public static LabEvent<Scp096ChargingEventArgs> Charging = new();
 
     /// <summary>
     /// Gets called when SCP-096 has charged.
     /// </summary>
-    public static event LabEventHandler<Scp096ChargedEventArgs>? Charged;
+    public static LabEvent<Scp096ChargedEventArgs> Charged = new();
 
     /// <summary>
     /// Gets called when SCP-096 is enraging.
     /// </summary>
-    public static event LabEventHandler<Scp096EnragingEventArgs>? Enraging;
+    public static LabEvent<Scp096EnragingEventArgs> Enraging = new();
 
     /// <summary>
     /// Gets called when SCP-096 has enraged.
     /// </summary>
-    public static event LabEventHandler<Scp096EnragedEventArgs>? Enraged;
+    public static LabEvent<Scp096EnragedEventArgs> Enraged = new();
 
     /// <summary>
     /// Gets called when SCP-096 is prying a gate.
     /// </summary>
-    public static event LabEventHandler<Scp096PryingGateEventArgs>? PryingGate;
+    public static LabEvent<Scp096PryingGateEventArgs> PryingGate = new();
 
     /// <summary>
     /// Gets called when SCP-096 has pried a gate.
     /// </summary>
-    public static event LabEventHandler<Scp096PriedGateEventArgs>? PriedGate;
+    public static LabEvent<Scp096PriedGateEventArgs> PriedGate = new();
 
     /// <summary>
     /// Gets called when SCP-096 starts crying.
     /// </summary>
-    public static event LabEventHandler<Scp096StartCryingEventArgs>? StartCrying;
+    public static LabEvent<Scp096StartCryingEventArgs> StartCrying = new();
 
     /// <summary>
     /// Gets called when SCP-096 has started crying.
     /// </summary>
-    public static event LabEventHandler<Scp096StartedCryingEventArgs>? StartedCrying;
+    public static LabEvent<Scp096StartedCryingEventArgs> StartedCrying = new();
 
     /// <summary>
     /// Gets called when SCP-096 is trying not to cry.
     /// </summary>
-    public static event LabEventHandler<Scp096TryingNotToCryEventArgs>? TryingNotToCry;
+    public static LabEvent<Scp096TryingNotToCryEventArgs> TryingNotToCry = new();
 
     /// <summary>
     /// Gets called when SCP-096 has tried not to cry.
     /// </summary>
-    public static event LabEventHandler<Scp096TriedNotToCryEventArgs>? TriedNotToCry;
+    public static LabEvent<Scp096TriedNotToCryEventArgs> TriedNotToCry = new();
 }

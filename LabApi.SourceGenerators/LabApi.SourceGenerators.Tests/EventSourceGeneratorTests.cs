@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -15,18 +16,18 @@ public class EventSourceGeneratorTests
 
                                            namespace {{Core.EventHandlerNamespace}}
                                            {
-                                               public class Scp079Events
+                                               public static partial class Scp079Events
                                                {
-                                                   public static event LabEventHandler<Scp079GainingExperienceEventArgs>? GainingExperience;
-                                                   public event LabEventHandler<Scp079GainedExperienceEventArgs>? GainedExperience;
+                                                   public static LabEvent<Scp079GainingExperienceEventArgs> GainingExperience = new();
+                                                   public static LabEvent<Scp079GainedExperienceEventArgs> GainedExperience = new();
                                                }
                                                
                                                public static partial class ServerEvents
                                                {
-                                                   public static event LabEventHandler? WaitingForPlayers;
+                                                   public static LabEvent WaitingForPlayers = new();
                                                    
                                                    [Obsolete("Use RoundEnding2 instead.", true)]
-                                                   public static event LabEventHandler<RoundEndingEventArgs>? RoundEnding;
+                                                   public static LabEvent<RoundEndingEventArgs> RoundEnding = new();
                                                }
                                            }
 
@@ -49,6 +50,7 @@ public class EventSourceGeneratorTests
             "Scp079Events.EventInvokers.g.cs",
             $$"""
             using System;
+            using System.Collections.Generic;
             using {{Core.EventArgumentsNamespace}}.Scp079Events;
 
             namespace {{Core.EventHandlerNamespace}};
@@ -60,13 +62,13 @@ public class EventSourceGeneratorTests
                 /// Invokes the <see cref="GainingExperience"/> event.
                 /// </summary>
                 /// <param name="{{Core.EventArgsName}}">The <see cref="Scp079GainingExperienceEventArgs"/> of the event.</param>
-                public static void OnGainingExperience(Scp079GainingExperienceEventArgs {{Core.EventArgsName}}) => GainingExperience.InvokeEvent({{Core.EventArgsName}});
-            
+                public static void OnGainingExperience(Scp079GainingExperienceEventArgs {{Core.EventArgsName}}) => GainingExperience.Invoke({{Core.EventArgsName}});
+
                 /// <summary>
                 /// Invokes the <see cref="GainedExperience"/> event.
                 /// </summary>
                 /// <param name="{{Core.EventArgsName}}">The <see cref="Scp079GainedExperienceEventArgs"/> of the event.</param>
-                public static void OnGainedExperience(Scp079GainedExperienceEventArgs {{Core.EventArgsName}}) => GainedExperience.InvokeEvent({{Core.EventArgsName}});
+                public static void OnGainedExperience(Scp079GainedExperienceEventArgs {{Core.EventArgsName}}) => GainedExperience.Invoke({{Core.EventArgsName}});
             }
             """
         },
@@ -74,6 +76,7 @@ public class EventSourceGeneratorTests
             "ServerEvents.EventInvokers.g.cs",
             $$"""
             using System;
+            using System.Collections.Generic;
             using {{Core.EventArgumentsNamespace}}.ServerEvents;
 
             namespace {{Core.EventHandlerNamespace}};
@@ -84,14 +87,14 @@ public class EventSourceGeneratorTests
                 /// <summary>
                 /// Invokes the <see cref="WaitingForPlayers"/> event.
                 /// </summary>
-                public static void OnWaitingForPlayers() => WaitingForPlayers.InvokeEvent();
+                public static void OnWaitingForPlayers() => WaitingForPlayers.Invoke();
             
                 /// <summary>
                 /// Invokes the <see cref="RoundEnding"/> event.
                 /// </summary>
                 /// <param name="{{Core.EventArgsName}}">The <see cref="RoundEndingEventArgs"/> of the event.</param>
                 [Obsolete("Use RoundEnding2 instead.", true)]
-                public static void OnRoundEnding(RoundEndingEventArgs {{Core.EventArgsName}}) => RoundEnding.InvokeEvent({{Core.EventArgsName}});
+                public static void OnRoundEnding(RoundEndingEventArgs {{Core.EventArgsName}}) => RoundEnding.Invoke({{Core.EventArgsName}});
             }
             """
         },

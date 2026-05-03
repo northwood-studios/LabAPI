@@ -10,55 +10,55 @@ public static partial class Scp049Events
     /// <summary>
     /// Gets called when SCP-049 is starting a resurrection.
     /// </summary>
-    public static event LabEventHandler<Scp049StartingResurrectionEventArgs>? StartingResurrection;
+    public static LabEvent<Scp049StartingResurrectionEventArgs> StartingResurrection = new();
 
     /// <summary>
     /// Gets called when SCP-049 has finished resurrecting and is about to resurrect a body.
     /// </summary>
-    public static event LabEventHandler<Scp049ResurrectingBodyEventArgs>? ResurrectingBody;
+    public static LabEvent<Scp049ResurrectingBodyEventArgs> ResurrectingBody = new();
 
     /// <summary>
     /// Gets called when SCP-049 has resurrected a body.
     /// </summary>
-    public static event LabEventHandler<Scp049ResurrectedBodyEventArgs>? ResurrectedBody;
+    public static LabEvent<Scp049ResurrectedBodyEventArgs> ResurrectedBody = new();
 
     /// <summary>
     /// Gets called when SCP-049 is using its doctors call ability.
     /// </summary>
-    public static event LabEventHandler<Scp049UsingDoctorsCallEventArgs>? UsingDoctorsCall;
+    public static LabEvent<Scp049UsingDoctorsCallEventArgs> UsingDoctorsCall = new();
 
     /// <summary>
     /// Gets called when SCP-049 has used its doctors call ability.
     /// </summary>
-    public static event LabEventHandler<Scp049UsedDoctorsCallEventArgs>? UsedDoctorsCall;
+    public static LabEvent<Scp049UsedDoctorsCallEventArgs> UsedDoctorsCall = new();
 
     /// <summary>
     /// Gets called when SCP-049 is using its sense ability.
     /// </summary>
-    public static event LabEventHandler<Scp049UsingSenseEventArgs>? UsingSense;
+    public static LabEvent<Scp049UsingSenseEventArgs> UsingSense = new();
 
     /// <summary>
     /// Gets called when SCP-049 has used its sense ability.
     /// </summary>
-    public static event LabEventHandler<Scp049UsedSenseEventArgs>? UsedSense;
+    public static LabEvent<Scp049UsedSenseEventArgs> UsedSense = new();
 
     /// <summary>
     /// Gets called when SCP-049 is using its attack ability.
     /// </summary>
-    public static event LabEventHandler<Scp049AttackingEventArgs>? Attacking;
+    public static LabEvent<Scp049AttackingEventArgs> Attacking = new();
 
     /// <summary>
     /// Gets called when SCP-049 has used its attack ability.
     /// </summary>
-    public static event LabEventHandler<Scp049AttackedEventArgs>? Attacked;
+    public static LabEvent<Scp049AttackedEventArgs> Attacked = new();
 
     /// <summary>
     /// Gets called when SCP-049 has lost a target.
     /// </summary>
-    public static event LabEventHandler<Scp049SenseLostTargetEventArgs>? SenseLostTarget;
+    public static LabEvent<Scp049SenseLostTargetEventArgs> SenseLostTarget = new();
 
     /// <summary>
     /// Gets called when SCP-049 has killed a target.
     /// </summary>
-    public static event LabEventHandler<Scp049SenseKilledTargetEventArgs>? SenseKilledTarget;
+    public static LabEvent<Scp049SenseKilledTargetEventArgs> SenseKilledTarget = new();
 }
