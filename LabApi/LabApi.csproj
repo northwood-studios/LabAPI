@@ -1,11 +1,11 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net48</TargetFramework>
 		<OutputType>Library</OutputType>
 		<PlatformTarget>x64</PlatformTarget>
 
-		<LangVersion>12.0</LangVersion>
+		<LangVersion>14</LangVersion>
 		<Version>1.2.0</Version>
 
 		<AssemblyName>LabApi</AssemblyName>
