@@ -301,7 +301,7 @@ public static partial class ServerEvents
     /// <summary>
     /// Gets called when a checkpoint door sequence is changed.
     /// </summary>
-    public static LabEvent<CheckpointDoorSequenceChangedEventArgs>? CheckpointDoorSequenceChanged = new();
+    public static LabEvent<CheckpointDoorSequenceChangedEventArgs> CheckpointDoorSequenceChanged = new();
 
     /// <summary>
     /// Gets called when all the plugins are enabled.
