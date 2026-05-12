@@ -1,0 +1,23 @@
+<Solution>
+  <Project Path="LabApi/LabApi.csproj" />
+  <Project Path="LabApi.SourceGenerators/LabApi.SourceGenerators/LabApi.SourceGenerators.csproj" />
+  <Project Path="LabApi.SourceGenerators/LabApi.SourceGenerators.Tests/LabApi.SourceGenerators.Tests.csproj" />
+  <Folder Name="/Examples/" />
+  <Folder Name="/Examples/Commands/">
+    <Project Path="LabApi.Examples/Commands/CommandsPlugin/CommandsPlugin.csproj" />
+    <Project Path="LabApi.Examples/Commands/CommandsPlugin2/CommandsPlugin2.csproj" />
+  </Folder>
+  <Folder Name="/Examples/HelloWorld/">
+    <Project Path="LabApi.Examples/HelloWorld/HelloWorldPlugin-Custom/HelloWorldPlugin-Custom.csproj" />
+    <Project Path="LabApi.Examples/HelloWorld/HelloWorldPlugin-Legacy/HelloWorldPlugin-Legacy.csproj" />
+  </Folder>
+  <Folder Name="/Examples/Priority/">
+    <Project Path="LabApi.Examples/Priority/PriorityExamplePlugin/PriorityExamplePlugin.csproj" />
+  </Folder>
+  <Folder Name="/Log/">
+    <Project Path="LabApi.Examples/LogAll/LogPlugin/LogPlugin.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="StyleCopAnalyzers.ruleset" />
+  </Folder>
+</Solution>
