@@ -1,26 +1,35 @@
 ﻿using Interactables.Interobjects.DoorUtils;
+using LabApi.Events.Arguments.Interfaces;
 using LabApi.Features.Wrappers;
 using System;
 
-namespace LabApi.Events.Arguments.ServerEvents;
+namespace LabApi.Events.Arguments.PlayerEvents;
 
 /// <summary>
-/// Represents the arguments for the <see cref="Handlers.ServerEvents.DoorDamaged"/> event.
+/// Represents the arguments for the <see cref="Handlers.PlayerEvents.DoorDamaged"/> event.
 /// </summary>
-public class DoorDamagedEventArgs : EventArgs
+public class PlayerDoorDamagedEventArgs : EventArgs, IDoorEvent, IPlayerEvent
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="DoorDamagedEventArgs"/> class.
+    /// Initializes a new instance of the <see cref="PlayerDoorDamagedEventArgs"/> class.
     /// </summary>
     /// <param name="door">The door that was damaged.</param>
     /// <param name="hp">The damage to apply this door.</param>
     /// <param name="type">The type of damage this door received.</param>
-    public DoorDamagedEventArgs(DoorVariant door, float hp, DoorDamageType type)
+    /// <param name="hub">The player who damaged the door.</param>
+    public PlayerDoorDamagedEventArgs(DoorVariant door, float hp, DoorDamageType type, ReferenceHub hub)
     {
         Door = Door.Get(door);
         Damage = hp;
         DamageType = type;
+        Player = Player.Get(hub);
     }
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// The player can be null when the attacker is default.
+    /// </remarks>
+    public Player? Player { get; }
 
     /// <summary>
     /// Gets the current Door.

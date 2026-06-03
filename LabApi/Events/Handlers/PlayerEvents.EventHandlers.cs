@@ -936,6 +936,16 @@ public static partial class PlayerEvents
     /// </summary>
     public static LabEvent<PlayerCheckedHitmarkerEventArgs> CheckedHitmarker = new();
 
+    /// <summary>
+    /// Gets called when a door is being damaged.
+    /// </summary>
+    public static LabEvent<PlayerDoorDamagingEventArgs> DoorDamaging = new();
+
+    /// <summary>
+    /// Gets called when a door has been damaged.
+    /// </summary>
+    public static LabEvent<PlayerDoorDamagedEventArgs> DoorDamaged = new();
+
     #endregion
 
     #region Spectating
