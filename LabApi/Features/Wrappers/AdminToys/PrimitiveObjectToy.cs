@@ -103,9 +103,9 @@ public class PrimitiveObjectToy : AdminToy
     public new BasePrimitiveObjectToy Base { get; }
 
     /// <summary>
-    /// Gets or sets the <see cref="PrimitiveType"/>.
+    /// Gets or sets the <see cref="PrimitiveToyType"/>.
     /// </summary>
-    public PrimitiveType Type
+    public PrimitiveToyType Type
     {
         get => Base.PrimitiveType;
         set => Base.NetworkPrimitiveType = value;
