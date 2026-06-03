@@ -284,16 +284,6 @@ public static partial class ServerEvents
     public static LabEvent<DoorRepairedEventArgs> DoorRepaired = new();
 
     /// <summary>
-    /// Gets called when a door is damaging.
-    /// </summary>
-    public static LabEvent<DoorDamagingEventArgs> DoorDamaging = new();
-
-    /// <summary>
-    /// Gets called when a door is damaged.
-    /// </summary>
-    public static LabEvent<DoorDamagedEventArgs> DoorDamaged = new();
-
-    /// <summary>
     /// Gets called when a checkpoint door sequence is changing.
     /// </summary>
     public static LabEvent<CheckpointDoorSequenceChangingEventArgs> CheckpointDoorSequenceChanging = new();

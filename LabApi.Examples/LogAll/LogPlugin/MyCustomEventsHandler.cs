@@ -1736,14 +1736,14 @@ internal class MyCustomEventsHandler : CustomEventsHandler
         Logger.Info($"{nameof(OnServerBlastDoorChanging)} triggered by {ev.BlastDoor} {ev.NewState}");
     }
 
-    public override void OnServerDoorDamaged(DoorDamagedEventArgs ev)
+    public override void OnPlayerDoorDamaged(PlayerDoorDamagedEventArgs ev)
     {
-        Logger.Info($"{nameof(OnServerDoorDamaged)} triggered by {ev.Door} {ev.Damage} {ev.DamageType}");
+        Logger.Info($"{nameof(OnPlayerDoorDamaged)} triggered by {ev.Door} {ev.Damage} {ev.DamageType} {ev.Player}");
     }
 
-    public override void OnServerDoorDamaging(DoorDamagingEventArgs ev)
+    public override void OnPlayerDoorDamaging(PlayerDoorDamagingEventArgs ev)
     {
-        Logger.Info($"{nameof(OnServerDoorDamaging)} triggered by {ev.Door} {ev.Damage} {ev.DamageType}");
+        Logger.Info($"{nameof(OnPlayerDoorDamaging)} triggered by {ev.Door} {ev.Damage} {ev.DamageType} {ev.Player}");
     }
 
     public override void OnServerDoorLockChanged(DoorLockChangedEventArgs ev)

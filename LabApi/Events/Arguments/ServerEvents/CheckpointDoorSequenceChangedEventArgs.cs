@@ -10,7 +10,7 @@ namespace LabApi.Events.Arguments.ServerEvents;
 public class CheckpointDoorSequenceChangedEventArgs : EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="DoorDamagingEventArgs"/> class.
+    /// Initializes a new instance of the <see cref="CheckpointDoorSequenceChangedEventArgs"/> class.
     /// </summary>
     /// <param name="door">The current checkpoint door.</param>
     /// <param name="sequenceState">The current state this checkpoint is.</param>
