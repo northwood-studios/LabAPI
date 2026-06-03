@@ -1801,6 +1801,17 @@ internal class MyCustomEventsHandler : CustomEventsHandler
         Logger.Info($"{nameof(OnPlayerScp1509Resurrected)} triggered by {ev.Player} {ev.Item} {ev.KilledPlayer} {ev.RevivedPlayer} {ev.RespawnRole}");
     }
 
+    public override void OnServerThrownKeycardInteractedDoor(ThrownKeycardInteractedDoorEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerThrownKeycardInteractedDoor)} triggered by {ev.Door} {ev.Keycard}");
+    }
+
+    public override void OnServerThrownKeycardInteractingDoor(ThrownKeycardInteractingDoorEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerThrownKeycardInteractingDoor)} triggered by {ev.Door} {ev.Keycard} {ev.CanOpen}");
+    }
+
+
     #region Excluded Events
 
     // The following events spam the console and are therefore excluded from this example:
