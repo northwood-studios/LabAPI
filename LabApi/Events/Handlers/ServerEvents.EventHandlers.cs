@@ -307,4 +307,14 @@ public static partial class ServerEvents
     /// Gets called when all the plugins are enabled.
     /// </summary>
     public static LabEvent PluginsEnabled = new();
+
+    /// <summary>
+    /// Gets called when a keycard pickup got interacting with the door.
+    /// </summary>
+    public static LabEvent<ThrownKeycardInteractingDoorEventArgs> ThrownKeycardInteractingDoor = new();
+
+    /// <summary>
+    /// Gets called when a keycard pickup got interacted with the door.
+    /// </summary>
+    public static LabEvent<ThrownKeycardInteractedDoorEventArgs> ThrownKeycardInteractedDoor = new();
 }
