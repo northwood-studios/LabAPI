@@ -15,11 +15,20 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="Assembly-CSharp" HintPath="$(SL_REFERENCES)\Assembly-CSharp.dll" />
-    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(SL_REFERENCES)\Assembly-CSharp-firstpass.dll" />
-    <Reference Include="CommandSystem.Core" HintPath="$(SL_REFERENCES)\CommandSystem.Core.dll" />
-    <Reference Include="UnityEngine.CoreModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.CoreModule.dll" />
-    <Reference Include="Mirror" HintPath="$(SL_REFERENCES)\Mirror.dll" />
+    <Reference Include="MEC" HintPath="$(SL_REFERENCES)\MEC.dll" />
+	<Reference Include="Northwood.SCPSL" HintPath="$(SL_REFERENCES)\Northwood.SCPSL.dll" />
+	<Reference Include="CommandSystem.Core" HintPath="$(SL_REFERENCES)\CommandSystem.Core.dll" />
+	<Reference Include="Mirror" HintPath="$(SL_REFERENCES)\Mirror.dll" />
+	<Reference Include="LiteNetLib4Mirror" HintPath="$(SL_REFERENCES)\LiteNetLib4Mirror.dll" />
+	<Reference Include="NorthwoodLib" HintPath="$(SL_REFERENCES)\NorthwoodLib.dll" />
+	<Reference Include="Pooling" HintPath="$(SL_REFERENCES)\Pooling.dll" />
+	<Reference Include="UnityEngine.CoreModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.CoreModule.dll" />
+	<Reference Include="UnityEngine.PhysicsModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.PhysicsModule.dll" />
+	<Reference Include="UnityEngine.AudioModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.AudioModule.dll" />
+	<Reference Include="mscorlib" HintPath="$(UNITY_REFERENCES)\mscorlib.dll" />
+	<Reference Include="System" HintPath="$(UNITY_REFERENCES)\System.dll" />
+	<Reference Include="System.Core" HintPath="$(UNITY_REFERENCES)\System.Core.dll" />
+	<Reference Include="netstandard" HintPath="$(UNITY_REFERENCES)\netstandard.dll" />
   </ItemGroup>
 
   <ItemGroup>
