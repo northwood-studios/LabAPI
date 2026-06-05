@@ -1886,9 +1886,10 @@ public class Player
         Connection.Send(new RoundRestartMessage(isFastRestart ? RoundRestartType.FastRestart : RoundRestartType.FullRestart, delay, 0, true, false));
 
     /// <summary>
-    /// Kills the player.
+    /// Kills the player no matter whats their status. 
+    /// This bypasses godmode.
     /// </summary>
-    public void Kill() => Damage(new UniversalDamageHandler(StandardDamageHandler.KillValue, DeathTranslations.Unknown));
+    public void Kill() => ReferenceHub.playerStats.KillPlayer(new UniversalDamageHandler(StandardDamageHandler.KillValue, DeathTranslations.Unknown));
 
     /// <summary>
     /// Kills the player.
@@ -1896,7 +1897,7 @@ public class Player
     /// <param name="reason">The reason for the kill.</param>
     /// <param name="cassieAnnouncement">The CASSIE announcement to make upon death.</param>
     /// <returns>Whether the player was successfully killed.</returns>
-    public bool Kill(string reason, string cassieAnnouncement = "") => Damage(new CustomReasonDamageHandler(reason, StandardDamageHandler.KillValue, cassieAnnouncement));
+    public bool Kill(string reason, string cassieAnnouncement = "") => ReferenceHub.playerStats.KillPlayer(new CustomReasonDamageHandler(reason, StandardDamageHandler.KillValue, cassieAnnouncement));
 
     /// <summary>
     /// Damages player with a custom reason.
