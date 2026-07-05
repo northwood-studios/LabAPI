@@ -647,6 +647,14 @@ public static partial class PlayerEvents
     /// </summary>
     public static LabEvent<PlayerScp1509ResurrectedEventArgs> Scp1509Resurrected = new();
 
+    /// <summary>
+    /// Gets called before the hitreg applying damage.
+    /// </summary>
+    /// <remarks>
+    /// Runs in <see cref="InventorySystem.Items.Firearms.Modules.HitscanHitregModuleBase.ServerApplyDamage"/>.
+    /// </remarks>
+    public static LabEvent<PlayerHitregApplyingDamageEventArgs> HitregApplyingDamage = new();
+
     #endregion
 
     #region World Interaction
