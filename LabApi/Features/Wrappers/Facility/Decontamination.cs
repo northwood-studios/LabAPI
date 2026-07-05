@@ -1,4 +1,4 @@
-﻿using static LightContainmentZoneDecontamination.DecontaminationController;
+﻿using LightContainmentZoneDecontamination;
 
 namespace LabApi.Features.Wrappers;
 
@@ -12,34 +12,20 @@ public static class Decontamination
     /// </summary>
     public static DecontaminationStatus Status
     {
-        get => Singleton.DecontaminationOverride;
-        set => Singleton.DecontaminationOverride = value;
+        get => DecontaminationController.Singleton.DecontaminationOverride;
+        set => DecontaminationController.Singleton.DecontaminationOverride = value;
     }
 
     /// <summary>
-    /// Gets whether the LCZ is currently being decontaminated.
+    /// Gets the the current elapsed time and synchronizes it to the client aswell.
     /// </summary>
-    public static bool IsDecontaminating => Singleton.IsDecontaminating;
-
-    /// <summary>
-    /// Gets the current server time since round has started plus the <see cref="Offset"/>.
-    /// </summary>
-    public static double ServerTime => GetServerTime;
-
-    /// <summary>
-    /// Gets the network time at which round has started. Value of -1 means the round hasnt started yet.
-    /// </summary>
-    public static double RoundStartTime => Singleton.RoundStartTime;
-
-    /// <summary>
-    /// Gets or sets the offset of the decontamination timer in seconds.
-    /// Positive values decrease the timer and negative extend it.<br/>
-    /// Setting the offset will ignore any decontamination announcements for clients for 1 second.
-    /// </summary>
-    public static float Offset
+    /// <remarks>
+    /// Announcements will not be played for 1 second after the set in order to prevent multiple announcements to play at once.
+    /// </remarks>
+    public static float ElapsedTime
     {
-        get => Singleton.TimeOffset;
-        set => Singleton.TimeOffset = value;
+        get => DecontaminationController.ElapsedTime;
+        set => DecontaminationController.ElapsedTime = value;
     }
 
     /// <summary>
@@ -48,7 +34,12 @@ public static class Decontamination
     /// </summary>s
     public static string ElevatorsText
     {
-        get => Singleton.ElevatorsLockedText;
-        set => Singleton.ElevatorsLockedText = value;
+        get => DecontaminationController.Singleton.ElevatorDisplayCustomText;
+        set => DecontaminationController.Singleton.ElevatorDisplayCustomText = value;
     }
+
+    /// <summary>
+    /// Gets whether the LCZ is currently being decontaminated.
+    /// </summary>
+    public static bool IsDecontaminating => DecontaminationController.Singleton.IsDecontaminating;
 }
