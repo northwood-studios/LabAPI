@@ -1,0 +1,20 @@
+﻿<Project>
+    <Target Name="GenerateCompiledVersion" BeforeTargets="BeforeCompile" Inputs="$(MSBuildThisFileDirectory)LabApi.csproj" Outputs="$(IntermediateOutputPath)CompiledVersion.g.cs">
+        <PropertyGroup>
+            <CompiledVersionPath>$(IntermediateOutputPath)CompiledVersion.g.cs</CompiledVersionPath>
+            <CompiledVersionText><![CDATA[namespace LabApi.Features%3B
+
+partial class LabApiProperties
+{
+    private const string GeneratedCompiledVersion = "$(Version)"%3B
+}]]></CompiledVersionText>
+        </PropertyGroup>
+
+        <ItemGroup>
+            <Compile Include="$(CompiledVersionPath)" />
+            <FileWrites Include="$(CompiledVersionPath)" />
+        </ItemGroup>
+
+        <WriteLinesToFile File="$(CompiledVersionPath)" Overwrite="true" WriteOnlyWhenDifferent="true" Lines="$(CompiledVersionText)" />
+    </Target>
+</Project>
