@@ -51,4 +51,9 @@ public static partial class Scp939Events
     /// Gets called when SCP-939 has mimicked the environment.
     /// </summary>
     public static LabEvent<Scp939MimickedEnvironmentEventArgs> MimickedEnvironment = new();
+
+    /// <summary>
+    /// Gets called when SCP-939 requesting to create an amnestic cloud.
+    /// </summary>
+    public static LabEvent<Scp939RequestAmnesticCloudEventArgs> RequestAmnesticCloud = new();
 }
