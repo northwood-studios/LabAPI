@@ -15,6 +15,11 @@ public static partial class PlayerEvents
     public static LabEvent<PlayerJoinedEventArgs> Joined = new();
 
     /// <summary>
+    /// Gets called when the player is leaving.
+    /// </summary>
+    public static LabEvent<PlayerLeavingEventArgs> Leaving = new();
+
+    /// <summary>
     /// Gets called when the player has left.
     /// </summary>
     public static LabEvent<PlayerLeftEventArgs> Left = new();
