@@ -304,6 +304,46 @@ public static partial class ServerEvents
     public static LabEvent<CheckpointDoorSequenceChangedEventArgs> CheckpointDoorSequenceChanged = new();
 
     /// <summary>
+    /// Gets called when a pickup added to an admin waypoint toy.
+    /// </summary>
+    public static LabEvent<WaypointToyPickupAddedEventArgs> WaypointToyPickupAdded = new();
+
+    /// <summary>
+    /// Gets called when a player is added to an admin waypoint toy.
+    /// </summary>
+    public static LabEvent<WaypointToyPlayerAddedEventArgs> WaypointToyPlayerAdded = new();
+
+    /// <summary>
+    /// Gets called when a pickup is added to an elevator.
+    /// </summary>
+    public static LabEvent<ElevatorPickupAddedEventArgs> ElevatorPickupAdded = new();
+
+    /// <summary>
+    /// Gets called when a player is added to an elevator.
+    /// </summary>
+    public static LabEvent<ElevatorPlayerAddedEventArgs> ElevatorPlayerAdded = new();
+
+    /// <summary>
+    /// Gets called when a pickup is removed from an admin waypoint toy.
+    /// </summary>
+    public static LabEvent<WaypointToyPickupRemovedEventArgs> WaypointToyPickupRemoved = new();
+
+    /// <summary>
+    /// Gets called when a player is removed from an admin waypoint toy.
+    /// </summary>
+    public static LabEvent<WaypointToyPlayerRemovedEventArgs> WaypointToyPlayerRemoved = new();
+
+    /// <summary>
+    /// Gets called when a pickup is removed from an elevator.
+    /// </summary>
+    public static LabEvent<ElevatorPickupRemovedEventArgs> ElevatorPickupRemoved = new();
+
+    /// <summary>
+    /// Gets called when a player is removed from an elevator.
+    /// </summary>
+    public static LabEvent<ElevatorPlayerRemovedEventArgs> ElevatorPlayerRemoved = new();
+
+    /// <summary>
     /// Gets called when all the plugins are enabled.
     /// </summary>
     public static LabEvent PluginsEnabled = new();
