@@ -35,7 +35,24 @@ public class ExperimentalWeaponLocker : Locker
             return null;
         }
 
-        return Dictionary.TryGetValue(baseLocker, out ExperimentalWeaponLocker found) ? found : (ExperimentalWeaponLocker)CreateStructureWrapper(baseLocker);
+        return TryGet(baseLocker, out ExperimentalWeaponLocker? found) ? found : (ExperimentalWeaponLocker)CreateStructureWrapper(baseLocker);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="ExperimentalWeaponLocker"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseLocker">The <see cref="BaseExperimentalWeaponLocker"/> of the locker.</param>
+    /// <param name="locker">The requested experimental weapon locker wrapper.</param>
+    /// <returns><see langword="true"/> if the experimental weapon locker wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BaseExperimentalWeaponLocker? baseLocker, [NotNullWhen(true)] out ExperimentalWeaponLocker? locker)
+    {
+        if (baseLocker == null)
+        {
+            locker = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseLocker, out locker) && locker != null;
     }
 
     /// <summary>

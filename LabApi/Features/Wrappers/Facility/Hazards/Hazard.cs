@@ -67,7 +67,7 @@ public class Hazard
             return null;
         }
 
-        return Dictionary.TryGetValue(hazard, out Hazard wrapper) ? wrapper : CreateItemWrapper(hazard)!;
+        return TryGet(hazard, out Hazard? wrapper) ? wrapper : CreateItemWrapper(hazard)!;
     }
 
     /// <summary>
@@ -78,8 +78,13 @@ public class Hazard
     /// <returns><see langword="true"/> if the item exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(EnvironmentalHazard? envHazard, [NotNullWhen(true)] out Hazard? wrapper)
     {
-        wrapper = Get(envHazard);
-        return wrapper != null;
+        if (envHazard == null)
+        {
+            wrapper = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(envHazard, out wrapper) && wrapper != null;
     }
 
     /// <summary>

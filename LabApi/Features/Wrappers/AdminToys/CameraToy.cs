@@ -66,7 +66,7 @@ public class CameraToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(baseCameraToy, out CameraToy item) ? item : (CameraToy)CreateAdminToyWrapper(baseCameraToy);
+        return TryGet(baseCameraToy, out CameraToy? item) ? item : (CameraToy)CreateAdminToyWrapper(baseCameraToy);
     }
 
     /// <summary>
@@ -77,8 +77,13 @@ public class CameraToy : AdminToy
     /// <returns>True if the camera toy exists, otherwise false.</returns>
     public static bool TryGet(Scp079CameraToy? baseCameraToy, [NotNullWhen(true)] out CameraToy? cameraToy)
     {
-        cameraToy = Get(baseCameraToy);
-        return cameraToy != null;
+        if (baseCameraToy == null)
+        {
+            cameraToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseCameraToy, out cameraToy) && cameraToy != null;
     }
 
     /// <summary>

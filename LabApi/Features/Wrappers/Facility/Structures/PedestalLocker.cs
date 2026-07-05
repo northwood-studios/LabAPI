@@ -35,7 +35,24 @@ public class PedestalLocker : Locker
             return null;
         }
 
-        return Dictionary.TryGetValue(basePedestal, out PedestalLocker found) ? found : (PedestalLocker)CreateStructureWrapper(basePedestal);
+        return TryGet(basePedestal, out PedestalLocker? found) ? found : (PedestalLocker)CreateStructureWrapper(basePedestal);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="PedestalLocker"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseLocker">The <see cref="PedestalScpLocker"/> of the locker.</param>
+    /// <param name="locker">The requested locker wrapper.</param>
+    /// <returns><see langword="true"/> if the locker wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(PedestalScpLocker? baseLocker, [NotNullWhen(true)] out PedestalLocker? locker)
+    {
+        if (baseLocker == null)
+        {
+            locker = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseLocker, out locker) && locker != null;
     }
 
     /// <summary>

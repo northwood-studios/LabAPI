@@ -43,7 +43,7 @@ public class Structure
             return null;
         }
 
-        return Dictionary.TryGetValue(spawnableStructure, out Structure structure) ? structure : CreateStructureWrapper(spawnableStructure);
+        return TryGet(spawnableStructure, out Structure? structure) ? structure : CreateStructureWrapper(spawnableStructure);
     }
 
     /// <summary>
@@ -54,8 +54,13 @@ public class Structure
     /// <returns>True of the structure exists, otherwise false.</returns>
     public static bool TryGet(SpawnableStructure? spawnableStructure, [NotNullWhen(true)] out Structure? structure)
     {
-        structure = Get(spawnableStructure);
-        return structure != null;
+        if (spawnableStructure == null)
+        {
+            structure = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(spawnableStructure, out structure) && structure != null;
     }
 
     /// <summary>

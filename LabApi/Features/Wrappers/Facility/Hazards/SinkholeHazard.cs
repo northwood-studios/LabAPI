@@ -60,7 +60,24 @@ public class SinkholeHazard : Hazard
             return null;
         }
 
-        return Dictionary.TryGetValue(hazard, out SinkholeHazard sinkhole) ? sinkhole : (SinkholeHazard)CreateItemWrapper(hazard)!;
+        return TryGet(hazard, out SinkholeHazard? sinkhole) ? sinkhole : (SinkholeHazard)CreateItemWrapper(hazard)!;
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="SinkholeHazard"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseHazard">The <see cref="SinkholeEnvironmentalHazard"/> of the hazard.</param>
+    /// <param name="hazard">The requested hazard wrapper.</param>
+    /// <returns><see langword="true"/> if the hazard wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(SinkholeEnvironmentalHazard? baseHazard, [NotNullWhen(true)] out SinkholeHazard? hazard)
+    {
+        if (baseHazard == null)
+        {
+            hazard = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseHazard, out hazard) && hazard != null;
     }
 
     /// <summary>

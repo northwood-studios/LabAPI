@@ -37,6 +37,18 @@ public class LockerChamber
         return Dictionary.TryGetValue(baseLockerChamber, out LockerChamber lockerChamber) ? lockerChamber : CreateLockerChamberWrapper(baseLockerChamber);
     }
 
+    /// <summary>
+    /// Tries to get the <see cref="LockerChamber"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseLockerChamber">The <see cref="BaseLockerChamber"/> of the locker.</param>
+    /// <param name="lockerChamber">The requested locker chamber wrapper.</param>
+    /// <returns><see langword="true"/> if the locker chamber wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BaseLockerChamber? baseLockerChamber, [NotNullWhen(true)] out LockerChamber? lockerChamber)
+    {
+        lockerChamber = Get(baseLockerChamber);
+        return lockerChamber != null;
+    }
+
     private static LockerChamber CreateLockerChamberWrapper(BaseLockerChamber baseLockerChamber)
     {
         BaseLocker locker = baseLockerChamber.GetComponentInParent<BaseLocker>();

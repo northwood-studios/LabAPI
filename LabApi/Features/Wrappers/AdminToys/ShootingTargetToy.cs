@@ -70,7 +70,7 @@ public class ShootingTargetToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(shootingTarget, out ShootingTargetToy toy) ? toy : (ShootingTargetToy)CreateAdminToyWrapper(shootingTarget);
+        return TryGet(shootingTarget, out ShootingTargetToy? toy) ? toy : (ShootingTargetToy)CreateAdminToyWrapper(shootingTarget);
     }
 
     /// <summary>
@@ -78,11 +78,16 @@ public class ShootingTargetToy : AdminToy
     /// </summary>
     /// <param name="shootingTarget">The <see cref="Base"/> of the shooting target toy.</param>
     /// <param name="shootingTargetToy">The requested shooting target toy.</param>
-    /// <returns><see langword="True"/> if the shooting target exists, otherwise <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if the shooting target exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(ShootingTarget? shootingTarget, [NotNullWhen(true)] out ShootingTargetToy? shootingTargetToy)
     {
-        shootingTargetToy = Get(shootingTarget);
-        return shootingTargetToy != null;
+        if (shootingTarget == null)
+        {
+            shootingTargetToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(shootingTarget, out shootingTargetToy) && shootingTargetToy != null;
     }
 
     /// <summary>

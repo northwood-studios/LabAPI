@@ -66,7 +66,7 @@ public class LightSourceToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(baseLightSourceToy, out LightSourceToy item) ? item : (LightSourceToy)CreateAdminToyWrapper(baseLightSourceToy);
+        return TryGet(baseLightSourceToy, out LightSourceToy? item) ? item : (LightSourceToy)CreateAdminToyWrapper(baseLightSourceToy);
     }
 
     /// <summary>
@@ -74,11 +74,16 @@ public class LightSourceToy : AdminToy
     /// </summary>
     /// <param name="baseLightSourceToy">The <see cref="Base"/> of the light source toy.</param>
     /// <param name="lightSourceToy">The requested light source toy.</param>
-    /// <returns><see langword="True"/> if the light toy exists, otherwise <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if the light toy exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(BaseLightSourceToy? baseLightSourceToy, [NotNullWhen(true)] out LightSourceToy? lightSourceToy)
     {
-        lightSourceToy = Get(baseLightSourceToy);
-        return lightSourceToy != null;
+        if (baseLightSourceToy == null)
+        {
+            lightSourceToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseLightSourceToy, out lightSourceToy) && lightSourceToy != null;
     }
 
     /// <summary>

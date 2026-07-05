@@ -41,7 +41,24 @@ public class Generator : Structure
             return null;
         }
 
-        return Dictionary.TryGetValue(scp079Generator, out Generator generator) ? generator : (Generator)CreateStructureWrapper(scp079Generator);
+        return TryGet(scp079Generator, out Generator? generator) ? generator : (Generator)CreateStructureWrapper(scp079Generator);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="Generator"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="scp079Generator">The <see cref="Scp079Generator"/> of the generator.</param>
+    /// <param name="generator">The requested generator wrapper.</param>
+    /// <returns><see langword="true"/> if the generator wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(Scp079Generator? scp079Generator, [NotNullWhen(true)] out Generator? generator)
+    {
+        if (scp079Generator == null)
+        {
+            generator = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(scp079Generator, out generator) && generator != null;
     }
 
     /// <summary>

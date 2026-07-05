@@ -36,7 +36,24 @@ public class Workstation : Structure
             return null;
         }
 
-        return Dictionary.TryGetValue(spawnableStructure, out Workstation found) ? found : (Workstation)CreateStructureWrapper(spawnableStructure);
+        return TryGet(spawnableStructure, out Workstation? found) ? found : (Workstation)CreateStructureWrapper(spawnableStructure);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="Workstation"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="spawnableStructure">The <see cref="SpawnableStructure"/> of the workstation.</param>
+    /// <param name="workstation">The requested workstation wrapper.</param>
+    /// <returns><see langword="true"/> if the workstation wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(SpawnableStructure? spawnableStructure, [NotNullWhen(true)] out Workstation? workstation)
+    {
+        if (spawnableStructure == null)
+        {
+            workstation = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(spawnableStructure, out workstation) && workstation != null;
     }
 
     /// <summary>

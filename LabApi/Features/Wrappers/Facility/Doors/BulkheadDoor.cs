@@ -33,12 +33,24 @@ public class BulkheadDoor : Gate
             return null;
         }
 
-        if (Dictionary.TryGetValue(pryableDoor, out BulkheadDoor door))
+        return TryGet(pryableDoor, out BulkheadDoor? item) ? item : (BulkheadDoor)CreateDoorWrapper(pryableDoor);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="BulkheadDoor"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="pryableDoor">The <see cref="PryableDoor"/> of the door.</param>
+    /// <param name="door">The requested door wrapper.</param>
+    /// <returns><see langword="true"/> if the door wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(PryableDoor? pryableDoor, [NotNullWhen(true)] out BulkheadDoor? door)
+    {
+        if (pryableDoor == null)
         {
-            return door;
+            door = null;
+            return false;
         }
 
-        return (BulkheadDoor)CreateDoorWrapper(pryableDoor);
+        return Dictionary.TryGetValue(pryableDoor, out door) && door != null;
     }
 
     /// <summary>

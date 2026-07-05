@@ -58,7 +58,24 @@ public class TantrumHazard : DecayableHazard
             return null;
         }
 
-        return Dictionary.TryGetValue(hazard, out TantrumHazard decHazard) ? decHazard : (TantrumHazard)CreateItemWrapper(hazard)!;
+        return TryGet(hazard, out TantrumHazard? decHazard) ? decHazard : (TantrumHazard)CreateItemWrapper(hazard)!;
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="TantrumHazard"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseHazard">The <see cref="TantrumEnvironmentalHazard"/> of the hazard.</param>
+    /// <param name="hazard">The requested hazard wrapper.</param>
+    /// <returns><see langword="true"/> if the hazard wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(TantrumEnvironmentalHazard? baseHazard, [NotNullWhen(true)] out TantrumHazard? hazard)
+    {
+        if (baseHazard == null)
+        {
+            hazard = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseHazard, out hazard) && hazard != null;
     }
 
     /// <summary>

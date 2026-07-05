@@ -71,7 +71,7 @@ public class WaypointToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(baseWaypointToy, out WaypointToy item) ? item : (WaypointToy)CreateAdminToyWrapper(baseWaypointToy);
+        return TryGet(baseWaypointToy, out WaypointToy? item) ? item : (WaypointToy)CreateAdminToyWrapper(baseWaypointToy);
     }
 
     /// <summary>
@@ -79,11 +79,16 @@ public class WaypointToy : AdminToy
     /// </summary>
     /// <param name="baseWaypointToy">The <see cref="Base"/> of the waypoint toy.</param>
     /// <param name="waypointToy">The requested waypoint toy.</param>
-    /// <returns><see langword="True"/> if the waypoint exists, otherwise <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if the waypoint exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(BaseWaypointToy? baseWaypointToy, [NotNullWhen(true)] out WaypointToy? waypointToy)
     {
-        waypointToy = Get(baseWaypointToy);
-        return waypointToy != null;
+        if (baseWaypointToy == null)
+        {
+            waypointToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseWaypointToy, out waypointToy) && waypointToy != null;
     }
 
     /// <summary>

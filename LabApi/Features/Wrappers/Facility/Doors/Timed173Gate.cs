@@ -36,12 +36,24 @@ public class Timed173Gate : Gate
             return null;
         }
 
-        if (Dictionary.TryGetValue(timed173PryableDoor, out Timed173Gate door))
+        return TryGet(timed173PryableDoor, out Timed173Gate? item) ? item : (Timed173Gate)CreateDoorWrapper(timed173PryableDoor);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="Timed173Gate"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="timed173PryableDoor">The <see cref="Timed173PryableDoor"/> of the door.</param>
+    /// <param name="door">The requested door wrapper.</param>
+    /// <returns><see langword="true"/> if the door wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(Timed173PryableDoor? timed173PryableDoor, [NotNullWhen(true)] out Timed173Gate? door)
+    {
+        if (timed173PryableDoor == null)
         {
-            return door;
+            door = null;
+            return false;
         }
 
-        return (Timed173Gate)CreateDoorWrapper(timed173PryableDoor);
+        return Dictionary.TryGetValue(timed173PryableDoor, out door) && door != null;
     }
 
     /// <summary>

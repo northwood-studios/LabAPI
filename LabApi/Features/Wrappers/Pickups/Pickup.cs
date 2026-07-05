@@ -57,12 +57,24 @@ public class Pickup
             return null;
         }
 
-        if (Dictionary.TryGetValue(itemPickupBase, out Pickup pickup))
+        return TryGet(itemPickupBase, out Pickup? item) ? item : CreateItemWrapper(itemPickupBase);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="Pickup"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="itemPickupBase">The <see cref="ItemPickupBase"/> of the pickup.</param>
+    /// <param name="pickup">The requested pickup wrapper.</param>
+    /// <returns><see langword="true"/> if the pickup wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(ItemPickupBase? itemPickupBase, [NotNullWhen(true)] out Pickup? pickup)
+    {
+        if (itemPickupBase == null)
         {
-            return pickup;
+            pickup = null;
+            return false;
         }
 
-        return CreateItemWrapper(itemPickupBase);
+        return Dictionary.TryGetValue(itemPickupBase, out pickup) && pickup != null;
     }
 
     /// <summary>

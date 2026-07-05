@@ -4,6 +4,7 @@ using Interactables.Interobjects.DoorUtils;
 using MapGeneration.Distributors;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using UnityEngine;
 using Utils;
@@ -53,8 +54,33 @@ public class Elevator
     /// </summary>
     /// <param name="elevatorChamber">The <see cref="ElevatorChamber"/> of the elevator.</param>
     /// <returns>The requested elevator.</returns>
-    public static Elevator Get(ElevatorChamber elevatorChamber) =>
-        Dictionary.TryGetValue(elevatorChamber, out Elevator generator) ? generator : new Elevator(elevatorChamber);
+    [return: NotNullIfNotNull(nameof(elevatorChamber))]
+    public static Elevator? Get(ElevatorChamber? elevatorChamber)
+    {
+        if (elevatorChamber == null)
+        {
+            return null;
+        }
+
+        return TryGet(elevatorChamber, out Elevator? item) ? item : new Elevator(elevatorChamber);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="Elevator"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="elevatorChamber">The <see cref="ElevatorChamber"/> of the elevator.</param>
+    /// <param name="elevator">The requested elevator wrapper.</param>
+    /// <returns><see langword="true"/> if the elevator wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(ElevatorChamber? elevatorChamber, [NotNullWhen(true)] out Elevator? elevator)
+    {
+        if (elevatorChamber == null)
+        {
+            elevator = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(elevatorChamber, out elevator) && elevator != null;
+    }
 
     /// <summary>
     /// Gets the enumerable of elevators that are assigned to the specific group.
