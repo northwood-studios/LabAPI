@@ -14,6 +14,7 @@ using LabApi.Features.Stores;
 using MapGeneration;
 using Mirror;
 using Mirror.LiteNetLib4Mirror;
+using NorthwoodLib.Pools;
 using PlayerRoles;
 using PlayerRoles.FirstPersonControl;
 using PlayerRoles.FirstPersonControl.NetworkMessages;
@@ -24,10 +25,12 @@ using PlayerRoles.Voice;
 using PlayerStatsSystem;
 using RoundRestarting;
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using UnityEngine;
+using Utils;
 using Utils.Networking;
 using Utils.NonAllocLINQ;
 using VoiceChat;
@@ -460,6 +463,30 @@ public class Player
         players = Get(ReferenceHub.AllHubs.Where(x => x.nicknameSync.Network_myNickSync.StartsWith(input, StringComparison.OrdinalIgnoreCase))).ToList();
 
         return players.Count > 0;
+    }
+
+    /// <summary>
+    /// Gets a collection of parsed players from a standard '%player%' Remote Admin argument.<para/>
+    /// This argument is defined as ids or usernames of players seperated by command. Eg "2.3.4.mynickname".
+    /// </summary>
+    /// <param name="input">The input argument string.</param>
+    /// <returns>A collection of parsed players.</returns>
+    /// <remarks>
+    /// Any incorrectly input player id or username is ignored.
+    /// </remarks>
+    public static IEnumerable<Player> GetFromCommandArguments(string input)
+    {
+        string[] arr = ArrayPool<string>.Shared.Rent(1);
+        arr[0] = input;
+        List<ReferenceHub> hubs = RAUtils.ProcessPlayerIdOrNamesList(new ArraySegment<string>(arr, 0, 1), 0, out _);
+
+        foreach (ReferenceHub hub in hubs)
+        {
+            yield return Get(hub);
+        }
+
+        ListPool<ReferenceHub>.Shared.Return(hubs);
+        ArrayPool<string>.Shared.Return(arr);
     }
 
     #endregion
