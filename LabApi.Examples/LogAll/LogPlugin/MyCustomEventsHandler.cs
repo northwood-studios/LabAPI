@@ -1781,6 +1781,46 @@ internal class MyCustomEventsHandler : CustomEventsHandler
         Logger.Info($"{nameof(OnServerRoomLightChanged)} triggered by {ev.Room} {ev.NewState}");
     }
 
+    public override void OnServerElevatorPickupAdded(ElevatorPickupAddedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerElevatorPickupAdded)} triggered by {ev.Elevator} {ev.Pickup}");
+    }
+
+    public override void OnServerElevatorPlayerAdded(ElevatorPlayerAddedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerElevatorPlayerAdded)} triggered by {ev.Elevator} {ev.Player}");
+    }
+
+    public override void OnServerWaypointToyPickupAdded(WaypointToyPickupAddedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerWaypointToyPickupAdded)} triggered by {ev.Waypoint} {ev.Pickup}");
+    }
+
+    public override void OnServerWaypointToyPlayerAdded(WaypointToyPlayerAddedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerWaypointToyPlayerAdded)} triggered by {ev.Waypoint} {ev.Player}");
+    }
+
+    public override void OnServerElevatorPickupRemoved(ElevatorPickupRemovedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerElevatorPickupRemoved)} triggered by {ev.Elevator} {ev.Pickup}");
+    }
+
+    public override void OnServerElevatorPlayerRemoved(ElevatorPlayerRemovedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerElevatorPlayerRemoved)} triggered by {ev.Elevator} {ev.Player}");
+    }
+
+    public override void OnServerWaypointToyPickupRemoved(WaypointToyPickupRemovedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerWaypointToyPickupRemoved)} triggered by {ev.Waypoint} {ev.Pickup}");
+    }
+
+    public override void OnServerWaypointToyPlayerRemoved(WaypointToyPlayerRemovedEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerWaypointToyPlayerRemoved)} triggered by {ev.Waypoint} {ev.Player}");
+    }
+
     public override void OnPlayerProcessingScp1509Message(PlayerProcessingScp1509MessageEventArgs ev)
     {
         Logger.Info($"{nameof(OnPlayerProcessingScp1509Message)} triggered by {ev.Player} {ev.Scp1509Item} {ev.Message} {ev.AllowInspect} {ev.AllowAttack}");
