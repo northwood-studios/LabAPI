@@ -33,12 +33,24 @@ public class BreakableDoor : Door
             return null;
         }
 
-        if (Dictionary.TryGetValue(baseBreakableDoor, out BreakableDoor door))
+        return TryGet(baseBreakableDoor, out BreakableDoor? item) ? item : (BreakableDoor)CreateDoorWrapper(baseBreakableDoor);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="BreakableDoor"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseBreakableDoor">The <see cref="BaseBreakableDoor"/> of the door.</param>
+    /// <param name="door">The requested door wrapper.</param>
+    /// <returns><see langword="true"/> if the door wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BaseBreakableDoor? baseBreakableDoor, [NotNullWhen(true)] out BreakableDoor? door)
+    {
+        if (baseBreakableDoor == null)
         {
-            return door;
+            door = null;
+            return false;
         }
 
-        return (BreakableDoor)CreateDoorWrapper(baseBreakableDoor);
+        return Dictionary.TryGetValue(baseBreakableDoor, out door) && door != null;
     }
 
     /// <summary>

@@ -1,8 +1,10 @@
 ﻿using Interactables.Interobjects;
 using Interactables.Interobjects.DoorUtils;
+using System.Buffers.Text;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using UnityEngine;
 using BaseCheckpointDoor = Interactables.Interobjects.CheckpointDoor;
 
 namespace LabApi.Features.Wrappers;
@@ -35,12 +37,24 @@ public class CheckpointDoor : Door
             return null;
         }
 
-        if (Dictionary.TryGetValue(baseCheckpointDoor, out CheckpointDoor door))
+        return TryGet(baseCheckpointDoor, out CheckpointDoor? item) ? item : (CheckpointDoor)CreateDoorWrapper(baseCheckpointDoor);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="CheckpointDoor"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseCheckpointDoor">The <see cref="BaseCheckpointDoor"/> of the door.</param>
+    /// <param name="door">The requested door wrapper.</param>
+    /// <returns><see langword="true"/> if the door wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BaseCheckpointDoor? baseCheckpointDoor, [NotNullWhen(true)] out CheckpointDoor? door)
+    {
+        if (baseCheckpointDoor == null)
         {
-            return door;
+            door = null;
+            return false;
         }
 
-        return (CheckpointDoor)CreateDoorWrapper(baseCheckpointDoor);
+        return Dictionary.TryGetValue(baseCheckpointDoor, out door) && door != null;
     }
 
     /// <summary>

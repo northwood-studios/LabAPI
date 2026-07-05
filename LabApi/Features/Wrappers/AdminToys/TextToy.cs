@@ -68,7 +68,7 @@ public class TextToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(baseTextToy, out TextToy item) ? item : (TextToy)CreateAdminToyWrapper(baseTextToy);
+        return Dictionary.TryGetValue(baseTextToy, out TextToy? item) ? item : (TextToy)CreateAdminToyWrapper(baseTextToy);
     }
 
     /// <summary>
@@ -76,11 +76,16 @@ public class TextToy : AdminToy
     /// </summary>
     /// <param name="baseTextToy">The <see cref="Base"/> of the text toy.</param>
     /// <param name="textToy">The requested text toy.</param>
-    /// <returns><see langword="True"/> if the text toy exists, otherwise <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if the text toy exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(BaseTextToy? baseTextToy, [NotNullWhen(true)] out TextToy? textToy)
     {
-        textToy = Get(baseTextToy);
-        return textToy != null;
+        if (baseTextToy == null)
+        {
+            textToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseTextToy, out textToy) && textToy != null;
     }
 
     /// <summary>

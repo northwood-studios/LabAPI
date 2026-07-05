@@ -66,7 +66,24 @@ public class CapybaraToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(baseCapybaraToy, out CapybaraToy toy) ? toy : (CapybaraToy)CreateAdminToyWrapper(baseCapybaraToy);
+        return TryGet(baseCapybaraToy, out CapybaraToy? toy) ? toy : (CapybaraToy)CreateAdminToyWrapper(baseCapybaraToy);
+    }
+
+    /// <summary>
+    /// Tries to get the capybara toy wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseCapybaraToy">The <see cref="Base"/> of the capybara toy.</param>
+    /// <param name="capybaraToy">The requested capybara toy.</param>
+    /// <returns><see langword="true"/> if the capybara toy exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BaseCapybaraToy? baseCapybaraToy, [NotNullWhen(true)] out CapybaraToy? capybaraToy)
+    {
+        if (baseCapybaraToy == null)
+        {
+            capybaraToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseCapybaraToy, out capybaraToy) && capybaraToy != null;
     }
 
     /// <summary>

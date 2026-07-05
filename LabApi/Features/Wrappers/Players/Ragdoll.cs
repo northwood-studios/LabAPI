@@ -8,6 +8,7 @@ using PlayerStatsSystem;
 using RelativePositioning;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
 namespace LabApi.Features.Wrappers;
@@ -59,6 +60,18 @@ public class Ragdoll
     /// <param name="ragdoll">The ragdoll.</param>
     /// <returns>The requested ragdoll.</returns>
     public static Ragdoll Get(BasicRagdoll ragdoll) => Dictionary.TryGetValue(ragdoll, out Ragdoll rag) ? rag : new Ragdoll(ragdoll);
+
+    /// <summary>
+    /// Tries to get the <see cref="Ragdoll"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseRagdoll">The <see cref="BasicRagdoll"/> of the ragdoll.</param>
+    /// <param name="ragdoll">The requested ragdoll wrapper.</param>
+    /// <returns><see langword="true"/> if the ragdoll wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BasicRagdoll baseRagdoll, [NotNullWhen(true)] out Ragdoll? ragdoll)
+    {
+        ragdoll = Get(baseRagdoll);
+        return ragdoll != null;
+    }
 
     /// <summary>
     /// Initializes the <see cref="Ragdoll"/> class to subscribe to <see cref="RagdollManager"/> events and handle the ragdoll caching.

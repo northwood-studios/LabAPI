@@ -36,6 +36,18 @@ public class MicroPedestal : Locker
     }
 
     /// <summary>
+    /// Tries to get the <see cref="MicroPedestal"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="basePedestal">The <see cref="MicroHIDPedestal"/> of the micro pedestal.</param>
+    /// <param name="pedestal">The requested micro pedestal wrapper.</param>
+    /// <returns><see langword="true"/> if the micro pedestal wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(MicroHIDPedestal? basePedestal, [NotNullWhen(true)] out MicroPedestal? pedestal)
+    {
+        pedestal = Get(basePedestal);
+        return pedestal != null;
+    }
+
+    /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
     /// <param name="pedestal">The base <see cref="Base"/> object.</param>

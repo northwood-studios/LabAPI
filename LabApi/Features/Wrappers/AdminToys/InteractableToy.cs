@@ -67,7 +67,7 @@ public class InteractableToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(baseInteractableToy, out InteractableToy item) ? item : (InteractableToy)CreateAdminToyWrapper(baseInteractableToy);
+        return TryGet(baseInteractableToy, out InteractableToy? item) ? item : (InteractableToy)CreateAdminToyWrapper(baseInteractableToy);
     }
 
     /// <summary>
@@ -78,8 +78,13 @@ public class InteractableToy : AdminToy
     /// <returns>True if the interactable toy exists, otherwise false.</returns>
     public static bool TryGet(InvisibleInteractableToy? baseInteractableToy, [NotNullWhen(true)] out InteractableToy? interactableToy)
     {
-        interactableToy = Get(baseInteractableToy);
-        return interactableToy != null;
+        if (baseInteractableToy == null)
+        {
+            interactableToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseInteractableToy, out interactableToy) && interactableToy != null;
     }
 
     /// <summary>

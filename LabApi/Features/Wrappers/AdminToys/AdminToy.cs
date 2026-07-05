@@ -41,7 +41,7 @@ public class AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(adminToyBase, out AdminToy item) ? item : CreateAdminToyWrapper(adminToyBase);
+        return TryGet(adminToyBase, out AdminToy? item) ? item : CreateAdminToyWrapper(adminToyBase);
     }
 
     /// <summary>
@@ -52,8 +52,13 @@ public class AdminToy
     /// <returns>True if the admin toy exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(AdminToyBase? adminToyBase, [NotNullWhen(true)] out AdminToy? adminToy)
     {
-        adminToy = Get(adminToyBase);
-        return adminToy != null;
+        if (adminToyBase == null)
+        {
+            adminToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(adminToyBase, out adminToy) && adminToy != null;
     }
 
     /// <summary>

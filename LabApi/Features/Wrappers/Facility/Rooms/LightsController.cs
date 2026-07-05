@@ -37,6 +37,18 @@ public class LightsController
     }
 
     /// <summary>
+    /// Tries to get the <see cref="LightsController"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseController">The <see cref="RoomLightController"/> of the room.</param>
+    /// <param name="controller">The requested light controller wrapper.</param>
+    /// <returns><see langword="true"/> if the light controller wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(RoomLightController baseController, [NotNullWhen(true)] out LightsController? controller)
+    {
+        controller = Get(baseController);
+        return controller != null;
+    }
+
+    /// <summary>
     /// Initializes the Room wrapper by subscribing to the <see cref="RoomLightController"/> events.
     /// </summary>
     [InitializeWrapper]

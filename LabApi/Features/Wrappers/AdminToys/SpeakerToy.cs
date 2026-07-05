@@ -108,7 +108,7 @@ public class SpeakerToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(baseSpeakerToy, out SpeakerToy toy) ? toy : (SpeakerToy)CreateAdminToyWrapper(baseSpeakerToy);
+        return TryGet(baseSpeakerToy, out SpeakerToy? toy) ? toy : (SpeakerToy)CreateAdminToyWrapper(baseSpeakerToy);
     }
 
     /// <summary>
@@ -116,11 +116,16 @@ public class SpeakerToy : AdminToy
     /// </summary>
     /// <param name="baseSpeakerToy">The <see cref="Base"/> of the speaker toy.</param>
     /// <param name="speakerToy">The requested speaker toy.</param>
-    /// <returns><see langword="True"/> if the speaker exists, otherwise <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if the speaker exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(BaseSpeakerToy? baseSpeakerToy, [NotNullWhen(true)] out SpeakerToy? speakerToy)
     {
-        speakerToy = Get(baseSpeakerToy);
-        return speakerToy != null;
+        if (baseSpeakerToy == null)
+        {
+            speakerToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseSpeakerToy, out speakerToy) && speakerToy != null;
     }
 
     /// <summary>

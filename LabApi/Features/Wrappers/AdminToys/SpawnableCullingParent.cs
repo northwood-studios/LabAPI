@@ -84,7 +84,7 @@ public class SpawnableCullingParent
             return null;
         }
 
-        return Dictionary.TryGetValue(cullingBase, out SpawnableCullingParent item) ? item : new SpawnableCullingParent(cullingBase);
+        return TryGet(cullingBase, out SpawnableCullingParent? item) ? item : new SpawnableCullingParent(cullingBase);
     }
 
     /// <summary>
@@ -92,11 +92,16 @@ public class SpawnableCullingParent
     /// </summary>
     /// <param name="adminToyBase">The <see cref="Base"/> of the cullable parent.</param>
     /// <param name="adminToy">The requested culling parent.</param>
-    /// <returns><see langword="True"/> if the culling parent exists, otherwise <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if the culling parent exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(BaseCullingParent? adminToyBase, [NotNullWhen(true)] out SpawnableCullingParent? adminToy)
     {
-        adminToy = Get(adminToyBase);
-        return adminToy != null;
+        if (adminToyBase == null)
+        {
+            adminToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(adminToyBase, out adminToy) && adminToy != null;
     }
 
     /// <summary>

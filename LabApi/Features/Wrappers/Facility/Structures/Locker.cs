@@ -37,7 +37,24 @@ public class Locker : Structure
             return null;
         }
 
-        return Dictionary.TryGetValue(baseLocker, out Locker found) ? found : (Locker)CreateStructureWrapper(baseLocker);
+        return TryGet(baseLocker, out Locker? found) ? found : (Locker)CreateStructureWrapper(baseLocker);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="Locker"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseLocker">The <see cref="BaseLocker"/> of the locker.</param>
+    /// <param name="locker">The requested locker wrapper.</param>
+    /// <returns><see langword="true"/> if the locker wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BaseLocker? baseLocker, [NotNullWhen(true)] out Locker? locker)
+    {
+        if (baseLocker == null)
+        {
+            locker = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseLocker, out locker) && locker != null;
     }
 
     /// <summary>

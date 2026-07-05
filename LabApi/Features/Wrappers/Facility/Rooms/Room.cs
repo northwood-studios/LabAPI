@@ -140,6 +140,18 @@ public class Room
     }
 
     /// <summary>
+    /// Tries to get the <see cref="Room"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="roomIdentifier">The <see cref="RoomIdentifier"/> of the room.</param>
+    /// <param name="room">The requested room wrapper.</param>
+    /// <returns><see langword="true"/> if the room wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(RoomIdentifier? roomIdentifier, [NotNullWhen(true)] out Room? room)
+    {
+        room = Get(roomIdentifier);
+        return room != null;
+    }
+
+    /// <summary>
     /// Gets the room by its <see cref="RoomName"/>.
     /// </summary>
     /// <param name="roomName">The name of the room.</param>

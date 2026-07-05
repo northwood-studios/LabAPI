@@ -67,7 +67,7 @@ public class PrimitiveObjectToy : AdminToy
             return null;
         }
 
-        return Dictionary.TryGetValue(primitiveObjectToy, out PrimitiveObjectToy item) ? item : (PrimitiveObjectToy)CreateAdminToyWrapper(primitiveObjectToy);
+        return TryGet(primitiveObjectToy, out PrimitiveObjectToy? item) ? item : (PrimitiveObjectToy)CreateAdminToyWrapper(primitiveObjectToy);
     }
 
     /// <summary>
@@ -75,11 +75,16 @@ public class PrimitiveObjectToy : AdminToy
     /// </summary>
     /// <param name="basePrimitiveObjectToy">The <see cref="Base"/> of the primitive object toy.</param>
     /// <param name="primitiveObjectToy">The requested primitive object toy.</param>
-    /// <returns><see langword="True"/> if the primitive object exists, otherwise <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if the primitive object exists, otherwise <see langword="false"/>.</returns>
     public static bool TryGet(BasePrimitiveObjectToy? basePrimitiveObjectToy, [NotNullWhen(true)] out PrimitiveObjectToy? primitiveObjectToy)
     {
-        primitiveObjectToy = Get(basePrimitiveObjectToy);
-        return primitiveObjectToy != null;
+        if (basePrimitiveObjectToy == null)
+        {
+            primitiveObjectToy = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(basePrimitiveObjectToy, out primitiveObjectToy) && primitiveObjectToy != null;
     }
 
     /// <summary>

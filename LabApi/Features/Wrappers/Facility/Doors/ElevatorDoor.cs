@@ -34,12 +34,24 @@ public class ElevatorDoor : Door
             return null;
         }
 
-        if (Dictionary.TryGetValue(baseElevatorDoor, out ElevatorDoor door))
+        return TryGet(baseElevatorDoor, out ElevatorDoor? item) ? item : (ElevatorDoor)CreateDoorWrapper(baseElevatorDoor);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="ElevatorDoor"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseElevatorDoor">The <see cref="BaseElevatorDoor"/> of the door.</param>
+    /// <param name="door">The requested door wrapper.</param>
+    /// <returns><see langword="true"/> if the door wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BaseElevatorDoor? baseElevatorDoor, [NotNullWhen(true)] out ElevatorDoor? door)
+    {
+        if (baseElevatorDoor == null)
         {
-            return door;
+            door = null;
+            return false;
         }
 
-        return (ElevatorDoor)CreateDoorWrapper(baseElevatorDoor);
+        return Dictionary.TryGetValue(baseElevatorDoor, out door) && door != null;
     }
 
     /// <summary>

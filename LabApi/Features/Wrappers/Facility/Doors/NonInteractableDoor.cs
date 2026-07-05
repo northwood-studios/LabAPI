@@ -32,12 +32,24 @@ public class NonInteractableDoor : Door
             return null;
         }
 
-        if (Dictionary.TryGetValue(basicNonInteractableDoor, out NonInteractableDoor door))
+        return TryGet(basicNonInteractableDoor, out NonInteractableDoor? item) ? item : (NonInteractableDoor)CreateDoorWrapper(basicNonInteractableDoor);
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="NonInteractableDoor"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="basicNonInteractableDoor">The <see cref="BasicNonInteractableDoor"/> of the door.</param>
+    /// <param name="door">The requested door wrapper.</param>
+    /// <returns><see langword="true"/> if the door wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(BasicNonInteractableDoor? basicNonInteractableDoor, [NotNullWhen(true)] out NonInteractableDoor? door)
+    {
+        if (basicNonInteractableDoor == null)
         {
-            return door;
+            door = null;
+            return false;
         }
 
-        return (NonInteractableDoor)CreateDoorWrapper(basicNonInteractableDoor);
+        return Dictionary.TryGetValue(basicNonInteractableDoor, out door) && door != null;
     }
 
     /// <summary>

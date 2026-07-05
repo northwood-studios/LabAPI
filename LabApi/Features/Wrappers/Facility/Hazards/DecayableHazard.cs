@@ -33,7 +33,24 @@ public class DecayableHazard : Hazard
             return null;
         }
 
-        return Dictionary.TryGetValue(hazard, out DecayableHazard decHazard) ? decHazard : (DecayableHazard)CreateItemWrapper(hazard)!;
+        return TryGet(hazard, out DecayableHazard? decHazard) ? decHazard : (DecayableHazard)CreateItemWrapper(hazard)!;
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="DecayableHazard"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseHazard">The <see cref="TemporaryHazard"/> of the hazard.</param>
+    /// <param name="hazard">The requested hazard wrapper.</param>
+    /// <returns><see langword="true"/> if the hazard wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(TemporaryHazard? baseHazard, [NotNullWhen(true)] out DecayableHazard? hazard)
+    {
+        if (baseHazard == null)
+        {
+            hazard = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseHazard, out hazard) && hazard != null;
     }
 
     /// <summary>

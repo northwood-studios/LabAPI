@@ -74,7 +74,24 @@ public class AmnesticCloudHazard : DecayableHazard
             return null;
         }
 
-        return Dictionary.TryGetValue(hazard, out AmnesticCloudHazard decHazard) ? decHazard : (AmnesticCloudHazard)CreateItemWrapper(hazard)!;
+        return TryGet(hazard, out AmnesticCloudHazard? decHazard) ? decHazard : (AmnesticCloudHazard)CreateItemWrapper(hazard)!;
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="AmnesticCloudHazard"/> wrapper from the <see cref="Dictionary"/>.
+    /// </summary>
+    /// <param name="baseHazard">The <see cref="Scp939AmnesticCloudInstance"/> of the hazard.</param>
+    /// <param name="hazard">The requested hazard wrapper.</param>
+    /// <returns><see langword="true"/> if the hazard wrapper exists, otherwise <see langword="false"/>.</returns>
+    public static bool TryGet(Scp939AmnesticCloudInstance? baseHazard, [NotNullWhen(true)] out AmnesticCloudHazard? hazard)
+    {
+        if (baseHazard == null)
+        {
+            hazard = null;
+            return false;
+        }
+
+        return Dictionary.TryGetValue(baseHazard, out hazard) && hazard != null;
     }
 
     /// <summary>
