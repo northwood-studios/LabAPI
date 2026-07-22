@@ -62,6 +62,11 @@ public static class Map
     public static IReadOnlyCollection<Ragdoll> Ragdolls => Ragdoll.List;
 
     /// <summary>
+    /// Gets all the <see cref="Locker">lockers</see>.
+    /// </summary>
+    public static IReadOnlyCollection<Locker> Lockers => Locker.List;
+
+    /// <summary>
     /// Represents the bounds for the default escape zone on surface.
     /// </summary>
     /// <remarks>
@@ -238,10 +243,9 @@ public static class Map
     /// Gets a random <see cref="Locker"/>.
     /// </summary>
     /// <returns>The random locker if there were any lockers otherwise null.</returns>
-    // TODO: use wrapper type
     public static Locker? GetRandomLocker()
     {
-        throw new NotImplementedException();
+        return Lockers.Count != 0 ? Lockers.ElementAt(UnityEngine.Random.Range(0, Lockers.Count)) : null;
     }
 
     /// <summary>
@@ -249,10 +253,12 @@ public static class Map
     /// </summary>
     /// <param name="zone">The zone to pick a random locker from.</param>
     /// <returns>The random locker if there were any lockers in the zone otherwise null.</returns>
-    // TODO: use wrapper type
     public static Locker? GetRandomLocker(FacilityZone zone)
     {
-        throw new NotImplementedException();
+        // TODO: use zone wrapper.
+        IEnumerable<Locker> lockers = Lockers.Where(x => x.Room?.Zone == zone);
+        int count = lockers.Count();
+        return count != 0 ? lockers.ElementAt(UnityEngine.Random.Range(0, count)) : null;
     }
 
     /// <summary>
@@ -260,10 +266,12 @@ public static class Map
     /// </summary>
     /// <param name="zones">The zones to pick a random locker from.</param>
     /// <returns>The random locker if there were any lockers in the zones otherwise null.</returns>
-    // TODO: use wrapper type
     public static Locker? GetRandomLocker(IEnumerable<FacilityZone> zones)
     {
-        throw new NotImplementedException();
+        // TODO: use zone wrapper.
+        IEnumerable<Locker> lockers = Lockers.Where(x => x.Room != null && zones.Contains(x.Room.Zone));
+        int count = lockers.Count();
+        return count != 0 ? lockers.ElementAt(UnityEngine.Random.Range(0, count)) : null;
     }
 
     /// <summary>
@@ -307,10 +315,12 @@ public static class Map
     /// </summary>
     /// <param name="zone">The zone to pick a random pickup from.</param>
     /// <returns>The random pickup if there were any in the zone otherwise null.</returns>
-    // TODO: implement once pickup is given a Room property
     public static Pickup? GetRandomPickup(FacilityZone zone)
     {
-        throw new NotImplementedException();
+        // TODO: use zone wrapper.
+        IEnumerable<Pickup> pickups = Pickups.Where(x => x.Room?.Zone == zone);
+        int count = pickups.Count();
+        return count != 0 ? pickups.ElementAt(UnityEngine.Random.Range(0, count)) : null;
     }
 
     /// <summary>
@@ -318,10 +328,12 @@ public static class Map
     /// </summary>
     /// <param name="zones">The zones to pick a random pickup form.</param>
     /// <returns>The random pickup if there were any in the zones otherwise null.</returns>
-    // TODO: implement once pickup is given a Room property
     public static Pickup? GetRandomPickup(IEnumerable<FacilityZone> zones)
     {
-        throw new NotImplementedException();
+        // TODO: use zone wrapper.
+        IEnumerable<Pickup> pickups = Pickups.Where(x => x.Room != null && zones.Contains(x.Room.Zone));
+        int count = pickups.Count();
+        return count != 0 ? pickups.ElementAt(UnityEngine.Random.Range(0, count)) : null;
     }
 
     /// <summary>
