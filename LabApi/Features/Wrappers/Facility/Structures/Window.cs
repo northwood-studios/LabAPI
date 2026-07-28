@@ -1,5 +1,5 @@
 ﻿using Generators;
-using MapGeneration.Distributors;
+using MapGeneration.Spawnables;
 using PlayerStatsSystem;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -8,14 +8,14 @@ using UnityEngine;
 namespace LabApi.Features.Wrappers;
 
 /// <summary>
-/// The wrapper over the <see cref="BreakableWindow"/> object.
+/// The wrapper over the <see cref="BreakableGlass"/> object.
 /// </summary>
 public class Window
 {
     /// <summary>
-    /// Contains all the cached structures, accessible through their <see cref="BreakableWindow"/>.
+    /// Contains all the cached structures, accessible through their <see cref="BreakableGlass"/>.
     /// </summary>
-    public static Dictionary<BreakableWindow, Window> Dictionary { get; } = [];
+    public static Dictionary<BreakableGlass, Window> Dictionary { get; } = [];
 
     /// <summary>
     /// A reference to all <see cref="Structure"/> instances.
@@ -23,12 +23,12 @@ public class Window
     public static IReadOnlyCollection<Window> List => Dictionary.Values;
 
     /// <summary>
-    /// Gets the structure wrapper from the <see cref="Dictionary"/> or creates a new one if it doesn't exist and the provided <see cref="BreakableWindow"/> was not <see langword="null"/>.
+    /// Gets the structure wrapper from the <see cref="Dictionary"/> or creates a new one if it doesn't exist and the provided <see cref="BreakableGlass"/> was not <see langword="null"/>.
     /// </summary>
     /// <param name="breakableWindow">The <see cref="Base"/> of the window.</param>
     /// <returns>The requested structure or <see langword="null"/>.</returns>
     [return: NotNullIfNotNull(nameof(breakableWindow))]
-    public static Window? Get(BreakableWindow? breakableWindow)
+    public static Window? Get(BreakableGlass? breakableWindow)
     {
         if (breakableWindow == null)
         {
@@ -44,27 +44,27 @@ public class Window
     /// <param name="breakableWindow">The <see cref="Base"/> of the window.</param>
     /// <param name="window">The requested window.</param>
     /// <returns><see langword="true"/> of the structure exists, otherwise <see langword="false"/>.</returns>
-    public static bool TryGet(BreakableWindow? breakableWindow, [NotNullWhen(true)] out Window? window)
+    public static bool TryGet(BreakableGlass? breakableWindow, [NotNullWhen(true)] out Window? window)
     {
         window = Get(breakableWindow);
         return window != null;
     }
 
     /// <summary>
-    /// Initializes the <see cref="Window"/> wrapper by subscribing to <see cref="BreakableWindow"/> events.
+    /// Initializes the <see cref="Window"/> wrapper by subscribing to <see cref="BreakableGlass"/> events.
     /// </summary>
     [InitializeWrapper]
     internal static void Initialize()
     {
-        BreakableWindow.OnAdded += OnAdded;
-        BreakableWindow.OnDestroyed += OnRemoved;
+        BreakableGlass.OnAdded += OnAdded;
+        BreakableGlass.OnDestroyed += OnRemoved;
     }
 
     /// <summary>
     /// Private method to handle the creation of new windows in the server.
     /// </summary>
-    /// <param name="structure">The <see cref="BreakableWindow"/> that was created.</param>
-    private static void OnAdded(BreakableWindow structure)
+    /// <param name="structure">The <see cref="BreakableGlass"/> that was created.</param>
+    private static void OnAdded(BreakableGlass structure)
     {
         if (!Dictionary.ContainsKey(structure))
         {
@@ -75,8 +75,8 @@ public class Window
     /// <summary>
     /// Private method to handle the removal of windows from the server.
     /// </summary>
-    /// <param name="spawnableStructure">The <see cref="BreakableWindow"/> that was removed.</param>
-    private static void OnRemoved(BreakableWindow spawnableStructure)
+    /// <param name="spawnableStructure">The <see cref="BreakableGlass"/> that was removed.</param>
+    private static void OnRemoved(BreakableGlass spawnableStructure)
     {
         if (Dictionary.TryGetValue(spawnableStructure, out Window structure))
         {
@@ -87,8 +87,8 @@ public class Window
     /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
-    /// <param name="breakableWindow">The base <see cref="BreakableWindow"/> object.</param>
-    internal Window(BreakableWindow breakableWindow)
+    /// <param name="breakableWindow">The base <see cref="BreakableGlass"/> object.</param>
+    internal Window(BreakableGlass breakableWindow)
     {
         Base = breakableWindow;
 
@@ -99,9 +99,9 @@ public class Window
     }
 
     /// <summary>
-    /// The base <see cref="SpawnableStructure"/> object.
+    /// The base <see cref="BreakableGlass"/> object.
     /// </summary>
-    public BreakableWindow Base { get; }
+    public BreakableGlass Base { get; }
 
     /// <summary>
     /// Gets the structure's <see cref="UnityEngine.GameObject"/>.
@@ -121,7 +121,7 @@ public class Window
     /// <summary>
     /// Gets whether the window is broken.
     /// </summary>
-    public bool IsBroken => Base.NetworkIsBroken;
+    public bool IsBroken => Base.IsBroken;
 
     /// <summary>
     /// Gets or sets window's health.

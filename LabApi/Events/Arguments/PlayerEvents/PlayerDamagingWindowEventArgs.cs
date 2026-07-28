@@ -1,5 +1,6 @@
 ﻿using LabApi.Events.Arguments.Interfaces;
 using LabApi.Features.Wrappers;
+using MapGeneration.Spawnables;
 using PlayerStatsSystem;
 using System;
 
@@ -16,7 +17,7 @@ public class PlayerDamagingWindowEventArgs : EventArgs, ICancellableEvent, IPlay
     /// <param name="hub">The player who is damaging the window.</param>
     /// <param name="window">The window.</param>
     /// <param name="damageHandler">The damage handler.</param>
-    public PlayerDamagingWindowEventArgs(ReferenceHub hub, BreakableWindow window, DamageHandlerBase damageHandler)
+    public PlayerDamagingWindowEventArgs(ReferenceHub hub, BreakableGlass window, DamageHandlerBase damageHandler)
     {
         IsAllowed = true;
         Player = Player.Get(hub);
@@ -32,7 +33,7 @@ public class PlayerDamagingWindowEventArgs : EventArgs, ICancellableEvent, IPlay
     /// <summary>
     /// Gets the window.
     /// </summary>
-    public BreakableWindow Window { get; }
+    public BreakableGlass Window { get; }
 
     /// <summary>
     /// Gets the damage handler.
