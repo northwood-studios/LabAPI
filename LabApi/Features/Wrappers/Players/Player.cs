@@ -1157,7 +1157,7 @@ public class Player
     /// <summary>
     /// Gets a value indicating whether the player is speaking.
     /// </summary>
-    public bool IsSpeaking => VoiceModule != null && VoiceModule.IsSpeaking;
+    public bool IsSpeaking => VoiceModule != null && VoiceModule.ServerIsSending;
 
     /// <summary>
     /// Gets a value indicating whether the player is a Global Moderator.
