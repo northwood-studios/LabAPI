@@ -184,16 +184,6 @@ public static partial class ServerEvents
     public static LabEvent<ItemSpawnedEventArgs> ItemSpawned = new();
 
     /// <summary>
-    /// Gets called when the server starts playing C.A.S.S.I.E sentence.
-    /// </summary>
-    public static LabEvent<CassieAnnouncingEventArgs> CassieAnnouncing = new();
-
-    /// <summary>
-    /// Gets called when the server played C.A.S.S.I.E sentence.
-    /// </summary>
-    public static LabEvent<CassieAnnouncedEventArgs> CassieAnnounced = new();
-
-    /// <summary>
     /// Gets called when the server will explode projectile.
     /// </summary>
     public static LabEvent<ProjectileExplodingEventArgs> ProjectileExploding = new();
@@ -332,7 +322,6 @@ public static partial class ServerEvents
     /// Gets called when a player is removed from an elevator.
     /// </summary>
     public static LabEvent<ElevatorPlayerRemovedEventArgs> ElevatorPlayerRemoved = new();
-
     /// <summary>
     /// Gets called when all the plugins are enabled.
     /// </summary>
@@ -347,4 +336,63 @@ public static partial class ServerEvents
     /// Gets called when a keycard pickup got interacted with the door.
     /// </summary>
     public static LabEvent<ThrownKeycardInteractedDoorEventArgs> ThrownKeycardInteractedDoor = new();
+
+    /// <summary>
+    /// Gets called when C.A.S.S.I.E. is about to start add an announcement to the queue.
+    /// </summary>
+    /// <remarks>
+    /// The <see cref="Cassie.CassieAnnouncement.Payload"/> may be incomplete at the time of invocation.
+    /// The payload may get glitchified right before the announcement begins playing.
+    /// SCP termination announcements' payloads are only generated when the announcement starts playing.
+    /// </remarks>
+    public static LabEvent<CassieQueuingAnnouncementEventArgs> CassieQueuingAnnouncement = new();
+
+    /// <summary>
+    /// Gets called when C.A.S.S.I.E. has added an announcement to the queue.
+    /// </summary>
+    /// <remarks>
+    /// The <see cref="Cassie.CassieAnnouncement.Payload"/> may be incomplete at the time of invocation.
+    /// The payload may get glitchified right before the announcement begins playing.
+    /// SCP termination announcements' payloads are only generated when the announcement starts playing.
+    /// </remarks>
+    public static LabEvent<CassieQueuedAnnouncementEventArgs> CassieQueuedAnnouncement = new();
+
+    /// <summary>
+    /// Gets called when C.A.S.S.I.E. is about to start playing an announcement.
+    /// </summary>
+    /// <remarks>
+    /// The <see cref="Cassie.CassieAnnouncement.Payload"/> may be incomplete at the time of invocation.
+    /// The payload may get glitchified right after this event.
+    /// SCP termination announcements' payloads are only generated right after this event.
+    /// </remarks>
+    public static LabEvent<CassiePlayingAnnouncementEventArgs> CassiePlayingAnnouncement = new();
+
+    /// <summary>
+    /// Gets called when C.A.S.S.I.E. has started playing an announcement.
+    /// </summary>
+    public static LabEvent<CassiePlayedAnnouncementEventArgs> CassiePlayedAnnouncement = new();
+
+    /// <summary>
+    /// Gets called when C.A.S.S.I.E. has completed playing an announcement.
+    /// </summary>
+    public static LabEvent<CassieFinishedAnnouncementEventArgs> CassieFinishedAnnouncement = new();
+
+    /// <summary>
+    /// Gets called when C.A.S.S.I.E. is about to cancel a specific announcement.
+    /// </summary>
+    /// <remarks>This event is not invoked when all announcements are cleared.</remarks>
+    /// <seealso cref="CassieClearedQueue"/>
+    public static LabEvent<CassieCancellingAnnouncementEventArgs> CassieCancellingAnnouncement = new();
+
+    /// <summary>
+    /// Gets called when C.A.S.S.I.E. has canceled a specific announcement.
+    /// </summary>
+    /// <remarks>This event is not invoked when all announcements are cleared.</remarks>
+    /// <seealso cref="CassieClearedQueue"/>
+    public static LabEvent<CassieCancelledAnnouncementEventArgs> CassieCancelledAnnouncement = new();
+
+    /// <summary>
+    /// Gets called when the C.A.S.S.I.E. announcement queue has been cleared.
+    /// </summary>
+    public static LabEvent? CassieClearedQueue = new();
 }

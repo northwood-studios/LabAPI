@@ -34,17 +34,23 @@ public static class Cassie
     public static bool IsValid(string word)
         => Announcer.IsValid(word);
 
-    /// <inheritdoc cref="Announcer.CalculateDuration(string, bool, float)"/>
+    /// <inheritdoc cref="Announcer.CalculateDuration(string, CassiePlaybackModifiers)"/>
     [Obsolete("Use Announcer.CalculateDuration(string message, CassiePlaybackModifiers playbackModifiers) instead.", true)]
     public static float CalculateDuration(string message, bool rawNumber = false, float speed = 1f)
-        => Announcer.CalculateDuration(message, rawNumber, speed);
+    {
+        CassiePlaybackModifiers playbackModifiers = new()
+        {
+            Pitch = speed,
+        };
+        return (float)CalculateDuration(message, playbackModifiers);
+    }
 
     /// <inheritdoc cref="Announcer.CalculateDuration(string, CassiePlaybackModifiers)"/>
     [Obsolete("Use Announcer.CalculateDuration(string, CassiePlaybackModifiers) instead.", true)]
     public static double CalculateDuration(string message, CassiePlaybackModifiers playbackModifiers)
         => Announcer.CalculateDuration(message, playbackModifiers);
 
-    /// <inheritdoc cref="Announcer.Message(string, bool, bool, bool, string)"/>
+    /// <inheritdoc cref="Announcer.Message(string, string, bool, float, float)"/>
     [Obsolete("Use Announcer.Message(string message, string customSubtitles = \"\", bool playBackground = true, float priority = 0f, float glitchScale = 1f) instead.", true)]
     public static void Message(string message, bool isHeld = false, bool isNoisy = true, bool isSubtitles = true, string customSubtitles = "")
         => Announcer.Message(message, customSubtitles);
