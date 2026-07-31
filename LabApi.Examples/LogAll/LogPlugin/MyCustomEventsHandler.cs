@@ -1426,16 +1426,6 @@ internal class MyCustomEventsHandler : CustomEventsHandler
         Logger.Info($"{nameof(OnServerItemSpawned)} triggered");
     }
 
-    public override void OnServerCassieAnnouncing(CassieAnnouncingEventArgs ev)
-    {
-        Logger.Info($"{nameof(OnServerCassieAnnouncing)} triggered");
-    }
-
-    public override void OnServerCassieAnnounced(CassieAnnouncedEventArgs ev)
-    {
-        Logger.Info($"{nameof(OnServerCassieAnnounced)} triggered");
-    }
-
     public override void OnServerCassieQueuingScpTermination(CassieQueuingScpTerminationEventArgs ev)
     {
         Logger.Info($"{nameof(OnServerCassieQueuingScpTermination)} triggered");
@@ -1851,6 +1841,46 @@ internal class MyCustomEventsHandler : CustomEventsHandler
         Logger.Info($"{nameof(OnServerThrownKeycardInteractingDoor)} triggered by {ev.Door} {ev.Keycard} {ev.CanOpen}");
     }
 
+
+    public override void OnServerCassieQueuingAnnouncement(CassieQueuingAnnouncementEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerCassieQueuingAnnouncement)} triggered");
+    }
+
+    public override void OnServerCassieQueuedAnnouncement(CassieQueuedAnnouncementEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerCassieQueuedAnnouncement)} triggered");
+    }
+
+    public override void OnServerCassiePlayingAnnouncement(CassiePlayingAnnouncementEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerCassiePlayingAnnouncement)} triggered");
+    }
+
+    public override void OnServerCassiePlayedAnnouncement(CassiePlayedAnnouncementEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerCassiePlayedAnnouncement)} triggered");
+    }
+
+    public override void OnServerCassieFinishedAnnouncement(CassieFinishedAnnouncementEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerCassieFinishedAnnouncement)} triggered");
+    }
+
+    public override void OnServerCassieCancellingAnnouncement(CassieCancellingAnnouncementEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerCassieCancellingAnnouncement)} triggered");
+    }
+
+    public override void OnServerCassieCancelledAnnouncement(CassieCancelledAnnouncementEventArgs ev)
+    {
+        Logger.Info($"{nameof(OnServerCassieCancelledAnnouncement)} triggered");
+    }
+
+    public override void OnServerCassieClearedQueue()
+    {
+        Logger.Info($"{nameof(OnServerCassieClearedQueue)} triggered");
+    }
 
     #region Excluded Events
 

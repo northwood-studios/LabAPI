@@ -53,23 +53,6 @@ public static class Announcer
     /// Calculates duration of specific message.
     /// </summary>
     /// <param name="message">The message.</param>
-    /// <param name="rawNumber">Raw numbers.</param>
-    /// <param name="speed">The speed of the cassie talking.</param>
-    /// <returns>Duration of the specific message in seconds.</returns>
-    [Obsolete("Use CalculateDuration(string message, CassiePlaybackModifiers playbackModifiers) instead.", true)]
-    public static float CalculateDuration(string message, bool rawNumber = false, float speed = 1f)
-    {
-        CassiePlaybackModifiers playbackModifiers = new()
-        {
-            Pitch = speed,
-        };
-        return (float)CalculateDuration(message, playbackModifiers);
-    }
-
-    /// <summary>
-    /// Calculates duration of specific message.
-    /// </summary>
-    /// <param name="message">The message.</param>
     /// <param name="playbackModifiers">The playback modifier.</param>
     /// <returns>Duration of the specific message in seconds.</returns>
     public static double CalculateDuration(string message, CassiePlaybackModifiers playbackModifiers)
@@ -77,18 +60,6 @@ public static class Announcer
         CalculateDuration(message, playbackModifiers, out double time);
         return time;
     }
-
-    /// <summary>
-    /// Queues a custom announcement.
-    /// </summary>
-    /// <param name="message">The sentence CASSIE is supposed to say.</param>
-    /// <param name="isHeld">Sets a minimal 3-second moment of silence before the announcement. For most cases you wanna keep it true.</param>
-    /// <param name="isNoisy">Whether the background noises play.</param>
-    /// <param name="isSubtitles">Show subtitles.</param>
-    /// <param name="customSubtitles">Custom subtitles to appear instead of the actual message.</param>
-    [Obsolete("Use Message(string message, string customSubtitles = \"\", bool playBackground = true, float priority = 0f, float glitchScale = 1f) instead.", true)]
-    public static void Message(string message, bool isHeld = false, bool isNoisy = true, bool isSubtitles = true, string customSubtitles = "")
-        => Message(message, customSubtitles);
 
     /// <summary>
     /// Queues a custom announcement.
@@ -113,7 +84,7 @@ public static class Announcer
     public static void Message(CassieTtsPayload payload, float priority = 0f, float glitchScale = 1f)
     {
         CassieAnnouncement announcement = new(payload, priority, glitchScale);
-        CassieAnnouncementDispatcher.AddToQueue(announcement);
+        announcement.AddToQueue();
     }
 
     /// <summary>
@@ -150,14 +121,14 @@ public static class Announcer
     /// <returns>Converted name.</returns>
     public static string ConvertTeam(Team team, string unitName)
     {
-        string text = "CONTAINMENTUNIT UNKNOWN";
+        const string unknown = "CONTAINMENTUNIT UNKNOWN";
         switch (team)
         {
             case Team.FoundationForces:
                 {
                     if (!NamingRulesManager.TryGetNamingRule(team, out UnitNamingRule unitNamingRule))
                     {
-                        return text;
+                        return unknown;
                     }
 
                     string text2 = unitNamingRule.TranslateToCassie(unitName);
@@ -171,7 +142,7 @@ public static class Announcer
             case Team.ClassD:
                 return "CLASSD PERSONNEL";
             default:
-                return text;
+                return unknown;
         }
     }
 
@@ -197,7 +168,7 @@ public static class Announcer
 
         CassiePlaybackModifiers cassiePlaybackModifiers = default;
         StringBuilder sb = StringBuilderPool.Shared.Rent();
-        numberInterpreter.GetResults(LineDatabase, ref cassiePlaybackModifiers, word, sb, out bool halt);
+        numberInterpreter.GetResults(LineDatabase, ref cassiePlaybackModifiers, word, sb, out _);
 
         return StringBuilderPool.Shared.ToStringReturn(sb);
     }
