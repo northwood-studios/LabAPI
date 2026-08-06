@@ -148,7 +148,8 @@ public class Door
     /// </summary>
     /// <param name="roomId">Target room wrapper.</param>
     /// <returns>An enumerable set of doors.</returns>
-    public static IEnumerable<Door> Get(Room roomId) => Get(roomId.Base);
+    public static IEnumerable<Door> Get(Room roomId)
+        => roomId.Doors;
 
     /// <summary>
     /// Gets the door in specified room.
@@ -156,7 +157,7 @@ public class Door
     /// <param name="roomId">Target room identifier.</param>
     /// <returns>An enumerable set of doors.</returns>
     public static IEnumerable<Door> Get(RoomIdentifier roomId) =>
-        List.Where(x => x.Rooms.First().Equals(roomId));
+        Room.Get(roomId).Doors;
 
     /// <summary>
     /// Initializes the door wrapper class.
