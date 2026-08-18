@@ -87,7 +87,7 @@ public class CustomVectorConverter : IYamlTypeConverter
                 emitter.EmitMapping("x", v.x.ToString(CultureInfo.InvariantCulture));
                 emitter.EmitMapping("y", v.y.ToString(CultureInfo.InvariantCulture));
                 emitter.EmitMapping("z", v.z.ToString(CultureInfo.InvariantCulture));
-                emitter.EmitMapping("w", v.z.ToString(CultureInfo.InvariantCulture));
+                emitter.EmitMapping("w", v.w.ToString(CultureInfo.InvariantCulture));
                 break;
         }
 
