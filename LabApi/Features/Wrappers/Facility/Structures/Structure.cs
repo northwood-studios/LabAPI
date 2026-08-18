@@ -197,7 +197,7 @@ public class Structure
         set
         {
             Transform.position = value;
-            StructurePositionSync.NetworkPosition = value;
+            StructurePositionSync.Network_position = value;
         }
     }
 
@@ -213,7 +213,7 @@ public class Structure
         set
         {
             Transform.rotation = Quaternion.AngleAxis(value, Vector3.up);
-            StructurePositionSync.NetworkRotationY = (sbyte)Mathf.RoundToInt(value / StructurePositionSync.ConversionRate);
+            StructurePositionSync.Network_rotationY = (sbyte)Mathf.RoundToInt(value / StructurePositionSync.ConversionRate);
         }
     }
 
