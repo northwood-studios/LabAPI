@@ -1930,15 +1930,14 @@ public class Player
     /// Redirects player connection to a target server port.
     /// </summary>
     /// <param name="port">The port of the target server.</param>
-    public void RedirectToServer(ushort port) => Connection.Send(new RoundRestartMessage(RoundRestartType.RedirectRestart, 0.1f, port, true, false));
+    public void RedirectToServer(ushort port) => Connection.Send(new RoundRestartMessage(port, 0.1f));
 
     /// <summary>
     /// Tells the player to reconnect to the server.
     /// </summary>
     /// <param name="delay">The delay before reconnecting.</param>
-    /// <param name="isFastRestart">Whether fast restart is enabled.</param>
-    public void Reconnect(float delay = 3f, bool isFastRestart = false) =>
-        Connection.Send(new RoundRestartMessage(isFastRestart ? RoundRestartType.FastRestart : RoundRestartType.FullRestart, delay, 0, true, false));
+    public void Reconnect(float delay = 3f) =>
+        Connection.Send(new RoundRestartMessage(delay));
 
     /// <summary>
     /// Kills the player no matter whats their status. 
