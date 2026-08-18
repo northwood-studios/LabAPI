@@ -129,26 +129,22 @@ public static class Round
     /// <summary>
     /// Restarts the round.
     /// </summary>
-    /// <param name="fastRestart">Whether or not it fast restart is enabled.</param>
     /// <param name="overrideRestartAction">Overrides stop next round action.</param>
     /// <param name="restartAction">The restart action.</param>
-    public static void Restart(bool fastRestart = false, bool overrideRestartAction = false, NextRoundAction restartAction = NextRoundAction.DoNothing)
+    public static void Restart(bool overrideRestartAction = false, NextRoundAction restartAction = NextRoundAction.DoNothing)
     {
         if (overrideRestartAction)
         {
             StopNextRound = restartAction;
         }
 
-        bool prevValue = CustomNetworkManager.EnableFastRestart;
-        CustomNetworkManager.EnableFastRestart = fastRestart;
-        RoundRestart.InitiateRoundRestart();
-        CustomNetworkManager.EnableFastRestart = prevValue;
+        RoundRestart.ServerRestartRound();
     }
 
     /// <summary>
     /// Restarts the round silently.
     /// </summary>
-    public static void RestartSilently() => Restart(true, true, NextRoundAction.DoNothing);
+    public static void RestartSilently() => Restart(true, NextRoundAction.DoNothing);
 
     /// <summary>
     /// Attempts to end the current round.<br></br>

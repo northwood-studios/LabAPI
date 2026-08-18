@@ -407,7 +407,7 @@ public static class Server
     /// <summary>
     /// Restarts the server and reconnects all players.
     /// </summary>
-    public static void Restart() => Round.Restart(false, true, ServerStatic.NextRoundAction.Restart);
+    public static void Restart() => Round.Restart(true, ServerStatic.NextRoundAction.Restart);
 
     /// <summary>
     /// Restarts the server and reconnects all players to target server port.
@@ -415,8 +415,8 @@ public static class Server
     /// <param name="redirectPort">The port number of the server to send all the players too.</param>
     public static void Restart(ushort redirectPort)
     {
-        NetworkServer.SendToAll(new RoundRestartMessage(RoundRestartType.RedirectRestart, 0.1f, redirectPort, true, false));
-        Round.Restart(false, true, ServerStatic.NextRoundAction.Restart);
+        NetworkServer.SendToAll(new RoundRestartMessage(redirectPort, 0.1f));
+        Round.Restart(true, ServerStatic.NextRoundAction.Restart);
     }
 
     /// <summary>
@@ -430,7 +430,7 @@ public static class Server
     /// <param name="redirectPort">The port number of the server to send all the players too.</param>
     public static void Shutdown(ushort redirectPort)
     {
-        NetworkServer.SendToAll(new RoundRestartMessage(RoundRestartType.RedirectRestart, 0.1f, redirectPort, true, false));
+        NetworkServer.SendToAll(new RoundRestartMessage(redirectPort, 0.1f));
         Shutdown();
     }
 
