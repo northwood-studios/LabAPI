@@ -1,6 +1,7 @@
 using CentralAuth;
 using CommandSystem;
 using CustomPlayerEffects;
+using Effects.Outlines;
 using Footprinting;
 using Generators;
 using Hints;
@@ -36,6 +37,7 @@ using Utils.NonAllocLINQ;
 using VoiceChat;
 using VoiceChat.Playbacks;
 using static PlayerStatsSystem.AhpStat;
+using OutlineEffect = Effects.Outlines.OutlineEffect;
 
 namespace LabApi.Features.Wrappers;
 
@@ -1897,6 +1899,32 @@ public class Player
     /// <returns>The <see cref="StatusEffectBase"/> instance of <typeparamref name="T"/>, otherwise <see langword="null"/>.</returns>
     public T? GetEffect<T>()
         where T : StatusEffectBase => ReferenceHub.playerEffectsController.GetEffect<T>();
+
+    /// <summary>
+    /// Attempts to give the player an outline effect.
+    /// </summary>
+    /// <param name="effect">The outline effect to give.</param>
+    /// <returns>Whether the addition was sucessfull. Fails if the player's role is not <see cref="IFpcRole"/>.</returns>
+    public bool TryAddOutline(OutlineEffect effect) => ReferenceHub.TryAddOutlineEffect(effect);
+
+    /// <summary>
+    /// Attempts to remove the outline effect from the player.
+    /// </summary>
+    /// <param name="effect">The outline effect to remove from player.</param>
+    /// <returns>Whether the removal was successful.</returns>
+    public bool TryRemoveOutline(OutlineEffect effect) => ReferenceHub.TryRemoveOutlineEffect(effect);
+
+    /// <summary>
+    /// Attempts to remove the outline effect from the player based on the <see cref="OutlineEffect.OutlineId"/>.
+    /// </summary>
+    /// <param name="id">ID of the outline.</param>
+    /// <returns>Whether the removal was successful.</returns>
+    public bool TryRemoveOutline(int id) => ReferenceHub.TryRemoveOutlineEffect(id);
+
+    /// <summary>
+    /// Removes all active outlines from this player.
+    /// </summary>
+    public void RemoveAllOutlines() => ReferenceHub.RemoveAllOutlines();
 
     /// <summary>
     /// Redirects player connection to a target server port.
