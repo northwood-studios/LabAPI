@@ -1,4 +1,5 @@
-﻿using Generators;
+﻿using Effects.Outlines;
+using Generators;
 using InventorySystem;
 using InventorySystem.Items;
 using InventorySystem.Items.Pickups;
@@ -427,6 +428,32 @@ public class Pickup
     {
         Base.DestroySelf();
     }
+
+    /// <summary>
+    /// Attempts to give the pickup an outline effect.
+    /// </summary>
+    /// <param name="effect">The outline effect to give.</param>
+    /// <returns>Whether the addition was sucessful.</returns>
+    public bool TryAddOutline(OutlineEffect effect) => Base.TryAddOutlineEffect(effect);
+
+    /// <summary>
+    /// Attempts to remove the outline effect from the pickup.
+    /// </summary>
+    /// <param name="effect">The outline effect to remove from pickup.</param>
+    /// <returns>Whether the removal was successful.</returns>
+    public bool TryRemoveOutline(OutlineEffect effect) => Base.TryRemoveOutlineEffect(effect);
+
+    /// <summary>
+    /// Attempts to remove outline effect from the pickup based on the <see cref="OutlineEffect.OutlineId"/>.
+    /// </summary>
+    /// <param name="id">ID of the outline.</param>
+    /// <returns>Whether the removal was successful.</returns>
+    public bool TryRemoveOutline(int id) => Base.TryRemoveOutlineEffect(id);
+
+    /// <summary>
+    /// Removes all active outlines from this pickup.
+    /// </summary>
+    public void RemoveAllOutlines() => Base.RemoveAllOutlines();
 
     /// <inheritdoc />
     public override string ToString()
