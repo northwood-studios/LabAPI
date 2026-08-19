@@ -18,7 +18,7 @@
 		<RepositoryUrl>https://github.com/northwood-studios/LabAPI/</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<Copyright>© 2026 Northwood Studios</Copyright>
-		
+
 		<Nullable>enable</Nullable>
 		<Platforms>AnyCPU</Platforms>
 
@@ -27,25 +27,25 @@
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>
-		
+
 		<DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
-		
+
 		<CodeAnalysisRuleSet>$(SolutionDir)StyleCopAnalyzers.ruleset</CodeAnalysisRuleSet>
 	</PropertyGroup>
-	
+
 	<ItemGroup>
-	  <None Remove="stylecop.json" />
-	  <AdditionalFiles Include="stylecop.json" />
+		<None Remove="stylecop.json" />
+		<AdditionalFiles Include="stylecop.json" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="StyleCop.Analyzers.Unstable" Version="1.2.0.556">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="YamlDotNet" Version="11.0.1" />
 	</ItemGroup>
-	
+
 	<PropertyGroup>
 		<TextTemplateTransformSkipUpToDate>false</TextTemplateTransformSkipUpToDate>
 	</PropertyGroup>
@@ -56,35 +56,32 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Reference Include="MEC" HintPath="$(SL_REFERENCES)\MEC.dll" />
-		<Reference Include="Assembly-CSharp" HintPath="$(SL_REFERENCES)\Assembly-CSharp.dll" />
-		<Reference Include="Assembly-CSharp-firstpass" HintPath="$(SL_REFERENCES)\Assembly-CSharp-firstpass.dll" />
-		<Reference Include="Northwood.SCPSL" HintPath="$(SL_REFERENCES)\Northwood.SCPSL.dll" />
-		<Reference Include="CommandSystem.Core" HintPath="$(SL_REFERENCES)\CommandSystem.Core.dll" />
-		<Reference Include="Mirror" HintPath="$(SL_REFERENCES)\Mirror.dll" />
-		<Reference Include="LiteNetLib4Mirror" HintPath="$(SL_REFERENCES)\LiteNetLib4Mirror.dll" />
-		<Reference Include="NorthwoodLib" HintPath="$(SL_REFERENCES)\NorthwoodLib.dll" />
-		<Reference Include="Pooling" HintPath="$(SL_REFERENCES)\Pooling.dll" />
-		<Reference Include="UnityEngine.CoreModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.CoreModule.dll" />
-		<Reference Include="UnityEngine.PhysicsModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.PhysicsModule.dll" />
-		<Reference Include="UnityEngine.AudioModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.AudioModule.dll" />
+		<Reference Include="MEC" HintPath="$(SL_REFERENCES)\MEC.dll" Private="false" />
+		<Reference Include="Northwood.SCPSL" HintPath="$(SL_REFERENCES)\Northwood.SCPSL.dll" Private="false" />
+		<Reference Include="CommandSystem.Core" HintPath="$(SL_REFERENCES)\CommandSystem.Core.dll" Private="false" />
+		<Reference Include="Mirror" HintPath="$(SL_REFERENCES)\Mirror.dll" Private="false" />
+		<Reference Include="LiteNetLib4Mirror" HintPath="$(SL_REFERENCES)\LiteNetLib4Mirror.dll" Private="false" />
+		<Reference Include="NorthwoodLib" HintPath="$(SL_REFERENCES)\NorthwoodLib.dll" Private="false" />
+		<Reference Include="Pooling" HintPath="$(SL_REFERENCES)\Pooling.dll" Private="false" />
+		<Reference Include="UnityEngine.CoreModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.CoreModule.dll" Private="false" />
+		<Reference Include="UnityEngine.PhysicsModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.PhysicsModule.dll" Private="false" />
+		<Reference Include="UnityEngine.AudioModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.AudioModule.dll" Private="false" />
 		<Reference Include="mscorlib" HintPath="$(UNITY_REFERENCES)\mscorlib.dll" />
 		<Reference Include="System" HintPath="$(UNITY_REFERENCES)\System.dll" />
 		<Reference Include="System.Core" HintPath="$(UNITY_REFERENCES)\System.Core.dll" />
-		<Reference Include="netstandard" HintPath="$(UNITY_REFERENCES)\netstandard.dll" />
 	</ItemGroup>
 
-    <ItemGroup>
-        <ProjectReference Include="..\LabApi.SourceGenerators\LabApi.SourceGenerators\LabApi.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-    </ItemGroup>
-    
-    <Import Project="GenerateCompiledVersion.props" />
-    
-    <ItemGroup>
-        <None Remove="GenerateCompiledVersion.props" />
-    </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\LabApi.SourceGenerators\LabApi.SourceGenerators\LabApi.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+	</ItemGroup>
+
+	<Import Project="GenerateCompiledVersion.props" />
+
+	<ItemGroup>
+		<None Remove="GenerateCompiledVersion.props" />
+	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<Copy SourceFiles="$(TargetDir)$(TargetName).dll" DestinationFolder="$(SL_SOURCE)\Assets\Plugins" Condition=" '$(SL_SOURCE)' != '' " />
-	</Target>	
+	</Target>
 </Project>
