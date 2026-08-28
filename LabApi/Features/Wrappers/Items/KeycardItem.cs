@@ -90,8 +90,85 @@ public class KeycardItem : Item
         CreateCustomCard(ItemType.KeycardCustomManagement, targetPlayer, itemName, permissions, (Color32)permissionsColor, (Color32)keycardColor, cardLabel, (Color32)labelColor);
 
     /// <summary>
+    /// Creates custom <see cref="ItemType.KeycardCustomSite02"/> and gives it to the <paramref name="parameters.Player"/>.
+    /// </summary>
+    /// <param name="player">The player who should receive the keycard.</param>
+    /// <param name="parameters">The parameters for the Site-02 keycard.</param>
+    /// <returns>The keycard item. Or <see langword="null"/> if the item couldn't be given to the target player.
+    /// </returns>
+    public static KeycardItem? CreateCustomKeycardSite02(Player player, CustomKeycardSite02Params parameters) =>
+        CreateCustomCard(
+            ItemType.KeycardCustomSite02,
+            player,
+            parameters.ItemName,
+            parameters.Permissions,
+            (Color32)parameters.PermissionsColor,
+            (Color32)parameters.KeycardColor,
+            parameters.CardLabel,
+            (Color32)parameters.LabelColor,
+            parameters.HolderName,
+            parameters.WearLevel
+        );
+
+    /// <summary>
+    /// Creates custom <see cref="ItemType.KeycardCustomTaskForce"/> and gives it to the <paramref name="parameters.Player"/>.
+    /// </summary>
+    /// <param name="player">The player who should receive the keycard.</param>
+    /// <param name="parameters">The parameters for the Task Force keycard.</param>
+    /// <returns>The keycard item. Or <see langword="null"/> if the item couldn't be given to the target player.</returns>
+    public static KeycardItem? CreateCustomKeycardTaskForce(Player player, CustomKeycardTaskForceParams parameters) =>
+        CreateCustomCard(
+            ItemType.KeycardCustomTaskForce,
+            player,
+            parameters.ItemName,
+            parameters.Permissions,
+            (Color32)parameters.PermissionsColor,
+            (Color32)parameters.KeycardColor,
+            parameters.HolderName,
+            parameters.SerialLabel,
+            parameters.RankIndex
+        );
+
+    /// <summary>
+    /// Creates custom <see cref="ItemType.KeycardCustomMetalCase"/> and gives it to the <paramref name="parameters.Player"/>.
+    /// </summary>
+    /// <param name="player">The player who should receive the keycard.</param>
+    /// <param name="parameters">The parameters for the Metal Case keycard.</param>
+    /// <returns>The keycard item. Or <see langword="null"/> if the item couldn't be given to the target player.</returns>
+    public static KeycardItem? CreateCustomKeycardMetal(Player player, CustomKeycardMetalParams parameters) =>
+        CreateCustomCard(
+            ItemType.KeycardCustomMetalCase,
+            player,
+            parameters.ItemName,
+            parameters.Permissions,
+            (Color32)parameters.PermissionsColor,
+            (Color32)parameters.KeycardColor,
+            parameters.CardLabel,
+            (Color32)parameters.LabelColor,
+            parameters.HolderName,
+            parameters.SerialLabel
+        );
+
+    /// <summary>
+    /// Creates custom <see cref="ItemType.KeycardCustomManagement"/> and gives it to the <paramref name="parameters.Player"/>.
+    /// </summary>
+    /// <param name="player">The player who should receive the keycard.</param>
+    /// <param name="parameters">The parameters for the Management keycard.</param>
+    /// <returns>The keycard item. Or <see langword="null"/> if the item couldn't be given to the target player.</returns>
+    public static KeycardItem? CreateCustomKeycardManagement(Player player, CustomKeycardManagementParams parameters) =>
+        CreateCustomCard(
+            ItemType.KeycardCustomManagement,
+            player,
+            parameters.ItemName,
+            parameters.Permissions,
+            (Color32)parameters.PermissionsColor,
+            (Color32)parameters.KeycardColor,
+            parameters.CardLabel,
+            (Color32)parameters.LabelColor);
+
+    /// <summary>
     /// Creates a custom keycard of <see cref="ItemType"/>.<br/>
-    /// It is recommended to use other methods such as <see cref="CreateCustomKeycardSite02"/> rather than figuring the parameters yourself.
+    /// It is recommended to use other methods such as <see cref="CreateCustomKeycardSite02(Player, CustomKeycardSite02Params)"/> rather than figuring the parameters yourself.
     /// </summary>
     /// <param name="itemType">Type of the custom keycard.</param>
     /// <param name="targetPlayer">Players who should receive the keycard.</param>

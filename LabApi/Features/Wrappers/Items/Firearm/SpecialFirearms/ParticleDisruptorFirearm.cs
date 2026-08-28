@@ -9,17 +9,17 @@ namespace LabApi.Features.Wrappers;
 /// <summary>
 /// The wrapper representing <see cref="ParticleDisruptor"/>.
 /// </summary>
-public class ParticleDisruptorItem : FirearmItem
+public class ParticleDisruptorFirearm : FirearmItem
 {
     /// <summary>
     /// Contains all the cached particle disruptor items, accessible through their <see cref="ParticleDisruptor"/>.
     /// </summary>
-    public static new Dictionary<ParticleDisruptor, ParticleDisruptorItem> Dictionary { get; } = [];
+    public static new Dictionary<ParticleDisruptor, ParticleDisruptorFirearm> Dictionary { get; } = [];
 
     /// <summary>
-    /// A reference to all instances of <see cref="ParticleDisruptorItem"/>.
+    /// A reference to all instances of <see cref="ParticleDisruptorFirearm"/>.
     /// </summary>
-    public static new IReadOnlyCollection<ParticleDisruptorItem> List => Dictionary.Values;
+    public static new IReadOnlyCollection<ParticleDisruptorFirearm> List => Dictionary.Values;
 
     /// <summary>
     /// Gets the particle disruptor item wrapper from the <see cref="Dictionary"/> or creates a new one if it doesn't exist and the provided <see cref="ParticleDisruptor"/> was not <see langword="null"/>.
@@ -27,14 +27,14 @@ public class ParticleDisruptorItem : FirearmItem
     /// <param name="particleDisruptor">The <see cref="Base"/> of the item.</param>
     /// <returns>The requested item or <see langword="null"/>.</returns>
     [return: NotNullIfNotNull(nameof(particleDisruptor))]
-    public static ParticleDisruptorItem? Get(ParticleDisruptor? particleDisruptor)
+    public static ParticleDisruptorFirearm? Get(ParticleDisruptor? particleDisruptor)
     {
         if (particleDisruptor == null)
         {
             return null;
         }
 
-        return Dictionary.TryGetValue(particleDisruptor, out ParticleDisruptorItem item) ? item : (ParticleDisruptorItem)CreateItemWrapper(particleDisruptor);
+        return Dictionary.TryGetValue(particleDisruptor, out ParticleDisruptorFirearm item) ? item : (ParticleDisruptorFirearm)CreateItemWrapper(particleDisruptor);
     }
 
     private DisruptorModeSelector _selectorModule = null!;
@@ -43,7 +43,7 @@ public class ParticleDisruptorItem : FirearmItem
     /// An internal constructor to prevent external instantiation.
     /// </summary>
     /// <param name="particleDisruptor">The base <see cref="ParticleDisruptor"/> object.</param>
-    internal ParticleDisruptorItem(ParticleDisruptor particleDisruptor)
+    internal ParticleDisruptorFirearm(ParticleDisruptor particleDisruptor)
         : base(particleDisruptor)
     {
         Base = particleDisruptor;
