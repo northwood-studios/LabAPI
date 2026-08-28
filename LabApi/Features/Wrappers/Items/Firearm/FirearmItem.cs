@@ -70,7 +70,7 @@ public class FirearmItem : Item
     [InitializeWrapper]
     internal static void InitializeFirearmWrappers()
     {
-        Register(ItemType.ParticleDisruptor, (x) => new ParticleDisruptorItem((ParticleDisruptor)x));
+        Register(ItemType.ParticleDisruptor, (x) => new ParticleDisruptorFirearm((ParticleDisruptor)x));
         Register(ItemType.GunRevolver, (x) => new RevolverFirearm(x));
         Register(ItemType.GunSCP127, (x) => new Scp127Firearm(x));
         Register(ItemType.GunShotgun, (x) => new ShotgunFirearm(x));
@@ -157,7 +157,7 @@ public class FirearmItem : Item
     /// Gets the firearm's ammo type.
     /// </summary>
     /// <remarks>
-    /// May be <see cref="ItemType.None"/> if the firearm item is no longer valid or this firearm is <see cref="ParticleDisruptorItem"/>.
+    /// May be <see cref="ItemType.None"/> if the firearm item is no longer valid or this firearm is <see cref="ParticleDisruptorFirearm"/>.
     /// </remarks>
     public ItemType AmmoType
     {

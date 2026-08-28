@@ -2,6 +2,7 @@ using Generators;
 using Interactables.Interobjects.DoorUtils;
 using LabApi.Features.Extensions;
 using MapGeneration;
+using MapGeneration.Rooms;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -225,18 +226,22 @@ public class Room
     /// <returns>The newly created wrapper.</returns>
     protected static Room CreateRoomWrapper(RoomIdentifier roomIdentifier)
     {
+        if (roomIdentifier is MultiLevelRoomIdentifier multiLevelRoom)
+        {
+            return new MultiLevelRoom(multiLevelRoom);
+        }
+
         if (roomIdentifier.Name == RoomName.Pocket)
         {
             return new PocketDimension(roomIdentifier);
         }
-        else if (roomIdentifier.Name == RoomName.Lcz914)
+
+        if (roomIdentifier.Name == RoomName.Lcz914)
         {
             return new Scp914(roomIdentifier);
         }
-        else
-        {
-            return new Room(roomIdentifier);
-        }
+
+        return new Room(roomIdentifier);
     }
 
     /// <summary>
@@ -321,7 +326,7 @@ public class Room
     /// <summary>
     /// Gets the room's neighbors.
     /// </summary>
-    public HashSet<RoomIdentifier> ConnectedRooms => Base.ConnectedRooms;
+    public IEnumerable<Room> ConnectedRooms => Base.ConnectedRooms.Select(Get)!;
 
     /// <summary>
     /// Gets the room's adjacent rooms where the player can traverse to.
@@ -336,7 +341,7 @@ public class Room
                 return _adjacentRooms;
             }
 
-            List<Room> rooms = [.. ConnectedRooms.Where(static room => room != null).Select(static room => Get(room)!)];
+            List<Room> rooms = [.. ConnectedRooms.Where(room => room != null)];
 
             // Check if the room has elevator
             Elevator? target = null;
