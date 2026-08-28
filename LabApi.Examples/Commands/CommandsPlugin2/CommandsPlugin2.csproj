@@ -15,7 +15,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Reference Include="MEC" HintPath="$(SL_REFERENCES)\MEC.dll" Private="false" />
+		<Reference Include="DigitalDust" HintPath="$(SL_REFERENCES)\DigitalDust.dll" Private="false" />
 		<Reference Include="Northwood.SCPSL" HintPath="$(SL_REFERENCES)\Northwood.SCPSL.dll" Private="false" />
 		<Reference Include="CommandSystem.Core" HintPath="$(SL_REFERENCES)\CommandSystem.Core.dll" Private="false" />
 		<Reference Include="Mirror" HintPath="$(SL_REFERENCES)\Mirror.dll" Private="false" />
