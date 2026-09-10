@@ -68,25 +68,6 @@ public class LabEvent
     internal SortedDictionary<LoadPriority, List<Delegate>> SortedHandlers { get; } = [];
 
     /// <summary>
-    /// Add <paramref name="handler"/> into <see cref="SortedHandlers"/>.
-    /// </summary>
-    /// <param name="handler">The handler to add/subscribe.</param>
-    /// <param name="priority">The priority this event has.</param>
-    public void Add(LabEventHandler handler, LoadPriority priority = LoadPriority.Medium)
-    {
-        Add((Delegate)handler, priority);
-    }
-
-    /// <summary>
-    /// Remove the <paramref name="handler"/> from internal invocation list.
-    /// </summary>
-    /// <param name="handler">The handler to remove/unsubscribe.</param>
-    public void Remove(LabEventHandler handler)
-    {
-        Remove((Delegate)handler);
-    }
-
-    /// <summary>
     /// Invoke this event.
     /// </summary>
     public void Invoke()
