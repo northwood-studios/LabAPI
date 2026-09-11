@@ -145,5 +145,6 @@ public class Tesla
     /// <summary>
     /// Tesla gate instant burst.
     /// </summary>
-    public void InstantTrigger() => Base.RpcInstantBurst();
+    /// <param name="reason">The <see cref="TeslaGate.TriggerReason"/> for the instant trigger.</param>
+    public void InstantTrigger(TeslaGate.TriggerReason reason = TeslaGate.TriggerReason.Scp079) => Base.RpcInstantBurst(reason);
 }
