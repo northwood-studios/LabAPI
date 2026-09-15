@@ -157,7 +157,6 @@ public class Structure
     internal Structure(SpawnableStructure spawnableStructure)
     {
         Base = spawnableStructure;
-        StructurePositionSync = Base.gameObject.GetComponent<StructurePositionSync>();
 
         if (CanCache)
         {
@@ -169,11 +168,6 @@ public class Structure
     /// The base <see cref="SpawnableStructure"/> object.
     /// </summary>
     public SpawnableStructure Base { get; }
-
-    /// <summary>
-    /// The base <see cref="MapGeneration.Distributors.StructurePositionSync"/> object.
-    /// </summary>
-    public StructurePositionSync StructurePositionSync { get; }
 
     /// <summary>
     /// Gets the structure's <see cref="UnityEngine.GameObject"/>.
@@ -189,32 +183,24 @@ public class Structure
     /// Gets or sets the structure's position.
     /// </summary>
     /// <remarks>
-    /// May not work for all map generated structures.
+    /// Structures may require respawning on the client via appropriate methods for it to apply correctly.
     /// </remarks>
     public Vector3 Position
     {
         get => Transform.position;
-        set
-        {
-            Transform.position = value;
-            StructurePositionSync.Network_position = value;
-        }
+        set => Transform.position = value;
     }
 
     /// <summary>
     /// Gets or sets the structure's rotation around the y-axis.
     /// </summary>
     /// <remarks>
-    /// May not work for all map generated structures.
+    /// Structures may require respawning on the client via appropriate methods for it to apply correctly.
     /// </remarks>
-    public float RotationY
+    public Quaternion Rotation
     {
-        get => Transform.rotation.eulerAngles.y;
-        set
-        {
-            Transform.rotation = Quaternion.AngleAxis(value, Vector3.up);
-            StructurePositionSync.Network_rotationY = (sbyte)Mathf.RoundToInt(value / StructurePositionSync.ConversionRate);
-        }
+        get => Transform.rotation;
+        set => Transform.rotation = value;
     }
 
     /// <summary>

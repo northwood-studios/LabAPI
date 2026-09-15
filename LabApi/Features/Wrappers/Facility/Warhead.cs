@@ -280,7 +280,7 @@ public static class Warhead
     /// <summary>
     /// Plays the warhead detonation effect on all clients in the facility.
     /// </summary>
-    public static void Shake() => BaseController?.RpcShake(false);
+    public static void Shake() => BaseController?.RpcDetonate(false);
 
     /// <summary>
     /// Initializes the warhead class.
