@@ -239,7 +239,7 @@ public class Structure
     /// <inheritdoc />
     public override string ToString()
     {
-        return $"[{GetType().Name}: Position={Position}, RotationY={RotationY}, IsDestroyed={IsDestroyed}]";
+        return $"[{GetType().Name}: Position={Position}, Rotation={Rotation.eulerAngles}, IsDestroyed={IsDestroyed}]";
     }
 
     /// <summary>
