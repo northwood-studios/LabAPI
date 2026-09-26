@@ -21,5 +21,8 @@ public class PlayerLeftEventArgs : EventArgs, IPlayerEvent
     /// <summary>
     /// Gets the player who left.
     /// </summary>
+    /// <remarks>
+    /// Some fields of the player could be <see langword="null"/> or <see langword="default"/> value.
+    /// </remarks>
     public Player Player { get; }
 }
