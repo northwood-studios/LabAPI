@@ -4,19 +4,19 @@ using MapGeneration;
 using MapGeneration.Distributors;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using static MapGeneration.Distributors.Scp079Generator;
+using static MapGeneration.Distributors.GeneratorBase;
 
 namespace LabApi.Features.Wrappers;
 
 /// <summary>
-/// The wrapper representing <see cref="Scp079Generator">generators</see>, the in-game generators.
+/// The wrapper representing <see cref="GeneratorBase">generators</see>, the in-game generators.
 /// </summary>
 public class Generator : Structure
 {
     /// <summary>
-    /// Contains all the cached <see cref="Scp079Generator">generators</see> in the game, accessible through their <see cref="Scp079Generator"/>.
+    /// Contains all the cached <see cref="GeneratorBase">generators</see> in the game, accessible through their <see cref="GeneratorBase"/>.
     /// </summary>
-    public static new Dictionary<Scp079Generator, Generator> Dictionary { get; } = [];
+    public static new Dictionary<GeneratorBase, Generator> Dictionary { get; } = [];
 
     /// <summary>
     /// A reference to all <see cref="Generator"/> instances currently in the game.
@@ -29,36 +29,36 @@ public class Generator : Structure
     private static Dictionary<Room, List<Generator>> GeneratorsByRoom { get; } = [];
 
     /// <summary>
-    /// Gets the generator wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist and the provided <see cref="Scp079Generator"/> was not <see langword="null"/>.
+    /// Gets the generator wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist and the provided <see cref="GeneratorBase"/> was not <see langword="null"/>.
     /// </summary>
-    /// <param name="scp079Generator">The <see cref="Scp079Generator"/> of the generator.</param>
+    /// <param name="baseGenerator">The <see cref="GeneratorBase"/> of the generator.</param>
     /// <returns>The requested wrapper or <see langword="null"/>.</returns>
-    [return: NotNullIfNotNull(nameof(scp079Generator))]
-    public static Generator? Get(Scp079Generator? scp079Generator)
+    [return: NotNullIfNotNull(nameof(baseGenerator))]
+    public static Generator? Get(GeneratorBase? baseGenerator)
     {
-        if (scp079Generator == null)
+        if (baseGenerator == null)
         {
             return null;
         }
 
-        return TryGet(scp079Generator, out Generator? generator) ? generator : (Generator)CreateStructureWrapper(scp079Generator);
+        return TryGet(baseGenerator, out Generator? generator) ? generator : (Generator)CreateStructureWrapper(baseGenerator);
     }
 
     /// <summary>
     /// Tries to get the <see cref="Generator"/> wrapper from the <see cref="Dictionary"/>.
     /// </summary>
-    /// <param name="scp079Generator">The <see cref="Scp079Generator"/> of the generator.</param>
+    /// <param name="baseGenerator">The <see cref="GeneratorBase"/> of the generator.</param>
     /// <param name="generator">The requested generator wrapper.</param>
     /// <returns><see langword="true"/> if the generator wrapper exists, otherwise <see langword="false"/>.</returns>
-    public static bool TryGet(Scp079Generator? scp079Generator, [NotNullWhen(true)] out Generator? generator)
+    public static bool TryGet(GeneratorBase? baseGenerator, [NotNullWhen(true)] out Generator? generator)
     {
-        if (scp079Generator == null)
+        if (baseGenerator == null)
         {
             generator = null;
             return false;
         }
 
-        return Dictionary.TryGetValue(scp079Generator, out generator) && generator != null;
+        return Dictionary.TryGetValue(baseGenerator, out generator) && generator != null;
     }
 
     /// <summary>
@@ -89,8 +89,8 @@ public class Generator : Structure
     /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
-    /// <param name="generator">The <see cref="Scp079Generator"/> of the generator.</param>
-    internal Generator(Scp079Generator generator)
+    /// <param name="generator">The <see cref="GeneratorBase"/> of the generator.</param>
+    internal Generator(GeneratorBase generator)
         : base(generator)
     {
         Base = generator;
@@ -105,7 +105,7 @@ public class Generator : Structure
     /// <summary>
     /// The base object.
     /// </summary>
-    public new Scp079Generator Base { get; }
+    public new GeneratorBase Base { get; }
 
     /// <summary>
     /// Gets or sets the activation time it takes for generator to go from <see cref="TotalActivationTime">maximum time</see> (this value) to 0.

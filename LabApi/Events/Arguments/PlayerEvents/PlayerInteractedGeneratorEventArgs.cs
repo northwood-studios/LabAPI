@@ -2,7 +2,7 @@
 using LabApi.Features.Wrappers;
 using MapGeneration.Distributors;
 using System;
-using static MapGeneration.Distributors.Scp079Generator;
+using static MapGeneration.Distributors.GeneratorBase;
 
 namespace LabApi.Events.Arguments.PlayerEvents;
 
@@ -17,7 +17,7 @@ public class PlayerInteractedGeneratorEventArgs : EventArgs, IPlayerEvent, IGene
     /// <param name="hub">The player who interacted with the generator.</param>
     /// <param name="generator">The generator object.</param>
     /// <param name="colliderId">The collider ID.</param>
-    public PlayerInteractedGeneratorEventArgs(ReferenceHub hub, Scp079Generator generator, GeneratorColliderId colliderId)
+    public PlayerInteractedGeneratorEventArgs(ReferenceHub hub, GeneratorBase generator, GeneratorColliderId colliderId)
     {
         Player = Player.Get(hub);
         Generator = Generator.Get(generator);

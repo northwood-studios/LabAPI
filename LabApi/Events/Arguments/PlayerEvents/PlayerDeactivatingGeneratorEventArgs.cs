@@ -15,7 +15,7 @@ public class PlayerDeactivatingGeneratorEventArgs : EventArgs, IGeneratorEvent, 
     /// </summary>
     /// <param name="hub">The player who is deactivating the generator.</param>
     /// <param name="generator">The generator.</param>
-    public PlayerDeactivatingGeneratorEventArgs(ReferenceHub hub, Scp079Generator generator)
+    public PlayerDeactivatingGeneratorEventArgs(ReferenceHub hub, GeneratorBase generator)
     {
         IsAllowed = true;
         Player = Player.Get(hub);

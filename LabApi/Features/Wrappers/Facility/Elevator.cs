@@ -18,7 +18,7 @@ namespace LabApi.Features.Wrappers;
 public class Elevator
 {
     /// <summary>
-    /// Contains all the cached <see cref="ElevatorChamber">generators</see> in the game, accessible through their <see cref="Scp079Generator"/>.
+    /// Contains all the cached <see cref="Elevator">elevators</see> in the game, accessible through their <see cref="ElevatorChamber"/>.
     /// </summary>
     public static Dictionary<ElevatorChamber, Elevator> Dictionary { get; } = [];
 

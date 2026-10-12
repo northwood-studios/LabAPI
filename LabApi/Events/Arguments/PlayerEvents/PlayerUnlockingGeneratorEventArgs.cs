@@ -16,7 +16,7 @@ public class PlayerUnlockingGeneratorEventArgs : EventArgs, IPlayerEvent, IGener
     /// <param name="hub">The player who is unlocking the generator.</param>
     /// <param name="generator">The generator that the player is unlocking.</param>
     /// <param name="canOpen">Whether the generator can be opened.</param>
-    public PlayerUnlockingGeneratorEventArgs(ReferenceHub hub, Scp079Generator generator, bool canOpen)
+    public PlayerUnlockingGeneratorEventArgs(ReferenceHub hub, GeneratorBase generator, bool canOpen)
     {
         Player = Player.Get(hub);
         Generator = Generator.Get(generator);

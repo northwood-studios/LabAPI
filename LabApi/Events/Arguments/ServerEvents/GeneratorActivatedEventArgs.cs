@@ -14,7 +14,7 @@ public class GeneratorActivatedEventArgs : EventArgs, IGeneratorEvent
     /// Initializes a new instance of the <see cref="GeneratorActivatedEventArgs"/> class.
     /// </summary>
     /// <param name="generator">The generator which was activated.</param>
-    public GeneratorActivatedEventArgs(Scp079Generator generator)
+    public GeneratorActivatedEventArgs(GeneratorBase generator)
     {
         Generator = Generator.Get(generator);
     }

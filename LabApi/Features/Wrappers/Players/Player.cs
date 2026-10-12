@@ -36,7 +36,6 @@ using Utils.Networking;
 using Utils.NonAllocLINQ;
 using VoiceChat;
 using VoiceChat.Playbacks;
-using static PlayerStatsSystem.AhpStat;
 using OutlineEffect = Effects.Outlines.OutlineEffect;
 
 namespace LabApi.Features.Wrappers;

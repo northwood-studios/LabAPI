@@ -15,7 +15,7 @@ public class PlayerDeactivatedGeneratorEventArgs : EventArgs, IPlayerEvent, IGen
     /// </summary>
     /// <param name="hub">The player who deactivated the generator.</param>
     /// <param name="generator">The generator.</param>
-    public PlayerDeactivatedGeneratorEventArgs(ReferenceHub hub, Scp079Generator generator)
+    public PlayerDeactivatedGeneratorEventArgs(ReferenceHub hub, GeneratorBase generator)
     {
         Player = Player.Get(hub);
         Generator = Generator.Get(generator);
