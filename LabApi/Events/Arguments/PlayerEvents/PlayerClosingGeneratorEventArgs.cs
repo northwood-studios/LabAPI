@@ -15,7 +15,7 @@ public class PlayerClosingGeneratorEventArgs : EventArgs, IPlayerEvent, IGenerat
     /// </summary>
     /// <param name="hub">The player who is closing the generator.</param>
     /// <param name="generator">The generator.</param>
-    public PlayerClosingGeneratorEventArgs(ReferenceHub hub, Scp079Generator generator)
+    public PlayerClosingGeneratorEventArgs(ReferenceHub hub, GeneratorBase generator)
     {
         IsAllowed = true;
         Player = Player.Get(hub);

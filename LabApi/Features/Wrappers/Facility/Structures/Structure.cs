@@ -73,7 +73,9 @@ public class Structure
         SpawnableStructure.OnRemoved += OnRemoved;
 
         Register<SpawnableStructure>(x => x.StructureType == StructureType.Workstation ? new Workstation(x) : null!);
+        Register<GeneratorBase>(x => new Generator(x));
         Register<Scp079Generator>(x => new Generator(x));
+        Register<EmergencyGenerator>(x => new Generator(x));
         Register<MapGeneration.Distributors.Locker>(x =>
         {
             return x.StructureType switch

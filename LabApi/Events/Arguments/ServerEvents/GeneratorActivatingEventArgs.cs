@@ -14,7 +14,7 @@ public class GeneratorActivatingEventArgs : EventArgs, IGeneratorEvent, ICancell
     /// Initializes a new instance of the <see cref="GeneratorActivatingEventArgs"/> class.
     /// </summary>
     /// <param name="generator">The generator which is being activated.</param>
-    public GeneratorActivatingEventArgs(Scp079Generator generator)
+    public GeneratorActivatingEventArgs(GeneratorBase generator)
     {
         IsAllowed = true;
         Generator = Generator.Get(generator);

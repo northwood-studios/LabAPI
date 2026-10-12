@@ -15,7 +15,7 @@ public class PlayerOpeningGeneratorEventArgs : EventArgs, IPlayerEvent, IGenerat
     /// </summary>
     /// <param name="hub">The player who is opening the generator.</param>
     /// <param name="generator">The generator.</param>
-    public PlayerOpeningGeneratorEventArgs(ReferenceHub hub, Scp079Generator generator)
+    public PlayerOpeningGeneratorEventArgs(ReferenceHub hub, GeneratorBase generator)
     {
         IsAllowed = true;
         Player = Player.Get(hub);
