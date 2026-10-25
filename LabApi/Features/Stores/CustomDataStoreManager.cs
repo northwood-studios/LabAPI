@@ -1,7 +1,6 @@
 using LabApi.Features.Wrappers;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 
 namespace LabApi.Features.Stores;
 
@@ -10,53 +9,31 @@ namespace LabApi.Features.Stores;
 /// </summary>
 public static class CustomDataStoreManager
 {
-    private static readonly List<Type> RegisteredStores = [];
-    private static readonly Dictionary<Type, MethodInfo> GetOrAddMethods = [];
-    private static readonly Dictionary<Type, MethodInfo> DestroyMethods = [];
-    private static readonly Dictionary<Type, MethodInfo> DestroyAllMethods = [];
+    private static readonly Dictionary<Type, StoreHandler> Handlers = [];
 
     /// <summary>
     /// Registers a custom data store.
     /// </summary>
-    /// <typeparam name="T">The type of the custom data store.</typeparam>
+    /// <typeparam name="TStore">The type of the custom data store.</typeparam>
     /// <returns>Whether the store was successfully registered.</returns>
-    public static bool RegisterStore<T>()
-        where T : CustomDataStore
+    /// <remarks>Once registered, the store will be automatically created for all players when they join the server.</remarks>
+    public static bool RegisterStore<TStore>()
+        where TStore : CustomDataStore
     {
-        Type type = typeof(T);
-        if (RegisteredStores.Contains(type))
+        Type type = typeof(TStore);
+        if (Handlers.ContainsKey(type))
         {
             return false;
         }
 
-        MethodInfo? getOrAddMethod = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.GetOrAdd), BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-        if (getOrAddMethod == null)
+        StoreHandler handler = new()
         {
-            return false;
-        }
+            AddPlayer = player => CustomDataStore.GetOrAdd<TStore>(player),
+            RemovePlayer = player => CustomDataStore.Destroy<TStore>(player),
+            DestroyAll = CustomDataStore.DestroyAll<TStore>,
+        };
 
-        getOrAddMethod = getOrAddMethod.MakeGenericMethod(type);
-        GetOrAddMethods.Add(type, getOrAddMethod);
-
-        MethodInfo? destroyMethod = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.Destroy), BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-        if (destroyMethod == null)
-        {
-            return false;
-        }
-
-        destroyMethod = destroyMethod.MakeGenericMethod(type);
-        DestroyMethods.Add(type, destroyMethod);
-
-        MethodInfo? destroyAllMethod = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.DestroyAll), BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-        if (destroyAllMethod == null)
-        {
-            return false;
-        }
-
-        destroyAllMethod = destroyAllMethod.MakeGenericMethod(type);
-        DestroyAllMethods.Add(type, destroyAllMethod);
-
-        RegisteredStores.Add(type);
+        Handlers.Add(type, handler);
 
         return true;
     }
@@ -64,21 +41,15 @@ public static class CustomDataStoreManager
     /// <summary>
     /// Unregisters a custom data store.
     /// </summary>
-    /// <typeparam name="T">The type of the custom data store.</typeparam>
-    public static void UnregisterStore<T>()
-        where T : CustomDataStore
+    /// <typeparam name="TStore">The type of the custom data store.</typeparam>
+    public static void UnregisterStore<TStore>()
+        where TStore : CustomDataStore
     {
-        Type type = typeof(T);
-
-        if (DestroyAllMethods.TryGetValue(type, out MethodInfo? method))
+        Type type = typeof(TStore);
+        if (Handlers.Remove(type, out StoreHandler handler))
         {
-            method.Invoke(null, null);
+            handler.DestroyAll();
         }
-
-        DestroyAllMethods.Remove(type);
-        RegisteredStores.Remove(type);
-        GetOrAddMethods.Remove(type);
-        DestroyMethods.Remove(type);
     }
 
     /// <summary>
@@ -87,9 +58,9 @@ public static class CustomDataStoreManager
     /// <param name="player">The player added to the game.</param>
     internal static void AddPlayer(Player player)
     {
-        foreach (Type? storeType in RegisteredStores)
+        foreach (StoreHandler? handler in Handlers.Values)
         {
-            GetOrAddMethods[storeType].Invoke(null, [player]);
+            handler.AddPlayer(player);
         }
     }
 
@@ -99,23 +70,9 @@ public static class CustomDataStoreManager
     /// <param name="player">The player removed from the game.</param>
     internal static void RemovePlayer(Player player)
     {
-        foreach (Type? storeType in RegisteredStores)
+        foreach (StoreHandler? handler in Handlers.Values)
         {
-            DestroyMethods[storeType].Invoke(null, [player]);
+            handler.RemovePlayer(player);
         }
     }
-
-    /// <summary>
-    /// Whether the store type had been registered.
-    /// </summary>
-    /// <param name="type">The <see cref="Type"/> of the store.</param>
-    /// <returns><see langword="true"/> if registered; otherwise <see langword="false"/>.</returns>
-    internal static bool IsRegistered(Type type) => RegisteredStores.Contains(type);
-
-    /// <summary>
-    /// Whether the store type had been registered.
-    /// </summary>
-    /// <typeparam name="T">The stores type.</typeparam>
-    /// <returns><see langword="true"/> if registered; otherwise <see langword="false"/>.</returns>
-    internal static bool IsRegistered<T>() => IsRegistered(typeof(T));
 }

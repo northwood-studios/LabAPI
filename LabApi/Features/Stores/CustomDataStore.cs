@@ -2,6 +2,7 @@ using LabApi.Features.Wrappers;
 using NorthwoodLib.Pools;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace LabApi.Features.Stores;
@@ -24,11 +25,6 @@ public abstract class CustomDataStore
     {
         Type type = typeof(TStore);
 
-        if (!CustomDataStoreManager.IsRegistered<TStore>())
-        {
-            CustomDataStoreManager.RegisterStore<TStore>();
-        }
-
         if (!StoreInstances.TryGetValue(type, out Dictionary<Player, CustomDataStore>? playerStores))
         {
             playerStores = [];
@@ -42,8 +38,47 @@ public abstract class CustomDataStore
 
         store = (TStore)Activator.CreateInstance(type, player);
         playerStores[player] = store;
+        store.InternalOnInstanceCreated();
 
         return (TStore)store;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="CustomDataStore"/> for the specified <see cref="Player"/> if it exists.
+    /// </summary>
+    /// <param name="player">The <see cref="Player"/> to get the <see cref="CustomDataStore"/> for.</param>
+    /// <typeparam name="TStore">The type of the <see cref="CustomDataStore"/>.</typeparam>
+    /// <returns>The <see cref="CustomDataStore"/> for the specified <see cref="Player"/> or null if it doesn't exist.</returns>
+    public static TStore? Get<TStore>(Player player)
+        where TStore : CustomDataStore
+    {
+        Type type = typeof(TStore);
+
+        if (!StoreInstances.TryGetValue(type, out Dictionary<Player, CustomDataStore>? playerStores))
+        {
+            return null;
+        }
+
+        if (playerStores.TryGetValue(player, out CustomDataStore? store))
+        {
+            return (TStore)store;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Tries to get the <see cref="CustomDataStore"/> for the specified <see cref="Player"/>.
+    /// </summary>
+    /// <param name="player">The <see cref="Player"/> to get the <see cref="CustomDataStore"/> for.</param>
+    /// <param name="store">The <see cref="CustomDataStore"/> for the specified <see cref="Player"/>.</param>
+    /// <typeparam name="TStore">The type of the <see cref="CustomDataStore"/>.</typeparam>
+    /// <returns>Whether the <see cref="CustomDataStore"/> was successfully retrieved.</returns>
+    public static bool TryGet<TStore>(Player player, [NotNullWhen(true)] out TStore? store)
+        where TStore : CustomDataStore
+    {
+        store = Get<TStore>(player);
+        return store != null;
     }
 
     /// <summary>
@@ -51,20 +86,57 @@ public abstract class CustomDataStore
     /// </summary>
     /// <param name="player">The <see cref="Player"/> to destroy the <see cref="CustomDataStore"/> for.</param>
     /// <typeparam name="TStore">The type of the <see cref="CustomDataStore"/>.</typeparam>
-    internal static void Destroy<TStore>(Player player)
+    /// <returns>Whether the <see cref="CustomDataStore"/> was successfully destroyed.</returns>
+    public static bool Destroy<TStore>(Player player)
         where TStore : CustomDataStore
     {
         if (!StoreInstances.TryGetValue(typeof(TStore), out Dictionary<Player, CustomDataStore>? playerStores))
         {
-            return;
+            return false;
         }
 
         if (!playerStores.TryGetValue(player, out CustomDataStore? store))
         {
-            return;
+            return false;
         }
 
         store.Destroy();
+        return true;
+    }
+
+    /// <summary>
+    /// Checks if the <see cref="CustomDataStore"/> for the specified <see cref="Player"/> exists.
+    /// </summary>
+    /// <param name="player"> The <see cref="Player"/> to check the <see cref="CustomDataStore"/> for.</param>
+    /// <typeparam name="TStore">The type of the <see cref="CustomDataStore"/></typeparam>
+    /// <returns>True if the <see cref="CustomDataStore"/> exists for the specified <see cref="Player"/>, false if not.</returns>
+    public static bool Exists<TStore>(Player player)
+        where TStore : CustomDataStore
+    {
+        Type type = typeof(TStore);
+
+        if (!StoreInstances.TryGetValue(type, out Dictionary<Player, CustomDataStore>? playerStores))
+        {
+            return false;
+        }
+
+        return playerStores.ContainsKey(player);
+    }
+
+    /// <summary>
+    /// Gets all instances of the <see cref="CustomDataStore"/> for the specified type.
+    /// </summary>
+    /// <typeparam name="TStore">The type of the <see cref="CustomDataStore"/>.</typeparam>
+    /// <returns>An <see cref="IEnumerable{TStore}"/> of all instances of the <see cref="CustomDataStore"/>.</returns>
+    public static IEnumerable<(Player Player, TStore Store)> GetAll<TStore>()
+        where TStore : CustomDataStore
+    {
+        if (!StoreInstances.TryGetValue(typeof(TStore), out Dictionary<Player, CustomDataStore>? playerStores))
+        {
+            return [];
+        }
+
+        return playerStores.Select(entry => (entry.Key, (TStore)entry.Value));
     }
 
     /// <summary>
@@ -91,22 +163,12 @@ public abstract class CustomDataStore
     protected CustomDataStore(Player owner)
     {
         Owner = owner;
-        InternalOnInstanceCreated();
     }
 
     /// <summary>
     /// Gets the <see cref="Player"/> that this instance is associated with.
     /// </summary>
     public Player Owner { get; internal set; }
-
-    /// <summary>
-    /// Destroys this instance of the <see cref="CustomDataStore"/>.
-    /// </summary>
-    internal void Destroy()
-    {
-        OnInstanceDestroyed();
-        StoreInstances[GetType()].Remove(Owner);
-    }
 
     /// <summary>
     /// Called when a new instance of the <see cref="CustomDataStore"/> is created.
@@ -120,6 +182,15 @@ public abstract class CustomDataStore
     /// </summary>
     protected virtual void OnInstanceDestroyed()
     {
+    }
+
+    /// <summary>
+    /// Destroys this instance of the <see cref="CustomDataStore"/>.
+    /// </summary>
+    private void Destroy()
+    {
+        OnInstanceDestroyed();
+        StoreInstances[GetType()].Remove(Owner);
     }
 
     private void InternalOnInstanceCreated() => OnInstanceCreated();

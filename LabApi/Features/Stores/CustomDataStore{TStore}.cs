@@ -1,4 +1,6 @@
 ﻿using LabApi.Features.Wrappers;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace LabApi.Features.Stores;
 
@@ -9,12 +11,23 @@ namespace LabApi.Features.Stores;
 public abstract class CustomDataStore<TStore> : CustomDataStore
     where TStore : CustomDataStore<TStore>
 {
-    /// <summary>
-    /// Gets the <see cref="CustomDataStore"/> for the specified <see cref="Player"/>.
-    /// </summary>
-    /// <param name="player">The <see cref="Player"/> to get the <see cref="CustomDataStore"/> for.</param>
-    /// <returns>The <see cref="CustomDataStore"/> for the specified <see cref="Player"/>.</returns>
-    public static TStore Get(Player player) => GetOrAdd<TStore>(player);
+    /// <inheritdoc cref="CustomDataStore.GetOrAdd{TStore}"/>
+    public static TStore GetOrAdd(Player player) => GetOrAdd<TStore>(player);
+
+    /// <inheritdoc cref="CustomDataStore.Get{TStore}"/>
+    public static TStore? Get(Player player) => Get<TStore>(player);
+
+    /// <inheritdoc cref="CustomDataStore.TryGet{TStore}"/>
+    public static bool TryGet(Player player, [NotNullWhen(true)] out TStore? store) => TryGet<TStore>(player, out store);
+
+    /// <inheritdoc cref="CustomDataStore.Destroy{TStore}"/>
+    public static bool Destroy(Player player) => Destroy<TStore>(player);
+
+    /// <inheritdoc cref="CustomDataStore.GetAll{TStore}"/>
+    public static IEnumerable<(Player Player, TStore Store)> GetAll() => CustomDataStore.GetAll<TStore>();
+
+    /// <inheritdoc cref="CustomDataStore.Exists{TStore}"/>
+    public static bool Exists(Player player) => Exists<TStore>(player);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CustomDataStore"/> class.
@@ -24,4 +37,5 @@ public abstract class CustomDataStore<TStore> : CustomDataStore
         : base(owner)
     {
     }
+
 }
