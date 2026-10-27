@@ -11,6 +11,7 @@ using InventorySystem.Items;
 using InventorySystem.Items.Pickups;
 using InventorySystem.Items.Usables.Scp330;
 using LabApi.Features.Enums;
+using LabApi.Features.Networking;
 using LabApi.Features.Stores;
 using MapGeneration;
 using Mirror;
@@ -45,6 +46,8 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class Player
 {
+    private static ReferenceHub? prefab;
+
     /// <summary>
     /// A cache of players by their User ID. Does not necessarily contain all players.
     /// </summary>
@@ -505,6 +508,8 @@ public class Player
 
         ReferenceHub.OnPlayerAdded += AddPlayer;
         ReferenceHub.OnPlayerRemoved += RemovePlayer;
+
+        SpawnablePrefabs.Register<ReferenceHub>(x => prefab = x);
     }
 
     /// <summary>
@@ -584,16 +589,31 @@ public class Player
     /// <param name="referenceHub">The reference hub of the player.</param>
     internal Player(ReferenceHub referenceHub)
     {
-        Dictionary.TryAdd(referenceHub, this);
+        Dictionary.Add(referenceHub, this);
 
         ReferenceHub = referenceHub;
+        IsPrefab = referenceHub == prefab;
+
         CustomDataStoreManager.AddPlayer(this);
+
+        if (!IsDestroyed)
+        {
+            if (!IsPrefab && referenceHub.isActiveAndEnabled)
+            {
+                Dictionary.TryAdd(referenceHub, this);
+            }
+        }
     }
 
     /// <summary>
     /// The <see cref="ReferenceHub">Reference Hub</see> of the player.
     /// </summary>
     public ReferenceHub ReferenceHub { get; }
+
+    /// <summary>
+    /// Whether the <see cref="ReferenceHub"/> is the prefab instance.
+    /// </summary>
+    public bool IsPrefab { get; }
 
     /// <summary>
     /// Gets the player's <see cref="GameObject"/>.

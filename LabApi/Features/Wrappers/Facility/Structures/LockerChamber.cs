@@ -216,7 +216,7 @@ public class LockerChamber
     public Pickup AddItem(ItemType type)
     {
         Pickup pickup = Pickup.Create(type, Base.Spawnpoint.position, Base.Spawnpoint.rotation)!;
-        pickup.Transform.SetParent(Base.Spawnpoint);
+        pickup.Transform.SetParent(Base.Spawnpoint, true);
         Base.Content.Add(pickup.Base);
         (pickup.Base as IPickupDistributorTrigger)?.OnDistributed();
         if (!IsOpen)

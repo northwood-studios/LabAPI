@@ -1,8 +1,13 @@
-﻿using Interactables.Interobjects.DoorUtils;
+﻿using Generators;
+using Interactables.Interobjects.DoorUtils;
 using InventorySystem.Items;
+using LabApi.Features.Networking;
+using MapGeneration.Distributors;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using UnityEngine;
 using BaseExperimentalWeaponLocker = MapGeneration.Distributors.ExperimentalWeaponLocker;
 
 namespace LabApi.Features.Wrappers;
@@ -12,6 +17,8 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class ExperimentalWeaponLocker : Locker
 {
+    private static BaseExperimentalWeaponLocker? prefab;
+
     /// <summary>
     /// Contains all the cached experimental weapon lockers, accessible through their <see cref="BaseExperimentalWeaponLocker"/>.
     /// </summary>
@@ -21,6 +28,37 @@ public class ExperimentalWeaponLocker : Locker
     /// A reference to all <see cref="ExperimentalWeaponLocker"/> instances.
     /// </summary>
     public static new IReadOnlyCollection<ExperimentalWeaponLocker> List => Dictionary.Values;
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static ExperimentalWeaponLocker? Create(bool networkSpawn = true)
+        => Create(Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static ExperimentalWeaponLocker? Create(Vector3 position, bool networkSpawn = true)
+        => Create(position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static ExperimentalWeaponLocker? Create(Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new experimental weapon locker.
+    /// </summary>
+    /// <param name="position">The initial position.</param>
+    /// <param name="rotation">The initial rotation.</param>
+    /// <param name="scale">The initial scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the locker on the client.</param>
+    /// <returns>The created experimental weapon locker.</returns>
+    public static ExperimentalWeaponLocker? Create(Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (prefab == null)
+        {
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the experimental weapon locker wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist and the provided <see cref="BaseExperimentalWeaponLocker"/> was not <see langword="null"/>.
@@ -54,6 +92,13 @@ public class ExperimentalWeaponLocker : Locker
 
         return Dictionary.TryGetValue(baseLocker, out locker) && locker != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<BaseExperimentalWeaponLocker>(x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

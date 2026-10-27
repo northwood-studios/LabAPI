@@ -1,10 +1,15 @@
-﻿using InventorySystem.Items;
+﻿using Generators;
+using InventorySystem.Items;
+using LabApi.Features.Enums;
+using LabApi.Features.Networking;
 using MapGeneration.Distributors;
 using NorthwoodLib.Pools;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using UnityEngine;
+using Utils.NonAllocLINQ;
 using BaseLocker = MapGeneration.Distributors.Locker;
 
 namespace LabApi.Features.Wrappers;
@@ -15,6 +20,23 @@ namespace LabApi.Features.Wrappers;
 public class Locker : Structure
 {
     /// <summary>
+    /// List of all <see cref="BaseLocker"/> prefab instances.
+    /// </summary>
+    private static List<BaseLocker> prefabs = null!;
+
+    /// <summary>
+    /// <see cref="LockerStructureType"/> based on the prefabs network asset id.
+    /// </summary>
+    private static readonly Dictionary<uint, LockerStructureType> AssetIdToTargetType = new()
+    {
+        { 1964083310, LockerStructureType.Standard },
+        { 2830750618, LockerStructureType.Large },
+        { 3352879624, LockerStructureType.RifleRack },
+        { 4040822781, LockerStructureType.PainkillerCabinet },
+        { 2525847434, LockerStructureType.AdrenalineCabinet },
+    };
+
+    /// <summary>
     /// Contains all the cached lockers, accessible through their <see cref="BaseLocker"/>.
     /// </summary>
     public static new Dictionary<BaseLocker, Locker> Dictionary { get; } = [];
@@ -23,6 +45,38 @@ public class Locker : Structure
     /// A reference to all <see cref="Locker"/> instances.
     /// </summary>
     public static new IReadOnlyCollection<Locker> List => Dictionary.Values;
+
+    /// <inheritdoc cref="Create(LockerStructureType, Vector3, Quaternion, Vector3, bool)"/>
+    public static Locker? Create(LockerStructureType type, bool networkSpawn = true)
+        => Create(type, Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(LockerStructureType, Vector3, Quaternion, Vector3, bool)"/>
+    public static Locker? Create(LockerStructureType type, Vector3 position, bool networkSpawn = true)
+        => Create(type, position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(LockerStructureType, Vector3, Quaternion, Vector3, bool)"/>
+    public static Locker? Create(LockerStructureType type, Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(type, position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new locker.
+    /// </summary>
+    /// <param name="type">The <see cref="LockerStructureType"/> prefab variant to spawn.</param>
+    /// <param name="position">The initial position.</param>
+    /// <param name="rotation">The initial rotation.</param>
+    /// <param name="scale">The initial scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the locker on the client.</param>
+    /// <returns>The created locker.</returns>
+    public static Locker? Create(LockerStructureType type, Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (!prefabs.TryGetFirst(x => AssetIdToTargetType.TryGetValue(x.netIdentity.assetId, out LockerStructureType t) && t == type, out BaseLocker prefab))
+        {
+            Console.Logger.Warn($"No prefab with type {type} found.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the locker wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist and the provided <see cref="BaseLocker"/> was not <see langword="null"/>.
@@ -56,6 +110,13 @@ public class Locker : Structure
 
         return Dictionary.TryGetValue(baseLocker, out locker) && locker != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register(AssetIdToTargetType, (List<BaseLocker> x) => prefabs = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.
@@ -124,6 +185,11 @@ public class Locker : Structure
     public bool IsEmpty => Chambers.All(x => x.IsEmpty);
 
     /// <summary>
+    /// Gets the <see cref="LockerStructureType"/> variant.
+    /// </summary>
+    public LockerStructureType SpawnableType => AssetIdToTargetType.TryGetValue(Base.netIdentity.assetId, out LockerStructureType type) ? type : LockerStructureType.None;
+
+    /// <summary>
     /// Adds a new <see cref="LockerLoot"/> entry to the possible spawnable <see cref="Loot"/>.
     /// </summary>
     /// <param name="type">The <see cref="ItemType"/> to spawn. <see cref="LockerChamber"/> might only support certain <see cref="ItemType"/> values see <see cref="LockerChamber.AcceptableItems"/>.</param>
@@ -168,10 +234,10 @@ public class Locker : Structure
         List<LockerChamber> chambers = ListPool<LockerChamber>.Shared.Rent();
         if (MinChambersToFill != 0 && MaxChambersToFill >= MinChambersToFill)
         {
-            int removeCount = Chambers.Count - Random.Range(MinChambersToFill, MaxChambersToFill + 1);
+            int removeCount = Chambers.Count - UnityEngine.Random.Range(MinChambersToFill, MaxChambersToFill + 1);
             for (int i = 0; i < removeCount; i++)
             {
-                chambers.RemoveAt(Random.Range(0, chambers.Count));
+                chambers.RemoveAt(UnityEngine.Random.Range(0, chambers.Count));
             }
         }
 

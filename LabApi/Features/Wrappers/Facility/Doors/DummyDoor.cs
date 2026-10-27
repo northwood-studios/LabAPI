@@ -59,8 +59,12 @@ public class DummyDoor : Door
     internal DummyDoor(BaseDummyDoor baseDummyDoor)
         : base(baseDummyDoor)
     {
-        Dictionary.Add(baseDummyDoor, this);
         Base = baseDummyDoor;
+
+        if (CanCache)
+        {
+            Dictionary.Add(baseDummyDoor, this);
+        }
     }
 
     /// <summary>

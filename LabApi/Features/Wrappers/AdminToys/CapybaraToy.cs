@@ -1,4 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using Generators;
+using LabApi.Features.Networking;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using BaseCapybaraToy = AdminToys.CapybaraToy;
@@ -10,6 +13,8 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class CapybaraToy : AdminToy
 {
+    private static BaseCapybaraToy? prefab;
+
     /// <summary>
     /// Contains all the capybara toys, accessible through their <see cref="Base"/>.
     /// </summary>
@@ -21,15 +26,15 @@ public class CapybaraToy : AdminToy
     public static new IReadOnlyCollection<CapybaraToy> List => Dictionary.Values;
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static CapybaraToy Create(Transform? parent = null, bool networkSpawn = true)
+    public static CapybaraToy? Create(Transform? parent = null, bool networkSpawn = true)
         => Create(Vector3.zero, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static CapybaraToy Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
+    public static CapybaraToy? Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
         => Create(position, Quaternion.identity, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static CapybaraToy Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
+    public static CapybaraToy? Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
         => Create(position, rotation, Vector3.one, parent, networkSpawn);
 
     /// <summary>
@@ -41,16 +46,15 @@ public class CapybaraToy : AdminToy
     /// <param name="parent">The parent transform.</param>
     /// <param name="networkSpawn">Whether to spawn the toy on the client.</param>
     /// <returns>The created capybara toy.</returns>
-    public static CapybaraToy Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
+    public static CapybaraToy? Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
     {
-        CapybaraToy toy = Get(Create<BaseCapybaraToy>(position, rotation, scale, parent));
-
-        if (networkSpawn)
+        if (prefab == null)
         {
-            toy.Spawn();
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
         }
 
-        return toy;
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, parent, networkSpawn));
     }
 
     /// <summary>
@@ -85,6 +89,13 @@ public class CapybaraToy : AdminToy
 
         return Dictionary.TryGetValue(baseCapybaraToy, out capybaraToy) && capybaraToy != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<BaseCapybaraToy>(x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

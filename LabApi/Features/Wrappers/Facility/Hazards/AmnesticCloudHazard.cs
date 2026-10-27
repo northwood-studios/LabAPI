@@ -1,4 +1,7 @@
-﻿using PlayerRoles.PlayableScps.Scp939;
+﻿using Generators;
+using LabApi.Features.Networking;
+using PlayerRoles.PlayableScps.Scp939;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
@@ -12,6 +15,11 @@ namespace LabApi.Features.Wrappers;
 public class AmnesticCloudHazard : DecayableHazard
 {
     /// <summary>
+    /// Prefab used to spawn the hazard.
+    /// </summary>
+    private static Scp939AmnesticCloudInstance? prefab;
+
+    /// <summary>
     /// Contains all the cached items, accessible through their <see cref="Base"/>.
     /// </summary>
     public static new Dictionary<Scp939AmnesticCloudInstance, AmnesticCloudHazard> Dictionary { get; } = [];
@@ -21,13 +29,20 @@ public class AmnesticCloudHazard : DecayableHazard
     /// </summary>
     public static new IReadOnlyCollection<AmnesticCloudHazard> List => Dictionary.Values;
 
-    /// <summary>
-    /// Prefab used to spawn the hazard.
-    /// </summary>
-    protected static new Scp939AmnesticCloudInstance? BasePrefab { get; private set; }
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, float, byte, Player, bool)"/>
+    public static AmnesticCloudHazard? Create(float duration = 90f, byte size = 255, Player? owner = null, bool networkSpawn = true)
+        => Create(Vector3.zero, duration, size, owner, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, float, byte, Player, bool)"/>
+    public static AmnesticCloudHazard? Create(Vector3 position, float duration = 90f, byte size = 255, Player? owner = null, bool networkSpawn = true)
+        => Create(position, Quaternion.identity, Vector3.one, duration, size, owner, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, float, byte, Player, bool)"/>
+    public static AmnesticCloudHazard? Create(Vector3 position, Quaternion rotation, float duration = 90f, byte size = 255, Player? owner = null, bool networkSpawn = true)
+        => Create(position, rotation, Vector3.one, duration, size, owner, networkSpawn);
 
     /// <summary>
-    /// Spawns a <see cref="AmnesticCloudHazard"/> at specified position with specified rotation, scale duration and size.
+    /// Creates a <see cref="AmnesticCloudHazard"/> at specified position with specified rotation, scale duration and size.
     /// <para> Do note that changing scale doesn't change the effect size. Use the <see cref="Hazard.MaxDistance"/> and <see cref="Hazard.MaxHeightDistance"/> to match the visual size.</para>
     /// </summary>
     /// <param name="position">The target position to spawn this hazard at.</param>
@@ -36,29 +51,31 @@ public class AmnesticCloudHazard : DecayableHazard
     /// <param name="duration">The duration in seconds for which this cloud will be alive for.</param>
     /// <param name="size">The size of the cloud.</param>
     /// <param name="owner">The owner of the cloud.</param>
-    /// <returns>A new hazard.</returns>
-    public static AmnesticCloudHazard Spawn(Vector3 position, Quaternion rotation, Vector3 scale, float duration = 90f, byte size = 255, Player? owner = null)
+    /// <param name="networkSpawn">Whether to spawn the hazard on the client.</param>
+    /// <returns>The created amnestic could hazard.</returns>
+    public static AmnesticCloudHazard? Create(Vector3 position, Quaternion rotation, Vector3 scale, float duration = 90f, byte size = 255, Player? owner = null, bool networkSpawn = true)
     {
-        if (BasePrefab == null)
+        if (prefab == null)
         {
-            BasePrefab = GetPrefab<Scp939AmnesticCloudInstance>();
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
         }
 
-        AmnesticCloudHazard hazard = (AmnesticCloudHazard)Hazard.Spawn(BasePrefab!, position, rotation, scale);
-        hazard.Base.State = CloudState.Created;
-        hazard.LiveDuration = duration;
-        hazard.VisualSize = size;
-        hazard.SyncedPosition = position;
-
-        Vector2 minMax = hazard.Base.MinMaxTime;
-        hazard.MaxDistance = Mathf.Lerp(minMax.x, minMax.y, size / byte.MaxValue);
-
-        if (owner != null)
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn, hazard =>
         {
-            hazard.Owner = owner;
-        }
+            hazard.State = CloudState.Created;
+            hazard.HazardDuration = duration;
+            hazard.HoldDuration = size;
+            hazard.SyncedPosition = new RelativePositioning.RelativePosition(position);
 
-        return hazard;
+            Vector2 minMax = hazard.MinMaxTime;
+            hazard.MaxDistance = Mathf.Lerp(minMax.x, minMax.y, size / byte.MaxValue);
+
+            if (owner != null)
+            {
+                hazard.Owner = owner.ReferenceHub;
+            }
+        }));
     }
 
     /// <summary>
@@ -93,6 +110,13 @@ public class AmnesticCloudHazard : DecayableHazard
 
         return Dictionary.TryGetValue(baseHazard, out hazard) && hazard != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<Scp939AmnesticCloudInstance>(x => prefab = x);
 
     /// <summary>
     /// Internal constructor preventing external instantiation.

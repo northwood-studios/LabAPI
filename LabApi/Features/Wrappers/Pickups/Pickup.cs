@@ -6,10 +6,12 @@ using InventorySystem.Items.Pickups;
 using InventorySystem.Items.ThrowableProjectiles;
 using LabApi.Events.Arguments.ServerEvents;
 using LabApi.Events.Handlers;
+using LabApi.Features.Networking;
 using Mirror;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using UnityEngine;
 
 namespace LabApi.Features.Wrappers;
@@ -25,6 +27,11 @@ public class Pickup
     /// Contains all the handlers for constructing wrappers for the associated base game types.
     /// </summary>
     private static readonly Dictionary<Type, Func<ItemPickupBase, Pickup>> TypeWrappers = [];
+
+    /// <summary>
+    /// List of all <see cref="ItemPickupBase"/> prefab instances.
+    /// </summary>
+    private static HashSet<ItemPickupBase> prefabs = null!;
 
     /// <summary>
     /// Contains all the cached items that have a none zero serial, accessible through their serial.
@@ -44,6 +51,19 @@ public class Pickup
     /// A reference to all instances of <see cref="Pickup"/>.
     /// </summary>
     public static IReadOnlyCollection<Pickup> List => Dictionary.Values;
+
+    private static HashSet<ItemPickupBase> Prefabs
+    {
+        get
+        {
+            if (prefabs == null)
+            {
+                prefabs = InventoryItemLoader.AvailableItems.Values.Select(static x => x.PickupDropModel).ToHashSet();
+            }
+
+            return prefabs;
+        }
+    }
 
     /// <summary>
     /// Gets the pickup wrapper from the <see cref="Dictionary"/> or creates a new one if it doesn't exist.
@@ -161,6 +181,8 @@ public class Pickup
         Register<InventorySystem.Items.Scp1509.Scp1509Pickup>(x => new Scp1509Pickup(x));
         Register<InventorySystem.Items.ThrowableProjectiles.TimedGrenadePickup>(x => new TimedGrenadePickup(x));
         Register<CollisionDetectionPickup>(x => new Pickup(x));
+
+        SpawnablePrefabs.Ignore<ItemPickupBase>();
     }
 
     /// <summary>
@@ -240,7 +262,7 @@ public class Pickup
         Base = itemPickupBase;
         GameObject = itemPickupBase.gameObject;
         Transform = itemPickupBase.transform;
-        IsPrefab = InventoryItemLoader.TryGetItem(itemPickupBase.ItemId.TypeId, out ItemBase prefab) && prefab.PickupDropModel == itemPickupBase;
+        IsPrefab = Prefabs.Contains(itemPickupBase);
 
         if (CanCache)
         {
@@ -304,7 +326,7 @@ public class Pickup
     /// <summary>
     /// Gets whether the pickup was destroyed.
     /// </summary>
-    public bool IsDestroyed => Base == null || GameObject == null;
+    public bool IsDestroyed => Base == null;
 
     /// <summary>
     /// Gets whether or not this instance is used as a prefab.
@@ -418,7 +440,10 @@ public class Pickup
     /// </summary>
     public void Spawn()
     {
-        NetworkServer.Spawn(GameObject);
+        if (!IsDestroyed)
+        {
+            NetworkServer.Spawn(GameObject);
+        }
     }
 
     /// <summary>
@@ -426,7 +451,10 @@ public class Pickup
     /// </summary>
     public void Destroy()
     {
-        Base.DestroySelf();
+        if (!IsDestroyed)
+        {
+            NetworkServer.Destroy(GameObject);
+        }
     }
 
     /// <summary>

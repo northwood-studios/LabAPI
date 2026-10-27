@@ -1,6 +1,7 @@
 ﻿using Generators;
 using Interactables.Interobjects;
 using Interactables.Interobjects.DoorUtils;
+using LabApi.Features.Networking;
 using MapGeneration.Distributors;
 using System;
 using System.Collections.Generic;
@@ -97,8 +98,45 @@ public class Elevator
     {
         Dictionary.Clear();
 
-        ElevatorChamber.OnElevatorSpawned += (chamber) => _ = new Elevator(chamber);
-        ElevatorChamber.OnElevatorRemoved += (chamber) => Dictionary.Remove(chamber);
+        ElevatorChamber.OnElevatorSpawned += OnAdded;
+        ElevatorChamber.OnElevatorRemoved += OnRemoved;
+
+        SpawnablePrefabs.Ignore<ElevatorChamber>();
+    }
+
+    /// <summary>
+    /// Private method to handle the creation of new elevators in the server.
+    /// </summary>
+    /// <param name="structure">The <see cref="ElevatorChamber"/> that was created.</param>
+    private static void OnAdded(ElevatorChamber structure)
+    {
+        try
+        {
+            if (!Dictionary.ContainsKey(structure))
+            {
+                new Elevator(structure);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Logger.InternalError(ex);
+        }
+    }
+
+    /// <summary>
+    /// Private method to handle the removal of elevators from the server.
+    /// </summary>
+    /// <param name="elevatorChamber">The <see cref="ElevatorChamber"/> that was removed.</param>
+    private static void OnRemoved(ElevatorChamber elevatorChamber)
+    {
+        try
+        {
+            Dictionary.Remove(elevatorChamber);
+        }
+        catch (Exception ex)
+        {
+            Console.Logger.InternalError(ex);
+        }
     }
 
     /// <summary>
@@ -107,14 +145,32 @@ public class Elevator
     /// <param name="elevator">The <see cref="ElevatorChamber"/> of the elevator.</param>
     private Elevator(ElevatorChamber elevator)
     {
-        Dictionary.Add(elevator, this);
         Base = elevator;
+        IsPrefab = elevator.IsSpawnablePrefab();
+
+        if (!IsDestroyed)
+        {
+            if (!IsPrefab)
+            {
+                Dictionary.Add(elevator, this);
+            }
+        }
     }
 
     /// <summary>
     /// The base object.
     /// </summary>
     public ElevatorChamber Base { get; }
+
+    /// <summary>
+    /// Gets whether the <see cref="Base"/> is the prefab instance.
+    /// </summary>
+    public bool IsPrefab { get; }
+
+    /// <summary>
+    /// Gets whether the <see cref="Base"/> was destroyed.
+    /// </summary>
+    public bool IsDestroyed => Base == null;
 
     /// <summary>
     /// Gets all the doors associated with this elevator.

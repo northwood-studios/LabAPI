@@ -1,7 +1,11 @@
-﻿using Interactables.Interobjects;
+﻿using Generators;
+using Interactables.Interobjects;
 using Interactables.Interobjects.DoorUtils;
+using LabApi.Features.Networking;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using UnityEngine;
 
 namespace LabApi.Features.Wrappers;
 
@@ -11,6 +15,11 @@ namespace LabApi.Features.Wrappers;
 public class BulkheadDoor : Gate
 {
     /// <summary>
+    /// Prefab used to spawn the Bulkhead Door.
+    /// </summary>
+    private static PryableDoor? prefab;
+
+    /// <summary>
     /// Contains all the cached <see cref="BulkheadDoor"/> instances, accessible through their <see cref="PryableDoor"/>.
     /// </summary>
     public static new Dictionary<PryableDoor, BulkheadDoor> Dictionary { get; } = [];
@@ -19,6 +28,37 @@ public class BulkheadDoor : Gate
     /// A reference to all <see cref="BulkheadDoor"/> instances currently in the game.
     /// </summary>
     public static new IReadOnlyCollection<BulkheadDoor> List => Dictionary.Values;
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static new BulkheadDoor? Create(bool networkSpawn = true)
+        => Create(Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static new BulkheadDoor? Create(Vector3 position, bool networkSpawn = true)
+        => Create(position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static new BulkheadDoor? Create(Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new bulk head door.
+    /// </summary>
+    /// <param name="position">The initial local position.</param>
+    /// <param name="rotation">The initial local rotation.</param>
+    /// <param name="scale">The initial local scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the door on the client.</param>
+    /// <returns>The created bulk head door.</returns>
+    public static new BulkheadDoor? Create(Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (prefab == null)
+        {
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the <see cref="BulkheadDoor"/> wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist.
@@ -52,6 +92,13 @@ public class BulkheadDoor : Gate
 
         return Dictionary.TryGetValue(pryableDoor, out door) && door != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<PryableDoor>(x => x.name.Contains("BulkDoor"), x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

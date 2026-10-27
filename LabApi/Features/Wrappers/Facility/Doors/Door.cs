@@ -2,7 +2,9 @@
 using Interactables.Interobjects;
 using Interactables.Interobjects.DoorUtils;
 using LabApi.Features.Enums;
+using LabApi.Features.Networking;
 using MapGeneration;
+using Mirror;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -244,6 +246,7 @@ public class Door
     protected Door(DoorVariant doorVariant)
     {
         Base = doorVariant;
+        IsPrefab = doorVariant.IsSpawnablePrefab();
 
         if (CanCache)
         {
@@ -272,6 +275,11 @@ public class Door
     /// The base object.
     /// </summary>
     public DoorVariant Base { get; }
+
+    /// <summary>
+    /// Whether the <see cref="Base"/> is the prefab instance.
+    /// </summary>
+    public bool IsPrefab { get; }
 
     /// <summary>
     /// Gets the <see cref="Enums.DoorName"/> of the door.
@@ -387,9 +395,14 @@ public class Door
     public Quaternion Rotation => Transform.rotation;
 
     /// <summary>
+    /// Whether the door is spawned on the client.
+    /// </summary>
+    public bool IsNetworkSpawned => Base.netIdentity.netId != 0;
+
+    /// <summary>
     /// Whether the wrapper can be cached.
     /// </summary>
-    protected bool CanCache => !IsDestroyed && Base.isActiveAndEnabled;
+    protected bool CanCache => !IsDestroyed && !IsPrefab && Base.isActiveAndEnabled;
 
     /// <summary>
     /// Locks the door.
@@ -407,6 +420,28 @@ public class Door
     /// Plays a sound and flashes permission denied on the panel.
     /// </summary>
     public void PlayPermissionDeniedAnimation() => Base.PermissionsDenied(null, 0);
+
+    /// <summary>
+    /// Spawns the door on the client.
+    /// </summary>
+    public void Spawn()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Spawn(GameObject);
+        }
+    }
+
+    /// <summary>
+    /// Destroys the door on server and client.
+    /// </summary>
+    public void Destroy()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Destroy(GameObject);
+        }
+    }
 
     /// <inheritdoc />
     public override string ToString()

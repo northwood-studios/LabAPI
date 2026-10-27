@@ -1,5 +1,6 @@
 ﻿using AdminToys;
 using Generators;
+using LabApi.Features.Networking;
 using Mirror;
 using System;
 using System.Collections.Generic;
@@ -82,44 +83,6 @@ public class AdminToy
     }
 
     /// <summary>
-    /// Instantiates a new base game admin toy object.
-    /// </summary>
-    /// <typeparam name="T">The base game admin toy type.</typeparam>
-    /// <param name="position">The initial local position.</param>
-    /// <param name="rotation">The initial local rotation.</param>
-    /// <param name="scale">The initial local scale.</param>
-    /// <param name="parent">The parent transform.</param>
-    /// <returns>The instantiated admin toy.</returns>
-    protected static T Create<T>(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent)
-        where T : AdminToyBase
-    {
-        if (PrefabCache<T>.Prefab == null)
-        {
-            T? found = null;
-            foreach (GameObject prefab in NetworkClient.prefabs.Values)
-            {
-                if (prefab.TryGetComponent(out found))
-                {
-                    break;
-                }
-            }
-
-            if (found == null)
-            {
-                throw new InvalidOperationException($"No prefab in NetworkClient.prefabs has component type {typeof(T)}");
-            }
-
-            PrefabCache<T>.Prefab = found;
-        }
-
-        T instance = UnityEngine.Object.Instantiate(PrefabCache<T>.Prefab, parent);
-        instance.transform.localPosition = position;
-        instance.transform.localRotation = rotation;
-        instance.transform.localScale = scale;
-        return instance;
-    }
-
-    /// <summary>
     /// Creates a new wrapper from the base admin toy object.
     /// </summary>
     /// <param name="adminToyBase">The base object.</param>
@@ -198,6 +161,7 @@ public class AdminToy
     protected AdminToy(AdminToyBase adminToyBase)
     {
         Base = adminToyBase;
+        IsPrefab = adminToyBase.IsSpawnablePrefab();
 
         if (CanCache)
         {
@@ -209,6 +173,11 @@ public class AdminToy
     /// The <see cref="AdminToyBase">base</see> object.
     /// </summary>
     public AdminToyBase Base { get; }
+
+    /// <summary>
+    /// Whether the <see cref="Base"/> is the spawnable prefab.
+    /// </summary>
+    public bool IsPrefab { get; }
 
     /// <summary>
     /// The <see cref="UnityEngine.GameObject"/>.
@@ -227,6 +196,11 @@ public class AdminToy
     /// A destroyed object may not be used.
     /// </remarks>
     public bool IsDestroyed => Base == null;
+
+    /// <summary>
+    /// Whether the toy is spawned on the client.
+    /// </summary>
+    public bool IsNetworkSpawned => Base.netIdentity.netId != 0;
 
     /// <summary>
     /// Gets or sets the local position of the admin toy.
@@ -329,7 +303,7 @@ public class AdminToy
     /// <summary>
     /// Whether to cache this wrapper.
     /// </summary>
-    protected bool CanCache => !IsDestroyed && Base.isActiveAndEnabled;
+    protected bool CanCache => !IsDestroyed && !IsPrefab && Base.isActiveAndEnabled;
 
     /// <summary>
     /// Spawns the toy on the client.
@@ -337,7 +311,13 @@ public class AdminToy
     /// <remarks>
     /// Spawn won't cascade to children toy objects, so if they are not spawned you have to call spawn on all of them.
     /// </remarks>
-    public void Spawn() => NetworkServer.Spawn(GameObject);
+    public void Spawn()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Spawn(GameObject);
+        }
+    }
 
     /// <summary>
     /// Destroys the toy on server and client.
@@ -345,7 +325,13 @@ public class AdminToy
     /// <remarks>
     /// Cascades to all children toy objects, be sure to unparent children if you don't intend to destroy them.
     /// </remarks>
-    public void Destroy() => NetworkServer.Destroy(GameObject);
+    public void Destroy()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Destroy(GameObject);
+        }
+    }
 
     /// <summary>
     /// An internal method to remove itself from the cache when the base object is destroyed.
@@ -353,19 +339,4 @@ public class AdminToy
     internal virtual void OnRemove()
     {
     }
-
-#pragma warning disable SA1204 // Static elements should appear before instance elements
-    /// <summary>
-    /// Static prefab cache used to speed up prefab search.
-    /// </summary>
-    /// <typeparam name="T">The base game component type of the prefab.</typeparam>
-    internal static class PrefabCache<T>
-        where T : NetworkBehaviour
-    {
-        /// <summary>
-        /// Cached prefab instance for type T.
-        /// </summary>
-        public static T? Prefab { get; set; } = null;
-    }
-#pragma warning restore SA1204 // Static elements should appear before instance elements
 }

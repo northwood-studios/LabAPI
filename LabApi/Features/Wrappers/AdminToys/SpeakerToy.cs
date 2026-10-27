@@ -1,4 +1,6 @@
-﻿using LabApi.Features.Audio;
+﻿using Generators;
+using LabApi.Features.Audio;
+using LabApi.Features.Networking;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -14,6 +16,7 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class SpeakerToy : AdminToy
 {
+    private static BaseSpeakerToy? prefab;
     private static readonly Dictionary<byte, AudioTransmitter> TransmitterByControllerId = [];
 
     /// <summary>
@@ -63,15 +66,15 @@ public class SpeakerToy : AdminToy
     public static void Stop(byte controllerId) => GetTransmitter(controllerId).Stop();
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static SpeakerToy Create(Transform? parent = null, bool networkSpawn = true)
+    public static SpeakerToy? Create(Transform? parent = null, bool networkSpawn = true)
         => Create(Vector3.zero, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static SpeakerToy Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
+    public static SpeakerToy? Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
         => Create(position, Quaternion.identity, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static SpeakerToy Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
+    public static SpeakerToy? Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
         => Create(position, rotation, Vector3.one, parent, networkSpawn);
 
     /// <summary>
@@ -83,16 +86,15 @@ public class SpeakerToy : AdminToy
     /// <param name="parent">The parent transform.</param>
     /// <param name="networkSpawn">Whether to spawn the toy on the client.</param>
     /// <returns>The created speaker toy.</returns>
-    public static SpeakerToy Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
+    public static SpeakerToy? Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
     {
-        SpeakerToy toy = Get(Create<BaseSpeakerToy>(position, rotation, scale, parent));
-
-        if (networkSpawn)
+        if (prefab == null)
         {
-            toy.Spawn();
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
         }
 
-        return toy;
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, parent, networkSpawn));
     }
 
     /// <summary>
@@ -144,6 +146,13 @@ public class SpeakerToy : AdminToy
 
         return transmitter;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<BaseSpeakerToy>(x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

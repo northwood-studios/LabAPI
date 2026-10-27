@@ -1,11 +1,11 @@
 ﻿using AdminToys;
 using Generators;
+using LabApi.Features.Networking;
 using Mirror;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
-using static LabApi.Features.Wrappers.AdminToy;
 using BaseCullingParent = AdminToys.SpawnableCullingParent;
 using Logger = LabApi.Features.Console.Logger;
 
@@ -21,6 +21,8 @@ namespace LabApi.Features.Wrappers;
 /// </remarks>
 public class SpawnableCullingParent
 {
+    private static BaseCullingParent? prefab;
+
     /// <summary>
     /// Contains all the cached spawnable culling parents, accessible through their <see cref="Base"/>.
     /// </summary>
@@ -38,37 +40,19 @@ public class SpawnableCullingParent
     /// <param name="size">The bounds size.</param>
     /// <param name="networkSpawn">Whether should the game object spawn over network.</param>
     /// <returns>The instantiated culling parent.</returns>
-    public static SpawnableCullingParent Create(Vector3 position, Vector3 size, bool networkSpawn = true)
+    public static SpawnableCullingParent? Create(Vector3 position, Vector3 size, bool networkSpawn = true)
     {
-        if (PrefabCache<BaseCullingParent>.Prefab == null)
+        if (prefab == null)
         {
-            BaseCullingParent? found = null;
-            foreach (GameObject prefab in NetworkClient.prefabs.Values)
-            {
-                if (prefab.TryGetComponent(out found))
-                {
-                    break;
-                }
-            }
-
-            if (found == null)
-            {
-                throw new InvalidOperationException($"No prefab in NetworkClient.prefabs has component type {typeof(BaseCullingParent)}");
-            }
-
-            PrefabCache<BaseCullingParent>.Prefab = found;
+            Logger.Warn($"prefab instance was null.");
+            return null;
         }
 
-        BaseCullingParent instance = UnityEngine.Object.Instantiate(PrefabCache<BaseCullingParent>.Prefab, position, Quaternion.identity);
-        instance.NetworkBoundsPosition = position;
-        instance.NetworkBoundsSize = size;
-
-        if (networkSpawn)
+        return Get(SpawnablePrefabs.Spawn(prefab, position, Quaternion.identity, Vector3.one, null, networkSpawn, culling =>
         {
-            NetworkServer.Spawn(instance.gameObject);
-        }
-
-        return Get(instance);
+            culling.NetworkBoundsPosition = position;
+            culling.NetworkBoundsSize = size;
+        }));
     }
 
     /// <summary>
@@ -110,6 +94,7 @@ public class SpawnableCullingParent
     [InitializeWrapper]
     internal static void Initialize()
     {
+        SpawnablePrefabs.Register<BaseCullingParent>(x => prefab = x);
         BaseCullingParent.OnAdded += AddCullableParent;
         BaseCullingParent.OnRemoved += RemoveCullableParent;
     }
@@ -157,12 +142,18 @@ public class SpawnableCullingParent
     {
         Dictionary.Add(cullingBase, this);
         Base = cullingBase;
+        IsPrefab = cullingBase.IsSpawnablePrefab();
     }
 
     /// <summary>
     /// The <see cref="BaseCullingParent">base</see> object.
     /// </summary>
     public BaseCullingParent Base { get; }
+
+    /// <summary>
+    /// Whether the <see cref="Base"/> is the spawnable prefab.
+    /// </summary>
+    public bool IsPrefab { get; }
 
     /// <summary>
     /// The <see cref="UnityEngine.GameObject"/>.
@@ -181,6 +172,11 @@ public class SpawnableCullingParent
     /// A destroyed object may not be used.
     /// </remarks>
     public bool IsDestroyed => Base == null;
+
+    /// <summary>
+    /// Whether the culling parent is spawned on the client.
+    /// </summary>
+    public bool IsNetworkSpawned => Base.netIdentity.netId != 0;
 
     /// <summary>
     /// Gets or sets the position of the culling parent.
@@ -203,10 +199,22 @@ public class SpawnableCullingParent
     /// <summary>
     /// Spawns the culling parent on client.
     /// </summary>
-    public void Spawn() => NetworkServer.Spawn(GameObject);
+    public void Spawn()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Spawn(GameObject);
+        }
+    }
 
     /// <summary>
     /// Destroys the culling parent on server and client.
     /// </summary>
-    public void Destroy() => NetworkServer.Destroy(GameObject);
+    public void Destroy()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Destroy(GameObject);
+        }
+    }
 }

@@ -6,9 +6,9 @@ using PlayerRoles.PlayableScps.Scp049.Zombies;
 using PlayerRoles.Ragdolls;
 using PlayerStatsSystem;
 using RelativePositioning;
-using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using UnityEngine;
 
 namespace LabApi.Features.Wrappers;
@@ -18,6 +18,8 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class Ragdoll
 {
+    private static HashSet<BasicRagdoll> prefabs = null!;
+
     /// <summary>
     /// Contains all the cached ragdolls in the game, accessible through their <see cref="BasicRagdoll"/>.
     /// </summary>
@@ -27,6 +29,22 @@ public class Ragdoll
     /// A reference to all <see cref="Ragdoll"/> instances currently in the game.
     /// </summary>
     public static IReadOnlyCollection<Ragdoll> List => Dictionary.Values;
+
+    private static HashSet<BasicRagdoll> Prefabs
+    {
+        get
+        {
+            if (prefabs == null)
+            {
+                prefabs = PlayerRoleLoader.AllRoles.Values
+                    .Where(static x => x is IRagdollRole)
+                    .Select(static x => ((IRagdollRole)x).Ragdoll)
+                    .ToHashSet();
+            }
+
+            return prefabs;
+        }
+    }
 
     /// <summary>
     /// Spawns a new ragdoll based on a specified player and damage handler.
@@ -104,6 +122,7 @@ public class Ragdoll
     private Ragdoll(BasicRagdoll ragdoll)
     {
         Base = ragdoll;
+        IsPrefab = Prefabs.Contains(ragdoll);
 
         if (CanCache)
         {
@@ -115,6 +134,16 @@ public class Ragdoll
     /// Gets the <see cref="BasicRagdoll"/> of the ragdoll.
     /// </summary>
     public BasicRagdoll Base { get; private set; }
+
+    /// <summary>
+    /// Whether the <see cref="Base"/> is the spawnable prefab instance.
+    /// </summary>
+    public bool IsPrefab { get; }
+
+    /// <summary>
+    /// Whether the ragdoll is spawned on the client.
+    /// </summary>
+    public bool IsNetworkSpawned => Base.netIdentity.netId != 0;
 
     /// <summary>
     /// Gets whether the base room instance was destroyed.
@@ -270,7 +299,7 @@ public class Ragdoll
     /// <summary>
     /// Whether to cache this wrapper.
     /// </summary>
-    protected bool CanCache => !IsDestroyed && Base.isActiveAndEnabled;
+    protected bool CanCache => !IsDestroyed && !IsPrefab && Base.isActiveAndEnabled;
 
     /// <summary>
     /// Gets whether the ragdoll is revivable by SCP-049 player.
@@ -293,11 +322,25 @@ public class Ragdoll
     }
 
     /// <summary>
+    /// Spawns the ragdoll for all clients.
+    /// </summary>
+    public void Spawn()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Spawn(Base.gameObject);
+        }
+    }
+
+    /// <summary>
     /// Destroys this ragdoll.
     /// </summary>
     public void Destroy()
     {
-        NetworkServer.Destroy(Base.gameObject);
+        if (!IsDestroyed)
+        {
+            NetworkServer.Destroy(Base.gameObject);
+        }
     }
 
     /// <summary>
