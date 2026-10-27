@@ -1,6 +1,12 @@
-﻿using Interactables.Interobjects.DoorUtils;
+﻿using Generators;
+using Interactables.Interobjects.DoorUtils;
+using LabApi.Features.Enums;
+using LabApi.Features.Networking;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using UnityEngine;
+using Utils.NonAllocLINQ;
 using BaseBreakableDoor = Interactables.Interobjects.BreakableDoor;
 
 namespace LabApi.Features.Wrappers;
@@ -10,6 +16,15 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class BreakableDoor : Door
 {
+    private static List<BaseBreakableDoor> prefabs = null!;
+
+    private static readonly Dictionary<uint, BreakableDoorType> AssetIdToTargetType = new()
+    {
+        { 1883254029, BreakableDoorType.Ez },
+        { 2295511789, BreakableDoorType.Hcz },
+        { 3038351124, BreakableDoorType.Lcz },
+    };
+
     /// <summary>
     /// Contains all the cached <see cref="BreakableDoor"/> instances, accessible through their <see cref="BaseBreakableDoor"/>.
     /// </summary>
@@ -19,6 +34,38 @@ public class BreakableDoor : Door
     /// A reference to all <see cref="BreakableDoor"/> instances currently in the game.
     /// </summary>
     public static new IReadOnlyCollection<BreakableDoor> List => Dictionary.Values;
+
+    /// <inheritdoc cref="Create(BreakableDoorType, Vector3, Quaternion, Vector3, bool)"/>
+    public static BreakableDoor? Create(BreakableDoorType type, bool networkSpawn = true)
+        => Create(type, networkSpawn);
+
+    /// <inheritdoc cref="Create(BreakableDoorType, Vector3, Quaternion, Vector3, bool)"/>
+    public static BreakableDoor? Create(BreakableDoorType type, Vector3 position, bool networkSpawn = true)
+        => Create(type, position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(BreakableDoorType, Vector3, Quaternion, Vector3, bool)"/>
+    public static BreakableDoor? Create(BreakableDoorType type, Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(type, position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new breakable door.
+    /// </summary>
+    /// <param name="type">The <see cref="BreakableDoorType"/> prefab variant to spawn.</param>
+    /// <param name="position">The initial local position.</param>
+    /// <param name="rotation">The initial local rotation.</param>
+    /// <param name="scale">The initial local scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the door on the client.</param>
+    /// <returns>The created breakable door.</returns>
+    public static BreakableDoor? Create(BreakableDoorType type, Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (!prefabs.TryGetFirst(x => AssetIdToTargetType.TryGetValue(x.netIdentity.assetId, out BreakableDoorType t) && t == type, out BaseBreakableDoor prefab))
+        {
+            Console.Logger.Warn($"No prefab with type {type} found.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the <see cref="BreakableDoor"/> wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist.
@@ -54,6 +101,13 @@ public class BreakableDoor : Door
     }
 
     /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register(AssetIdToTargetType, (List<BaseBreakableDoor> x) => prefabs = x);
+
+    /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
     /// <param name="baseBreakableDoor">The base <see cref="BaseBreakableDoor"/> object.</param>
@@ -72,6 +126,14 @@ public class BreakableDoor : Door
     /// The base <see cref="BaseBreakableDoor"/> object.
     /// </summary>
     public new BaseBreakableDoor Base { get; }
+
+    /// <summary>
+    /// The <see cref="BreakableDoorType"/> of this door.
+    /// </summary>
+    /// <remarks>
+    /// Only applies to doors that are spawned dynamically between rooms or through plugins.
+    /// </remarks>
+    public BreakableDoorType SpawnableType => AssetIdToTargetType.TryGetValue(Base.netIdentity.assetId, out BreakableDoorType type) ? type : BreakableDoorType.None;
 
     /// <summary>
     /// Gets or sets whether SCP-106 can pass through the door when it's not closed and locked.

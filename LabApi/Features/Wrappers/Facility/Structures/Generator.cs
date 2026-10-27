@@ -1,9 +1,13 @@
 ﻿using Generators;
 using Interactables.Interobjects.DoorUtils;
+using LabApi.Features.Enums;
+using LabApi.Features.Networking;
 using MapGeneration;
 using MapGeneration.Distributors;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using UnityEngine;
+using Utils.NonAllocLINQ;
 using static MapGeneration.Distributors.GeneratorBase;
 
 namespace LabApi.Features.Wrappers;
@@ -13,6 +17,20 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class Generator : Structure
 {
+    /// <summary>
+    /// List of all <see cref="GeneratorBase"/> prefab instances.
+    /// </summary>
+    private static List<GeneratorBase> prefabs = null!;
+
+    /// <summary>
+    /// <see cref="GeneratorType"/> based on the prefabs network asset id.
+    /// </summary>
+    private static readonly Dictionary<uint, GeneratorType> AssetIdToTargetType = new()
+    {
+        { 370796892, GeneratorType.EmergencyGenerator },
+        { 2724603877, GeneratorType.Scp079Generator },
+    };
+
     /// <summary>
     /// Contains all the cached <see cref="GeneratorBase">generators</see> in the game, accessible through their <see cref="GeneratorBase"/>.
     /// </summary>
@@ -27,6 +45,38 @@ public class Generator : Structure
     /// Contains generators in a list by room they are in. Generators that have been spawned without an assigned room are not inside of this collection.
     /// </summary>
     private static Dictionary<Room, List<Generator>> GeneratorsByRoom { get; } = [];
+
+    /// <inheritdoc cref="Create(GeneratorType, Vector3, Quaternion, Vector3, bool)"/>
+    public static Generator? Create(GeneratorType type, bool networkSpawn = true)
+        => Create(type, Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(GeneratorType, Vector3, Quaternion, Vector3, bool)"/>
+    public static Generator? Create(GeneratorType type, Vector3 position, bool networkSpawn = true)
+        => Create(type, position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(GeneratorType, Vector3, Quaternion, Vector3, bool)"/>
+    public static Generator? Create(GeneratorType type, Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(type, position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new generator.
+    /// </summary>
+    /// <param name="type">The <see cref="GeneratorType"/> prefab variant to spawn.</param>
+    /// <param name="position">The initial position.</param>
+    /// <param name="rotation">The initial rotation.</param>
+    /// <param name="scale">The initial scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the generator on the client.</param>
+    /// <returns>The created generator.</returns>
+    public static Generator? Create(GeneratorType type, Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (!prefabs.TryGetFirst(x => AssetIdToTargetType.TryGetValue(x.netIdentity.assetId, out GeneratorType t) && t == type, out GeneratorBase prefab))
+        {
+            Console.Logger.Warn($"No prefab with type {type} found.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the generator wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist and the provided <see cref="GeneratorBase"/> was not <see langword="null"/>.
@@ -76,6 +126,7 @@ public class Generator : Structure
     internal static void InitializeCaching()
     {
         SeedSynchronizer.OnGenerationFinished += SeedSynchronizer_OnGenerationFinished;
+        SpawnablePrefabs.Register(AssetIdToTargetType, (List<GeneratorBase> x) => prefabs = x);
     }
 
     private static void SeedSynchronizer_OnGenerationFinished()

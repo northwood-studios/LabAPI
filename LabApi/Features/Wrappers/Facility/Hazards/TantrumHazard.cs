@@ -1,7 +1,12 @@
-﻿using Hazards;
+﻿using Generators;
+using Hazards;
+using LabApi.Features.Enums;
+using LabApi.Features.Networking;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
+using Utils.NonAllocLINQ;
 
 namespace LabApi.Features.Wrappers;
 
@@ -10,6 +15,21 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class TantrumHazard : DecayableHazard
 {
+    /// <summary>
+    /// List of all <see cref="TantrumHazard"/> prefab instances.
+    /// </summary>
+    private static List<TantrumEnvironmentalHazard> prefabs = null!;
+
+    /// <summary>
+    /// <see cref="PedestalLockerType"/> based on the prefabs network asset id.
+    /// </summary>
+    private static readonly Dictionary<uint, TantrumType> AssetIdToTargetType = new()
+    {
+        { 1306864341, TantrumType.Tantrum },
+        { 2157375951, TantrumType.BrownCandy },
+        { 6069361, TantrumType.SnowTrantrum },
+    };
+
     /// <summary>
     /// Contains all the cached items, accessible through their <see cref="Base"/>.
     /// </summary>
@@ -20,29 +40,44 @@ public class TantrumHazard : DecayableHazard
     /// </summary>
     public static new IReadOnlyCollection<TantrumHazard> List => Dictionary.Values;
 
-    /// <summary>
-    /// Prefab used to spawn the hazard.
-    /// </summary>
-    protected static new TantrumEnvironmentalHazard? BasePrefab { get; private set; }
+    /// <inheritdoc cref="Create(TantrumType, Vector3, Quaternion, Vector3, bool)"/>
+    public static TantrumHazard? Create(bool networkSpawn = true)
+        => Create(Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(TantrumType, Vector3, Quaternion, Vector3, bool)"/>
+    public static TantrumHazard? Create(Vector3 position, bool networkSpawn = true)
+        => Create(position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(TantrumType, Vector3, Quaternion, Vector3, bool)"/>
+    public static TantrumHazard? Create(Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(position, rotation, Vector3.one, networkSpawn);
+
+    /// <inheritdoc cref="Create(TantrumType, Vector3, Quaternion, Vector3, bool)"/>
+    public static TantrumHazard? Create(Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+        => Create(TantrumType.Tantrum, position, rotation, scale, networkSpawn);
 
     /// <summary>
-    /// Spawns a <see cref="TantrumHazard"/> at specified position with specified rotation and scale.
+    /// Creates a <see cref="TantrumHazard"/> at specified position with specified rotation and scale.
     /// <para> Do note that changing scale doesn't change the effect size. Use the <see cref="Hazard.MaxDistance"/> and <see cref="Hazard.MaxHeightDistance"/> to match the visual size.</para>
     /// </summary>
+    /// <param name="type">The <see cref="TantrumType"/> prefab variant to spawn.</param>
     /// <param name="position">The target position to spawn this hazard at.</param>
     /// <param name="rotation">The target rotation to spawn this hazard with.</param>
     /// <param name="scale">The target scale to spawn with.</param>
-    /// <returns>A new tantrum hazard.</returns>
-    public static TantrumHazard Spawn(Vector3 position, Quaternion rotation, Vector3 scale)
+    /// <param name="networkSpawn">Whether to spawn the hazard on the client.</param>
+    /// <returns>The created tantrum hazard.</returns>
+    public static TantrumHazard? Create(TantrumType type, Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
     {
-        if (BasePrefab == null)
+        if (!prefabs.TryGetFirst(x => AssetIdToTargetType.TryGetValue(x.netIdentity.assetId, out TantrumType t) && t == type, out TantrumEnvironmentalHazard prefab))
         {
-            BasePrefab = Hazard.GetPrefab<TantrumEnvironmentalHazard>();
+            Console.Logger.Warn($"No prefab with type {type} found.");
+            return null;
         }
 
-        TantrumHazard hazard = (TantrumHazard)Hazard.Spawn(BasePrefab!, position, rotation, scale);
-        hazard.SyncedPosition = position;
-        return hazard;
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn, hazard =>
+        {
+            hazard.SynchronizedPosition = new RelativePositioning.RelativePosition(position);
+        }));
     }
 
     /// <summary>
@@ -77,6 +112,13 @@ public class TantrumHazard : DecayableHazard
 
         return Dictionary.TryGetValue(baseHazard, out hazard) && hazard != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register(AssetIdToTargetType, (List<TantrumEnvironmentalHazard> x) => prefabs = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

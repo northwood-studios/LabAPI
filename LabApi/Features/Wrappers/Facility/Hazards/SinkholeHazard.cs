@@ -1,5 +1,8 @@
-﻿using Hazards;
+﻿using Generators;
+using Hazards;
+using LabApi.Features.Networking;
 using Mirror;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
@@ -13,6 +16,11 @@ namespace LabApi.Features.Wrappers;
 public class SinkholeHazard : Hazard
 {
     /// <summary>
+    /// Prefab used to spawn the hazard.
+    /// </summary>
+    private static SinkholeEnvironmentalHazard? prefab;
+
+    /// <summary>
     /// Contains all the cached items, accessible through their <see cref="Base"/>.
     /// </summary>
     public static new Dictionary<SinkholeEnvironmentalHazard, SinkholeHazard> Dictionary { get; } = [];
@@ -22,29 +30,36 @@ public class SinkholeHazard : Hazard
     /// </summary>
     public static new IReadOnlyCollection<SinkholeHazard> List => Dictionary.Values;
 
-    /// <summary>
-    /// Prefab used to spawn the hazard.
-    /// </summary>
-    protected static new SinkholeEnvironmentalHazard? BasePrefab { get; private set; }
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static SinkholeHazard? Create(bool networkSpawn = true)
+        => Create(Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static SinkholeHazard? Create(Vector3 position, bool networkSpawn = true)
+        => Create(position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static SinkholeHazard? Create(Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(position, rotation, Vector3.one, networkSpawn);
 
     /// <summary>
-    /// Spawns a <see cref="SinkholeHazard"/> at specified position with specified rotation and scale.
+    /// Creates a <see cref="SinkholeHazard"/> at specified position with specified rotation and scale.
     /// <para> Do note that changing scale doesn't change the effect size. Use the <see cref="Hazard.MaxDistance"/> and <see cref="Hazard.MaxHeightDistance"/> to match the visual size.</para>
     /// </summary>
     /// <param name="position">The target position to spawn this hazard at.</param>
     /// <param name="rotation">The target rotation to spawn this hazard with.</param>
     /// <param name="scale">The target scale to spawn with. Also affects the size of the decal.</param>
-    /// <returns>The newly created hazard.</returns>
-    public static SinkholeHazard Spawn(Vector3 position, Quaternion rotation, Vector3 scale)
+    /// <param name="networkSpawn">Whether to spawn the hazard on the client.</param>
+    /// <returns>The created sinkhole hazard.</returns>
+    public static SinkholeHazard? Create(Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
     {
-        if (BasePrefab == null)
+        if (prefab == null)
         {
-            BasePrefab = GetPrefab<SinkholeEnvironmentalHazard>();
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
         }
 
-        SinkholeHazard hazard = (SinkholeHazard)Hazard.Spawn(BasePrefab!, position, rotation, scale);
-        hazard.IsActive = true;
-        return hazard;
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn, x => x.IsActive = true));
     }
 
     /// <summary>
@@ -79,6 +94,13 @@ public class SinkholeHazard : Hazard
 
         return Dictionary.TryGetValue(baseHazard, out hazard) && hazard != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<SinkholeEnvironmentalHazard>(x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

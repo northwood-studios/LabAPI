@@ -1,5 +1,6 @@
 ﻿using Generators;
 using InventorySystem.Items.MicroHID;
+using LabApi.Features.Networking;
 using MapGeneration.Distributors;
 using Mirror;
 using System;
@@ -159,6 +160,7 @@ public class Structure
     internal Structure(SpawnableStructure spawnableStructure)
     {
         Base = spawnableStructure;
+        IsPrefab = spawnableStructure.IsSpawnablePrefab();
 
         if (CanCache)
         {
@@ -170,6 +172,11 @@ public class Structure
     /// The base <see cref="SpawnableStructure"/> object.
     /// </summary>
     public SpawnableStructure Base { get; }
+
+    /// <summary>
+    /// Whether the <see cref="Base"/> is the prefab instance.
+    /// </summary>
+    public bool IsPrefab { get; }
 
     /// <summary>
     /// Gets the structure's <see cref="UnityEngine.GameObject"/>.
@@ -211,6 +218,11 @@ public class Structure
     public bool IsDestroyed => Base == null || GameObject == null;
 
     /// <summary>
+    /// Whether the structure is spawned on the client.
+    /// </summary>
+    public bool IsNetworkSpawned => Base.netIdentity.netId != 0;
+
+    /// <summary>
     /// Gets the <see cref="Room"/> based on the structures <see cref="Position"/>.
     /// </summary>
     public Room? Room => Room.Get(Base.ParentRoom);
@@ -218,16 +230,17 @@ public class Structure
     /// <summary>
     /// Whether to cache the wrapper.
     /// </summary>
-    protected internal bool CanCache => !IsDestroyed && Base.isActiveAndEnabled;
-
-    // TODO: implement structure spawning.
+    protected internal bool CanCache => !IsDestroyed && !IsPrefab && Base.isActiveAndEnabled;
 
     /// <summary>
     /// Spawns the structure.
     /// </summary>
     public void Spawn()
     {
-        NetworkServer.Spawn(GameObject);
+        if (!IsDestroyed)
+        {
+            NetworkServer.Spawn(GameObject);
+        }
     }
 
     /// <summary>
@@ -235,7 +248,10 @@ public class Structure
     /// </summary>
     public void Destroy()
     {
-        NetworkServer.Destroy(GameObject);
+        if (!IsDestroyed)
+        {
+            NetworkServer.Destroy(GameObject);
+        }
     }
 
     /// <inheritdoc />

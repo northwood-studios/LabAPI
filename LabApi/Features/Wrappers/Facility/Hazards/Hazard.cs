@@ -1,6 +1,7 @@
 ﻿using Generators;
 using Hazards;
 using InventorySystem;
+using LabApi.Features.Networking;
 using Mirror;
 using PlayerRoles.PlayableScps.Scp939;
 using System;
@@ -31,28 +32,6 @@ public class Hazard
     /// A reference to all instances of <see cref="Hazard"/> or its subclasses.
     /// </summary>
     public static IReadOnlyCollection<Hazard> List => Dictionary.Values;
-
-    /// <summary>
-    /// Prefab used to spawn the hazard.
-    /// </summary>
-    protected static EnvironmentalHazard? BasePrefab { get; private set; }
-
-    /// <summary>
-    /// Spawns a <see cref="Hazard"/> at specified position with specified rotation and scale.
-    /// </summary>
-    /// <param name="prefab">The target prefab.</param>
-    /// <param name="position">The target position to spawn this hazard at.</param>
-    /// <param name="rotation">The target rotation to spawn this hazard with.</param>
-    /// <param name="scale">The target scale to spawn with.</param>
-    /// <returns>A new hazard.</returns>
-    public static Hazard Spawn(EnvironmentalHazard prefab, Vector3 position, Quaternion rotation, Vector3 scale)
-    {
-        EnvironmentalHazard hazard = GameObject.Instantiate(prefab);
-        hazard.transform.SetPositionAndRotation(position, rotation);
-        hazard.transform.localScale = scale;
-
-        return Get(hazard);
-    }
 
     /// <summary>
     /// Gets the hazard wrapper from the <see cref="Dictionary"/> or creates a new one if it doesn't exist and the provided <see cref="EnvironmentalHazard"/> was not <see langword="null"/>.
@@ -144,27 +123,6 @@ public class Hazard
     }
 
     /// <summary>
-    /// Attempts to get the prefab from <see cref="NetworkClient.prefabs"/>.
-    /// </summary>
-    /// <typeparam name="T">Type of the hazard.</typeparam>
-    /// <returns>Prefab <see cref="GameObject"/> if it was found. Otherwise <see langword="null"/>.</returns>
-    protected static T? GetPrefab<T>()
-        where T : EnvironmentalHazard
-    {
-        foreach (GameObject prefab in NetworkClient.prefabs.Values)
-        {
-            if (!prefab.TryGetComponent(out T hazard))
-            {
-                continue;
-            }
-
-            return hazard;
-        }
-
-        return null;
-    }
-
-    /// <summary>
     /// A private method to handle the creation of new hazards in the server.
     /// </summary>
     /// <param name="hazard">The created <see cref="EnvironmentalHazard"/> instance.</param>
@@ -206,6 +164,7 @@ public class Hazard
     protected Hazard(EnvironmentalHazard hazard)
     {
         Base = hazard;
+        IsPrefab = hazard.IsSpawnablePrefab();
 
         if (CanCache)
         {
@@ -217,6 +176,11 @@ public class Hazard
     /// Base game object.
     /// </summary>
     public EnvironmentalHazard Base { get; private set; }
+
+    /// <summary>
+    /// Whether the <see cref="Base"/> is a prefab instance.
+    /// </summary>
+    public bool IsPrefab { get; }
 
     /// <summary>
     /// Gets all affected players by this hazard.
@@ -275,6 +239,11 @@ public class Hazard
     public bool IsDestroyed => Base == null || Base.gameObject == null;
 
     /// <summary>
+    /// Whether the hazard is spawned on the client.
+    /// </summary>
+    public bool IsNetworkSpawned => Base.netIdentity.netId != 0;
+
+    /// <summary>
     /// Gets the room in which this hazard is in.
     /// </summary>
     public Room? Room => Room.GetRoomAtPosition(SourcePosition);
@@ -282,7 +251,7 @@ public class Hazard
     /// <summary>
     /// Whether to cache the wrapper.
     /// </summary>
-    protected bool CanCache => !IsDestroyed && Base.isActiveAndEnabled;
+    protected bool CanCache => !IsDestroyed && !IsPrefab && Base.isActiveAndEnabled;
 
     /// <inheritdoc />
     public override string ToString()
@@ -298,11 +267,22 @@ public class Hazard
     public bool IsInArea(Player player) => Base.IsInArea(SourcePosition, player.Position);
 
     /// <summary>
+    /// Spawns the hazard on the client.
+    /// </summary>
+    public void Spawn()
+    {
+        if (!IsDestroyed)
+        {
+            NetworkServer.Spawn(Base.gameObject);
+        }
+    }
+
+    /// <summary>
     /// Destroys this hazard.
     /// </summary>
     public virtual void Destroy()
     {
-        if (Base.gameObject != null)
+        if (!IsDestroyed)
         {
             NetworkServer.Destroy(Base.gameObject);
         }

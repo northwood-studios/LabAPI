@@ -1,4 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using Generators;
+using LabApi.Features.Networking;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using BaseWaypointToy = AdminToys.WaypointToy;
@@ -15,6 +18,8 @@ public class WaypointToy : AdminToy
     /// </summary>
     public const float MaxBounds = BaseWaypointToy.MaxBounds;
 
+    private static BaseWaypointToy? prefab;
+
     /// <summary>
     /// Contains all the waypoint toys, accessible through their <see cref="Base"/>.
     /// </summary>
@@ -26,15 +31,15 @@ public class WaypointToy : AdminToy
     public static new IReadOnlyCollection<WaypointToy> List => Dictionary.Values;
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static WaypointToy Create(Transform? parent = null, bool networkSpawn = true)
+    public static WaypointToy? Create(Transform? parent = null, bool networkSpawn = true)
         => Create(Vector3.zero, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static WaypointToy Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
+    public static WaypointToy? Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
         => Create(position, Quaternion.identity, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static WaypointToy Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
+    public static WaypointToy? Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
         => Create(position, rotation, Vector3.one, parent, networkSpawn);
 
     /// <summary>
@@ -46,16 +51,15 @@ public class WaypointToy : AdminToy
     /// <param name="parent">The parent transform.</param>
     /// <param name="networkSpawn">Whether to spawn the toy on the client.</param>
     /// <returns>The created waypoint toy.</returns>
-    public static WaypointToy Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
+    public static WaypointToy? Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
     {
-        WaypointToy toy = Get(Create<BaseWaypointToy>(position, rotation, scale, parent));
-
-        if (networkSpawn)
+        if (prefab == null)
         {
-            toy.Spawn();
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
         }
 
-        return toy;
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, parent, networkSpawn));
     }
 
     /// <summary>
@@ -90,6 +94,13 @@ public class WaypointToy : AdminToy
 
         return Dictionary.TryGetValue(baseWaypointToy, out waypointToy) && waypointToy != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<BaseWaypointToy>(x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

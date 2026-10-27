@@ -1,18 +1,23 @@
-﻿using InventorySystem.Items.Firearms.Attachments;
+﻿using Generators;
+using InventorySystem.Items.Firearms.Attachments;
 using InventorySystem.Items.MicroHID;
+using LabApi.Features.Networking;
 using MapGeneration.Distributors;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using UnityEngine;
 
 namespace LabApi.Features.Wrappers;
 
 /// <summary>
 /// The wrapper over the <see cref="WorkstationController"/> object.
 /// </summary>
-// TODO: add event to allow/deny attachment changes.
 public class Workstation : Structure
 {
+    private static SpawnableStructure? prefab;
+
     /// <summary>
     /// Contains all the cached workstations, accessible through their <see cref="SpawnableStructure"/>.
     /// </summary>
@@ -22,6 +27,37 @@ public class Workstation : Structure
     /// A reference to all <see cref="Workstation"/> instances.
     /// </summary>
     public static new IReadOnlyCollection<Workstation> List => Dictionary.Values;
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static Workstation? Create(bool networkSpawn = true)
+        => Create(Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static Workstation? Create(Vector3 position, bool networkSpawn = true)
+        => Create(position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static Workstation? Create(Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new workstation structure.
+    /// </summary>
+    /// <param name="position">The initial position.</param>
+    /// <param name="rotation">The initial rotation.</param>
+    /// <param name="scale">The initial scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the structure on the client.</param>
+    /// <returns>The created workstation structure.</returns>
+    public static Workstation? Create(Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (prefab == null)
+        {
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the workstation wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist and the provided <see cref="SpawnableStructure"/> was not <see langword="null"/>.
@@ -55,6 +91,13 @@ public class Workstation : Structure
 
         return Dictionary.TryGetValue(spawnableStructure, out workstation) && workstation != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<SpawnableStructure>(x => x.GetType() == typeof(SpawnableStructure), x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

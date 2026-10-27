@@ -1,9 +1,14 @@
-﻿using Interactables.Interobjects.DoorUtils;
+﻿using Generators;
+using Interactables.Interobjects.DoorUtils;
 using InventorySystem.Items;
+using LabApi.Features.Enums;
+using LabApi.Features.Networking;
 using MapGeneration.Distributors;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using UnityEngine;
+using Utils.NonAllocLINQ;
 
 namespace LabApi.Features.Wrappers;
 
@@ -13,6 +18,29 @@ namespace LabApi.Features.Wrappers;
 public class PedestalLocker : Locker
 {
     /// <summary>
+    /// List of all <see cref="PedestalLocker"/> prefab instances.
+    /// </summary>
+    private static List<PedestalScpLocker> prefabs = null!;
+
+    /// <summary>
+    /// <see cref="PedestalLockerType"/> based on the prefabs network asset id.
+    /// </summary>
+    private static readonly Dictionary<uint, PedestalLockerType> AssetIdToTargetType = new()
+    {
+        { 2286635216, PedestalLockerType.Scp018 },
+        { 664776131, PedestalLockerType.Scp207 },
+        { 3724306703, PedestalLockerType.Scp244 },
+        { 3849573771, PedestalLockerType.Scp268 },
+        { 373821065, PedestalLockerType.Scp500 },
+        { 1763950070, PedestalLockerType.Scp1344 },
+        { 3372339835, PedestalLockerType.Scp1576 },
+        { 3962534659, PedestalLockerType.Scp1853 },
+        { 3578915554, PedestalLockerType.Scp2176 },
+        { 2399831573, PedestalLockerType.AntiScp207 },
+        { 1712001893, PedestalLockerType.Scp1509 },
+    };
+
+    /// <summary>
     /// Contains all the cached pedestal lockers, accessible through their <see cref="PedestalScpLocker"/>.
     /// </summary>
     public static new Dictionary<PedestalScpLocker, PedestalLocker> Dictionary { get; } = [];
@@ -21,6 +49,38 @@ public class PedestalLocker : Locker
     /// A reference to all <see cref="PedestalLocker"/> instances.
     /// </summary>
     public static new IReadOnlyCollection<PedestalLocker> List => Dictionary.Values;
+
+    /// <inheritdoc cref="Create(PedestalLockerType, Vector3, Quaternion, Vector3, bool)"/>
+    public static PedestalLocker? Create(PedestalLockerType type, bool networkSpawn = true)
+        => Create(type, Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(PedestalLockerType, Vector3, Quaternion, Vector3, bool)"/>
+    public static PedestalLocker? Create(PedestalLockerType type, Vector3 position, bool networkSpawn = true)
+        => Create(type, position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(PedestalLockerType, Vector3, Quaternion, Vector3, bool)"/>
+    public static PedestalLocker? Create(PedestalLockerType type, Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(type, position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new pedestal locker.
+    /// </summary>
+    /// <param name="type">The <see cref="PedestalLockerType"/> prefab variant to spawn.</param>
+    /// <param name="position">The initial position.</param>
+    /// <param name="rotation">The initial rotation.</param>
+    /// <param name="scale">The initial scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the locker on the client.</param>
+    /// <returns>The created pedestal locker.</returns>
+    public static PedestalLocker? Create(PedestalLockerType type, Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (!prefabs.TryGetFirst(x => AssetIdToTargetType.TryGetValue(x.netIdentity.assetId, out PedestalLockerType t) && t == type, out PedestalScpLocker prefab))
+        {
+            Console.Logger.Warn($"No prefab with type {type} found.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the pedestal wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist and the provided <see cref="PedestalScpLocker"/> was not <see langword="null"/>.
@@ -56,6 +116,13 @@ public class PedestalLocker : Locker
     }
 
     /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register(AssetIdToTargetType, (List<PedestalScpLocker> x) => prefabs = x);
+
+    /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
     /// <param name="pedestalScpLocker">The base <see cref="PedestalScpLocker"/> object.</param>
@@ -79,6 +146,11 @@ public class PedestalLocker : Locker
     /// The pedestal's chamber.
     /// </summary>
     public LockerChamber Chamber => Chambers.First();
+
+    /// <summary>
+    /// The <see cref="PedestalLockerType"/> variant.
+    /// </summary>
+    public new PedestalLockerType SpawnableType => AssetIdToTargetType.TryGetValue(Base.netIdentity.assetId, out PedestalLockerType type) ? type : PedestalLockerType.None;
 
     /// <summary>
     /// Gets or sets whether the pedestal is open.

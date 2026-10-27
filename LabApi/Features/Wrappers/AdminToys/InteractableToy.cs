@@ -1,4 +1,6 @@
 ﻿using AdminToys;
+using Generators;
+using LabApi.Features.Networking;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -11,6 +13,8 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class InteractableToy : AdminToy
 {
+    private static InvisibleInteractableToy? prefab;
+
     /// <summary>
     /// Contains all the interactable toys, accessible through their <see cref="Base"/>.
     /// </summary>
@@ -22,15 +26,15 @@ public class InteractableToy : AdminToy
     public static new IReadOnlyCollection<InteractableToy> List => Dictionary.Values;
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static InteractableToy Create(Transform? parent = null, bool networkSpawn = true)
+    public static InteractableToy? Create(Transform? parent = null, bool networkSpawn = true)
         => Create(Vector3.zero, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static InteractableToy Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
+    public static InteractableToy? Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
         => Create(position, Quaternion.identity, parent, networkSpawn);
 
     /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static InteractableToy Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
+    public static InteractableToy? Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
         => Create(position, rotation, Vector3.one, parent, networkSpawn);
 
     /// <summary>
@@ -42,16 +46,15 @@ public class InteractableToy : AdminToy
     /// <param name="parent">The parent transform.</param>
     /// <param name="networkSpawn">Whether to spawn the toy on the client.</param>
     /// <returns>The created interactable toy.</returns>
-    public static InteractableToy Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
+    public static InteractableToy? Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
     {
-        InteractableToy toy = Get(Create<InvisibleInteractableToy>(position, rotation, scale, parent));
-
-        if (networkSpawn)
+        if (prefab == null)
         {
-            toy.Spawn();
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
         }
 
-        return toy;
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, parent, networkSpawn));
     }
 
     /// <summary>
@@ -86,6 +89,13 @@ public class InteractableToy : AdminToy
 
         return Dictionary.TryGetValue(baseInteractableToy, out interactableToy) && interactableToy != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<InvisibleInteractableToy>(x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

@@ -1,6 +1,10 @@
-﻿using Interactables.Interobjects;
+﻿using Generators;
+using Interactables.Interobjects;
+using LabApi.Features.Networking;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using UnityEngine;
 
 namespace LabApi.Features.Wrappers;
 
@@ -10,6 +14,11 @@ namespace LabApi.Features.Wrappers;
 public class Gate : Door
 {
     /// <summary>
+    /// Prefab used to spawn the Gate Door.
+    /// </summary>
+    private static PryableDoor? prefab;
+
+    /// <summary>
     /// Contains all the cached <see cref="Gate"/> instances, accessible through their <see cref="PryableDoor"/>.
     /// </summary>
     public static new Dictionary<PryableDoor, Gate> Dictionary { get; } = [];
@@ -18,6 +27,37 @@ public class Gate : Door
     /// A reference to all <see cref="Gate"/> instances currently in the game.
     /// </summary>
     public static new IReadOnlyCollection<Gate> List => Dictionary.Values;
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static Gate? Create(bool networkSpawn = true)
+        => Create(Vector3.zero, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static Gate? Create(Vector3 position, bool networkSpawn = true)
+        => Create(position, Quaternion.identity, networkSpawn);
+
+    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, bool)"/>
+    public static Gate? Create(Vector3 position, Quaternion rotation, bool networkSpawn = true)
+        => Create(position, rotation, Vector3.one, networkSpawn);
+
+    /// <summary>
+    /// Creates a new gate door.
+    /// </summary>
+    /// <param name="position">The initial local position.</param>
+    /// <param name="rotation">The initial local rotation.</param>
+    /// <param name="scale">The initial local scale.</param>
+    /// <param name="networkSpawn">Whether to spawn the door on the client.</param>
+    /// <returns>The created bulk head door.</returns>
+    public static Gate? Create(Vector3 position, Quaternion rotation, Vector3 scale, bool networkSpawn = true)
+    {
+        if (prefab == null)
+        {
+            Console.Logger.Warn($"prefab instance was null.");
+            return null;
+        }
+
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, null, networkSpawn));
+    }
 
     /// <summary>
     /// Gets the <see cref="Gate"/> wrapper from the <see cref="Dictionary"/>, or creates a new one if it doesn't exist.
@@ -51,6 +91,13 @@ public class Gate : Door
 
         return Dictionary.TryGetValue(pryableDoor, out door) && door != null;
     }
+
+    /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register<PryableDoor>(static x => x.name.Contains("GateDoor"), x => prefab = x);
 
     /// <summary>
     /// An internal constructor to prevent external instantiation.

@@ -1,7 +1,12 @@
 ﻿using AdminToys;
+using Generators;
+using LabApi.Features;
+using LabApi.Features.Enums;
+using LabApi.Features.Networking;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
+using Utils.NonAllocLINQ;
 
 namespace LabApi.Features.Wrappers;
 
@@ -10,6 +15,17 @@ namespace LabApi.Features.Wrappers;
 /// </summary>
 public class CameraToy : AdminToy
 {
+    private static List<Scp079CameraToy> prefabs = null!;
+
+    private static readonly Dictionary<uint, CameraToyType> AssetIdToTargetType = new()
+    {
+        { 1824808402, CameraToyType.EzArm },
+        { 3375932423, CameraToyType.Ez },
+        { 144958943, CameraToyType.Hcz },
+        { 2026969629, CameraToyType.Lcz },
+        { 1734743361, CameraToyType.Sz },
+    };
+
     /// <summary>
     /// Contains all the camera toys, accessible through their <see cref="Base"/>.
     /// </summary>
@@ -20,37 +36,41 @@ public class CameraToy : AdminToy
     /// </summary>
     public static new IReadOnlyCollection<CameraToy> List => Dictionary.Values;
 
-    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static CameraToy Create(Transform? parent = null, bool networkSpawn = true)
+    /// <inheritdoc cref="Create(CameraToyType, Vector3, Quaternion, Vector3, Transform?, bool)"/>
+    public static CameraToy? Create(Transform? parent = null, bool networkSpawn = true)
         => Create(Vector3.zero, parent, networkSpawn);
 
-    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static CameraToy Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
+    /// <inheritdoc cref="Create(CameraToyType, Vector3, Quaternion, Vector3, Transform?, bool)"/>
+    public static CameraToy? Create(Vector3 position, Transform? parent = null, bool networkSpawn = true)
         => Create(position, Quaternion.identity, parent, networkSpawn);
 
-    /// <inheritdoc cref="Create(Vector3, Quaternion, Vector3, Transform?, bool)"/>
-    public static CameraToy Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
+    /// <inheritdoc cref="Create(CameraToyType, Vector3, Quaternion, Vector3, Transform?, bool)"/>
+    public static CameraToy? Create(Vector3 position, Quaternion rotation, Transform? parent = null, bool networkSpawn = true)
         => Create(position, rotation, Vector3.one, parent, networkSpawn);
+
+    /// <inheritdoc cref="Create(CameraToyType, Vector3, Quaternion, Vector3, Transform?, bool)"/>
+    public static CameraToy? Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
+        => Create(CameraToyType.EzArm, position, rotation, scale, parent, networkSpawn);
 
     /// <summary>
     /// Creates a new camera toy.
     /// </summary>
+    /// <param name="type">The <see cref="CameraToyType"/> prefab variant to spawn.</param>
     /// <param name="position">The initial local position.</param>
     /// <param name="rotation">The initial local rotation.</param>
     /// <param name="scale">The initial local scale.</param>
     /// <param name="parent">The parent transform.</param>
     /// <param name="networkSpawn">Whether to spawn the toy on the client.</param>
     /// <returns>The created camera toy.</returns>
-    public static CameraToy Create(Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
+    public static CameraToy? Create(CameraToyType type, Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent = null, bool networkSpawn = true)
     {
-        CameraToy toy = Get(Create<Scp079CameraToy>(position, rotation, scale, parent));
-
-        if (networkSpawn)
+        if (!prefabs.TryGetFirst(x => AssetIdToTargetType.TryGetValue(x.netIdentity.assetId, out CameraToyType t) && t == type, out Scp079CameraToy prefab))
         {
-            toy.Spawn();
+            Console.Logger.Warn($"No prefab with type {type} found.");
+            return null;
         }
 
-        return toy;
+        return Get(SpawnablePrefabs.Spawn(prefab, position, rotation, scale, parent, networkSpawn));
     }
 
     /// <summary>
@@ -87,6 +107,13 @@ public class CameraToy : AdminToy
     }
 
     /// <summary>
+    /// Internal method used to initialize wrapper.
+    /// </summary>
+    [InitializeWrapper]
+    internal static new void Initialize()
+        => SpawnablePrefabs.Register(AssetIdToTargetType, (List<Scp079CameraToy> x) => prefabs = x);
+
+    /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
     /// <param name="baseCameraToy">The base <see cref="Scp079CameraToy"/> object.</param>
@@ -110,6 +137,11 @@ public class CameraToy : AdminToy
     /// The camera instance associated with this toy.
     /// </summary>
     public Camera Camera => Camera.Get(Base.Camera);
+
+    /// <summary>
+    /// Gets the <see cref="CameraToyType"/> of the target.
+    /// </summary>
+    public CameraToyType SpawnableType => AssetIdToTargetType.TryGetValue(Base.netIdentity.assetId, out CameraToyType type) ? type : CameraToyType.None;
 
     /// <summary>
     /// Gets or sets the label of the camera displayed to SCP-079 on HUD.
