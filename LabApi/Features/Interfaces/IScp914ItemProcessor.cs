@@ -20,7 +20,7 @@ public interface IScp914ItemProcessor
     public bool UsePickupMethodOnly { get; }
 
     /// <summary>
-    /// Called for each players items in the intake chamber of SCP-914 if the <see cref="Wrappers.Scp914.Mode"/> allows so.
+    /// Called for each players items in the intake chamber of SCP-914 if the <see cref="Scp914Room.Mode"/> allows so.
     /// </summary>
     /// <param name="setting">The <see cref="Scp914KnobSetting"/> used for this upgrade.</param>
     /// <param name="item">The <see cref="Item"/> to upgraded.</param>
@@ -32,7 +32,7 @@ public interface IScp914ItemProcessor
     public Scp914Result UpgradeItem(Scp914KnobSetting setting, Item item);
 
     /// <summary>
-    /// Called for each pickup in the intake chamber if the <see cref="Wrappers.Scp914.Mode"/> allows so.
+    /// Called for each pickup in the intake chamber if the <see cref="Scp914Room.Mode"/> allows so.
     /// </summary>
     /// <remarks>
     /// Add <see cref="MoveVector"/> to the pickups world position to move pickup from the input chamber to the output.
