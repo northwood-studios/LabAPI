@@ -12,15 +12,15 @@ namespace LabApi.Features.Wrappers;
 /// <summary>
 /// The wrapper over the <see cref="RoomIdentifier"/> that represents the pocket dimension.
 /// </summary>
-public class PocketDimension : Room
+public class PocketDimensionRoom : Room
 {
     /// <summary>
-    /// Gets the current <see cref="PocketDimension"/> instance.
+    /// Gets the current <see cref="PocketDimensionRoom"/> instance.
     /// </summary>
     /// <remarks>
-    /// May be null if the map has not been generated yet or was previously destroyed.
+    /// May be <see langword="null"/> if the map has not been generated yet or was previously destroyed.
     /// </remarks>
-    public static PocketDimension? Instance { get; private set; }
+    public static PocketDimensionRoom? Instance { get; private set; }
 
     /// <summary>
     /// A reference to all <see cref="PocketTeleport"/> instances currently in the game.
@@ -180,7 +180,7 @@ public class PocketDimension : Room
             Scp106PocketExitFinder.GetPosesForZone(zone);
         }
 
-        Scp106PocketExitFinder.PosesForZoneCache[zone] = Scp106PocketExitFinder.PosesForZoneCache[zone].Except(poses).ToArray();
+        Scp106PocketExitFinder.PosesForZoneCache[zone] = [.. Scp106PocketExitFinder.PosesForZoneCache[zone].Except(poses)];
     }
 
     /// <summary>
@@ -217,7 +217,7 @@ public class PocketDimension : Room
     /// An internal constructor to prevent external instantiation.
     /// </summary>
     /// <param name="room">The room identifier for the pocket dimension.</param>
-    internal PocketDimension(RoomIdentifier room)
+    internal PocketDimensionRoom(RoomIdentifier room)
         : base(room)
     {
         if (CanCache)

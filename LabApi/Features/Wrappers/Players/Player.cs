@@ -1218,6 +1218,15 @@ public class Player
     }
 
     /// <summary>
+    /// Gets or sets whether global intercom is enabled for the player.
+    /// </summary>
+    public bool IsGlobalIntercomEnabled
+    {
+        get => IntercomRoom.HasGlobalIntercom(this);
+        set => IntercomRoom.TrySetGlobalIntercom(this, value);
+    }
+
+    /// <summary>
     /// Gets or sets the player who disarmed this player.
     /// </summary>
     public Player? DisarmedBy

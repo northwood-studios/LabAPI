@@ -231,17 +231,14 @@ public class Room
             return new MultiLevelRoom(multiLevelRoom);
         }
 
-        if (roomIdentifier.Name == RoomName.Pocket)
+        return roomIdentifier.Name switch
         {
-            return new PocketDimension(roomIdentifier);
-        }
-
-        if (roomIdentifier.Name == RoomName.Lcz914)
-        {
-            return new Scp914(roomIdentifier);
-        }
-
-        return new Room(roomIdentifier);
+            RoomName.Pocket => new PocketDimensionRoom(roomIdentifier),
+            RoomName.Lcz914 => new Scp914Room(roomIdentifier),
+            RoomName.EzIntercom => new IntercomRoom(roomIdentifier),
+            RoomName.Lcz330 => new Scp330Room(roomIdentifier),
+            _ => new Room(roomIdentifier),
+        };
     }
 
     /// <summary>

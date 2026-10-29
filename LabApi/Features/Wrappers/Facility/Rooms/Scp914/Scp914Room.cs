@@ -14,15 +14,15 @@ namespace LabApi.Features.Wrappers;
 /// <summary>
 /// The wrapper over the <see cref="RoomIdentifier"/> that represents the SCP-914 room.
 /// </summary>
-public class Scp914 : Room
+public class Scp914Room : Room
 {
     /// <summary>
-    /// Gets the current <see cref="Scp914"/> instance.
+    /// Gets the current <see cref="Scp914Room"/> instance.
     /// </summary>
     /// <remarks>
     /// May be <see langword="null"/> if the map has not been generated yet or was previously destroyed.
     /// </remarks>
-    public static Scp914? Instance { get; private set; }
+    public static Scp914Room? Instance { get; private set; }
 
     /// <summary>
     /// Contains all <see cref="IScp914ItemProcessor"/> instances, accessible by their <see cref="ItemBase"/>.
@@ -331,8 +331,8 @@ public class Scp914 : Room
     /// <summary>
     /// An internal constructor to prevent external instantiation.
     /// </summary>
-    /// <param name="roomIdentifier">The room identifier for the pocket dimension.</param>
-    internal Scp914(RoomIdentifier roomIdentifier)
+    /// <param name="roomIdentifier">The room identifier for SCP-914.</param>
+    internal Scp914Room(RoomIdentifier roomIdentifier)
         : base(roomIdentifier)
     {
         if (CanCache)
