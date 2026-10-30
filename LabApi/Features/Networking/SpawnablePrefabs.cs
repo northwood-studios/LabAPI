@@ -200,6 +200,7 @@ public static class SpawnablePrefabs
             handler(accountedPrefabs);
         }
 
+#if DEBUG
         foreach (GameObject prefab in List.Except(accountedPrefabs))
         {
             if (!prefab.TryGetComponent(out NetworkIdentity identity))
@@ -209,5 +210,6 @@ public static class SpawnablePrefabs
 
             Log.InternalWarn($"Prefab '{prefab.name}' assetId '{identity.assetId}' with components [{string.Join(", ", prefab.GetComponents<Component>().Select(x => x.GetType().Name))}] was never registered by the LabAPI.");
         }
+#endif
     }
 }
