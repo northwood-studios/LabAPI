@@ -56,4 +56,14 @@ public static partial class Scp106Events
     /// Gets called when SCP-106 has teleported a player.
     /// </summary>
     public static LabEvent<Scp106TeleportedPlayerEvent> TeleportedPlayer = new();
+
+    /// <summary>
+    /// Gets called when SCP-106 is attacking a player.
+    /// </summary>
+    public static LabEvent<Scp106AttackingEventArgs> Attacking = new();
+
+    /// <summary>
+    /// Gets called after SCP-106 has attacked a player.
+    /// </summary>
+    public static LabEvent<Scp106AttackedEventArgs> Attacked = new();
 }
