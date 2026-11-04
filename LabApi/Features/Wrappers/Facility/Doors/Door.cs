@@ -171,6 +171,7 @@ public class Door
         DoorVariant.OnInstanceRemoved += OnRemoved;
 
         Register<Interactables.Interobjects.BreakableDoor>(x => new BreakableDoor(x));
+        Register<DiagonalCargoElevatorDoor>(x => new CargoElevatorDoor(x));
         Register<Interactables.Interobjects.ElevatorDoor>(x => new ElevatorDoor(x));
         Register<Timed173PryableDoor>(x => new Timed173Gate(x));
         Register<PryableDoor>(x => x.name.StartsWith("HCZ BulkDoor") ? new BulkheadDoor(x) : new Gate(x));
