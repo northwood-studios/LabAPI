@@ -30,7 +30,7 @@ public class Scp079LockingDownRoomEventArgs : EventArgs, IPlayerEvent, IRoomEven
     /// <summary>
     /// The affected room instance.
     /// </summary>
-    public Room Room { get; }
+    public Room Room { get; set; }
 
     /// <inheritdoc />
     public bool IsAllowed { get; set; }

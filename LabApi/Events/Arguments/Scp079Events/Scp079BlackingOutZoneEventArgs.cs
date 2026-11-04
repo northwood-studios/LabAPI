@@ -30,7 +30,7 @@ public class Scp079BlackingOutZoneEventArgs : EventArgs, IPlayerEvent, ICancella
     /// <summary>
     /// The affected <see cref="FacilityZone"/> type.
     /// </summary>
-    public FacilityZone Zone { get; }
+    public FacilityZone Zone { get; set; }
 
     /// <inheritdoc />
     public bool IsAllowed { get; set; }

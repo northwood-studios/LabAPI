@@ -30,7 +30,7 @@ public class Scp079LockingDoorEventArgs : EventArgs, IPlayerEvent, IDoorEvent, I
     /// <summary>
     /// The affected door instance.
     /// </summary>
-    public Door Door { get; }
+    public Door Door { get; set; }
 
     /// <inheritdoc />
     public bool IsAllowed { get; set; }

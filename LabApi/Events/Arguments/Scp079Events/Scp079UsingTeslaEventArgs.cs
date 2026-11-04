@@ -26,8 +26,10 @@ public class Scp079UsingTeslaEventArgs : EventArgs, IPlayerEvent, ITeslaEvent, I
     /// </summary>
     public Player Player { get; }
 
-    /// <inheritdoc />
-    public Tesla Tesla { get; }
+    /// <summary>
+    /// Gets or sets the <see cref="Features.Wrappers.Tesla"/> associated with the event.
+    /// </summary>
+    public Tesla Tesla { get; set; }
 
     /// <inheritdoc />
     public bool IsAllowed { get; set; }

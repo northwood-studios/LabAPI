@@ -10,7 +10,7 @@ public static partial class Scp079Events
     /// <summary>
     /// Gets called when SCP-079 is blacking out a room.
     /// </summary>
-    public static LabEvent<Scp079BlackingOutRoomEventsArgs> BlackingOutRoom = new();
+    public static LabEvent<Scp079BlackingOutRoomEventArgs> BlackingOutRoom = new();
 
     /// <summary>
     /// Gets called when SCP-079 has blacked out a room.
@@ -126,4 +126,64 @@ public static partial class Scp079Events
     /// Gets called when SCP-079 used ping ability.
     /// </summary>
     public static LabEvent<Scp079PingedEventArgs> Pinged = new();
+
+    /// <summary>
+    /// Gets called when SCP-079's auxiliary power is changing.
+    /// </summary>
+    public static LabEvent<Scp079AuxChangingEventArgs> AuxChanging = new();
+
+    /// <summary>
+    /// Gets called when SCP-079's auxiliary power has changed.
+    /// </summary>
+    public static LabEvent<Scp079AuxChangedEventArgs> AuxChanged = new();
+
+    /// <summary>
+    /// Gets called when SCP-079 is about to lose or regain signal from an SCP-2176 projectile.
+    /// </summary>
+    public static LabEvent<Scp079LostSignalChangingEventArgs> LostSignalChanging = new();
+
+    /// <summary>
+    /// Gets called when SCP-079 has lost or regained signal from an SCP-2176 projectile.
+    /// </summary>
+    public static LabEvent<Scp079LostSignalChangedEventArgs> LostSignalChanged = new();
+
+    /// <summary>
+    /// Gets called when SCP-079 toggles their map.
+    /// </summary>
+    public static LabEvent<Scp079MapToggledEventArgs> MapToggled = new();
+
+    /// <summary>
+    /// Gets called when SCP-079's nearest speaker changes upon switching cameras.
+    /// </summary>
+    public static LabEvent<Scp079SpeakerChangedEventArgs> SpeakerChanged = new();
+
+    /// <summary>
+    /// Gets called when the SCP-079 breach scanner countdown is restarted either by changing zone selection or the scan completing.
+    /// </summary>
+    public static LabEvent<Scp079ScanCountdownRestartedEventArgs> ScanCountdownRestarted = new();
+
+    /// <summary>
+    /// Gets called when SCP-079's breach scanner fails to find any targets.
+    /// </summary>
+    public static LabEvent<Scp079ScanFailedEventArgs> ScanFailed = new();
+
+    /// <summary>
+    /// Gets called when SCP-079's breach scanner begins scanning for targets after the countdown.
+    /// </summary>
+    public static LabEvent<Scp079ScanStartedEventArgs> ScanStarted = new();
+
+    /// <summary>
+    /// Gets called when SCP-079's breach scanner successfully finds a target.
+    /// </summary>
+    public static LabEvent<Scp079ScanSuccessfulEventArgs> ScanSuccessful = new();
+
+    /// <summary>
+    /// Gets called when SCP-079 selects/deselects a team for breach scanner.
+    /// </summary>
+    public static LabEvent<Scp079ScanTeamSelectedEventArgs> ScanTeamSelected = new();
+
+    /// <summary>
+    /// Gets called when SCP-079 selects/deselects a zone for breach scanner.
+    /// </summary>
+    public static LabEvent<Scp079ScanZoneSelectedEventArgs> ScanZoneSelected = new();
 }
