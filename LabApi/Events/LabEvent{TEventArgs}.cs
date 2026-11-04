@@ -1,6 +1,8 @@
 ﻿using LabApi.Features.Console;
 using LabApi.Loader.Features.Plugins.Enums;
+using NorthwoodLib.Pools;
 using System;
+using System.Collections.Generic;
 
 namespace LabApi.Events;
 
@@ -60,23 +62,26 @@ public class LabEvent<TEventArgs> : LabEvent
     /// <param name="args">The event arg instance.</param>
     public void Invoke(TEventArgs args)
     {
-        foreach (var kvPairs in SortedHandlers)
+        List<Delegate> handlers = ListPool<Delegate>.Shared.Rent();
+
+        GetSortedHandlers(handlers);
+
+        foreach (Delegate del in handlers)
         {
-            foreach (Delegate del in kvPairs.Value)
+            try
             {
-                try
+                // We invoke the subscriber as a lab event handler.
+                if (del is LabEventHandler<TEventArgs> handler)
                 {
-                    // We invoke the subscriber as a lab event handler.
-                    if (del is LabEventHandler<TEventArgs> handler)
-                    {
-                        handler.Invoke(args);
-                    }
-                }
-                catch (Exception e)
-                {
-                    Logger.Error(FormatErrorMessage(del, e));
+                    handler.Invoke(args);
                 }
             }
+            catch (Exception e)
+            {
+                Logger.Error(FormatErrorMessage(del, e));
+            }
         }
+
+        ListPool<Delegate>.Shared.Return(handlers);
     }
 }
