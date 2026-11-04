@@ -131,8 +131,8 @@ public class ThrowableItem : Item
     /// </summary>
     public Vector3 FullThrowRelativePosition
     {
-        get => Base.FullThrowSettings.StartTorque;
-        set => Base.FullThrowSettings.StartTorque = value;
+        get => Base.FullThrowSettings.RelativePosition;
+        set => Base.FullThrowSettings.RelativePosition = value;
     }
 
     /// <summary>
