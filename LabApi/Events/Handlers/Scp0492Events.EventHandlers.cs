@@ -26,4 +26,9 @@ public static partial class Scp0492Events
     /// Gets called when SCP-049-2 consumed a corpse.
     /// </summary>
     public static LabEvent<Scp0492ConsumedCorpseEventArgs> ConsumedCorpse = new();
+
+    /// <summary>
+    /// Gets called when SCP-049-2 begins or stops looking at targets.
+    /// </summary>
+    public static LabEvent<Scp0492StareTimeUpdatedEventArgs> StareTimeUpdated = new();
 }
