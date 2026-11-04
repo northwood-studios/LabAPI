@@ -891,7 +891,7 @@ internal class MyCustomEventsHandler : CustomEventsHandler
         Logger.Info($"{nameof(OnScp0492ConsumedCorpse)} triggered by {ev.Player.UserId}");
     }
 
-    public override void OnScp079BlackingOutRoom(Scp079BlackingOutRoomEventsArgs ev)
+    public override void OnScp079BlackingOutRoom(Scp079BlackingOutRoomEventArgs ev)
     {
         Logger.Info($"{nameof(OnScp079BlackingOutRoom)} triggered by {ev.Player.UserId}");
     }

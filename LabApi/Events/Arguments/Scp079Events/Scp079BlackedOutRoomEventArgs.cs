@@ -1,6 +1,5 @@
 ﻿using LabApi.Events.Arguments.Interfaces;
 using LabApi.Features.Wrappers;
-using MapGeneration;
 using System;
 
 namespace LabApi.Events.Arguments.Scp079Events;
@@ -14,11 +13,11 @@ public class Scp079BlackedOutRoomEventArgs : EventArgs, IPlayerEvent, IRoomEvent
     /// Initializes a new instance of the <see cref="Scp079BlackedOutRoomEventArgs"/> class.
     /// </summary>
     /// <param name="hub">The SCP-079 player instance.</param>
-    /// <param name="room">The affected room instance.</param>
-    public Scp079BlackedOutRoomEventArgs(ReferenceHub hub, RoomIdentifier room)
+    /// <param name="lightController">The affected light controller.</param>
+    public Scp079BlackedOutRoomEventArgs(ReferenceHub hub, RoomLightController lightController)
     {
         Player = Player.Get(hub);
-        Room = Room.Get(room);
+        LightsController = LightsController.Get(lightController);
     }
 
     /// <summary>
@@ -27,7 +26,12 @@ public class Scp079BlackedOutRoomEventArgs : EventArgs, IPlayerEvent, IRoomEvent
     public Player Player { get; }
 
     /// <summary>
-    /// The affected room instance.
+    /// The affected light controller.
     /// </summary>
-    public Room Room { get; }
+    public LightsController LightsController { get; }
+
+    /// <summary>
+    /// The affected room instance, based on <see cref="LightsController"/>.
+    /// </summary>
+    public Room Room => LightsController.Room;
 }
