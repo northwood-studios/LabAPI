@@ -1,6 +1,7 @@
 ﻿using LabApi.Events.Attributes;
 using LabApi.Features.Console;
 using LabApi.Loader.Features.Plugins.Enums;
+using NorthwoodLib.Pools;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -72,24 +73,27 @@ public class LabEvent
     /// </summary>
     public void Invoke()
     {
-        foreach (var kvPairs in SortedHandlers)
+        List<Delegate> handlers = ListPool<Delegate>.Shared.Rent();
+
+        GetSortedHandlers(handlers);
+
+        foreach (Delegate del in handlers)
         {
-            foreach (Delegate del in kvPairs.Value)
+            try
             {
-                try
+                // We invoke the subscriber as a lab event handler.
+                if (del is LabEventHandler handler)
                 {
-                    // We invoke the subscriber as a lab event handler.
-                    if (del is LabEventHandler handler)
-                    {
-                        handler.Invoke();
-                    }
-                }
-                catch (Exception e)
-                {
-                    Logger.Error(FormatErrorMessage(del, e));
+                    handler.Invoke();
                 }
             }
+            catch (Exception e)
+            {
+                Logger.Error(FormatErrorMessage(del, e));
+            }
         }
+
+        ListPool<Delegate>.Shared.Return(handlers);
     }
 
     /// <summary>
@@ -117,11 +121,20 @@ public class LabEvent
         // Get the priority by the event and remove it.
         LoadPriority priority = GetPriority(handler);
         SortedHandlers[priority].Remove(handler);
+    }
 
-        // If handle empty remove the priority too.
-        if (SortedHandlers[priority].Count == 0)
+    /// <summary>
+    /// Flattens all handlers into a single <see cref="List{T}"/>.
+    /// </summary>
+    /// <param name="list">The list to sort handlers into.</param>
+    protected void GetSortedHandlers(List<Delegate> list)
+    {
+        foreach ((_, List<Delegate>? original) in SortedHandlers)
         {
-            SortedHandlers.Remove(priority);
+            foreach (Delegate del in original)
+            {
+                list.Add(del);
+            }
         }
     }
 }
