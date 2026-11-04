@@ -193,9 +193,20 @@ public class Elevator
     public int CurrentDestinationLevel => Base.DestinationLevel;
 
     /// <summary>
-    /// Gets the destination this elevator will head towards once activated.
+    /// Gets the destination door this elevator will head towards once activated.
     /// </summary>
-    public ElevatorDoor NextDestination => ElevatorDoor.Get(Base.NextDestinationDoor);
+    public ElevatorDoor? NextDestination
+    {
+        get
+        {
+            if (Base.TryGetDoorAtLevel(NextDestinationLevel, out var elevatorDoor))
+            {
+                return ElevatorDoor.Get(elevatorDoor);
+            }
+
+            return null;
+        }
+    }
 
     /// <summary>
     /// Gets the destination floor index this elevator will head towards once activated.
