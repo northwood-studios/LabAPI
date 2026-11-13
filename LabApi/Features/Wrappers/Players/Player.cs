@@ -713,7 +713,7 @@ public class Player
     /// <summary>
     /// Gets the player's previous role if they had any.
     /// </summary>
-    public RoleTypeId? LastRole => ReferenceHub.roleManager.PreviousRoleId;
+    public RoleTypeId? LastRole => ReferenceHub.roleManager.PreviousRoleFootprint.HasValue ? ReferenceHub.roleManager.PreviousRoleFootprint.Value.Role : null;
 
     /// <summary>
     /// Gets the player's current <see cref="PlayerRoleBase"/>.
