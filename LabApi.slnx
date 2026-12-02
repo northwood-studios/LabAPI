@@ -7,6 +7,9 @@
     <Project Path="LabApi.Examples/Commands/CommandsPlugin/CommandsPlugin.csproj" />
     <Project Path="LabApi.Examples/Commands/CommandsPlugin2/CommandsPlugin2.csproj" />
   </Folder>
+  <Folder Name="/Examples/DisplayKit/">
+    <Project Path="LabApi.Examples/DisplayKit/DisplayKitExamples/DisplayKitExamples.csproj" />
+  </Folder>
   <Folder Name="/Examples/HelloWorld/">
     <Project Path="LabApi.Examples/HelloWorld/HelloWorldPlugin-Custom/HelloWorldPlugin-Custom.csproj" />
     <Project Path="LabApi.Examples/HelloWorld/HelloWorldPlugin-Legacy/HelloWorldPlugin-Legacy.csproj" />

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Margin>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.MarginTop"/>, <see cref="P:DisplayKit.Data.SpacingData.MarginRight"/>, <see cref="P:DisplayKit.Data.SpacingData.MarginBottom"/> and <see cref="P:DisplayKit.Data.SpacingData.MarginLeft"/> properties.</summary>
+        <param name="uniform">Space reserved for all edges of the margin during the layout phase.</param>
+        <param name="topAndBottom">Space reserved for the top and bottom edges of the margin during the layout phase.</param>
+        <param name="leftAndRight">Space reserved for the left and right edges of the margin during the layout phase.</param>
+        <Top>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.MarginTop"/> property.</summary>
+            <param name="top">Space reserved for the top edge of the margin during the layout phase.</param>
+        </Top>
+        <Right>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.MarginRight"/> property.</summary>
+            <param name="right">Space reserved for the right edge of the margin during the layout phase.</param>
+        </Right>
+        <Bottom>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.MarginBottom"/> property.</summary>
+            <param name="bottom">Space reserved for the bottom edge of the margin during the layout phase.</param>
+        </Bottom>
+        <Left>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.MarginLeft"/> property.</summary>
+            <param name="left">Space reserved for the left edge of the margin during the layout phase.</param>
+        </Left>
+    </Margin>
+    <Padding>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.PaddingTop"/>, <see cref="P:DisplayKit.Data.SpacingData.PaddingRight"/>, <see cref="P:DisplayKit.Data.SpacingData.PaddingBottom"/> and <see cref="P:DisplayKit.Data.SpacingData.PaddingLeft"/> properties.</summary>
+        <param name="uniform">Space reserved for all edges of the padding during the layout phase.</param>
+        <param name="topAndBottom">Space reserved for the top and bottom edges of the padding during the layout phase.</param>
+        <param name="leftAndRight">Space reserved for the left and right edges of the padding during the layout phase.</param>
+        <Top>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.PaddingTop"/> property.</summary>
+            <param name="top">Space reserved for the top edge of the padding during the layout phase.</param>
+        </Top>
+        <Right>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.PaddingRight"/> property.</summary>
+            <param name="right">Space reserved for the right edge of the padding during the layout phase.</param>
+        </Right>
+        <Bottom>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.PaddingBottom"/> property.</summary>
+            <param name="bottom">Space reserved for the bottom edge of the padding during the layout phase.</param>
+        </Bottom>
+        <Left>
+            <summary>Sets the <see cref="P:DisplayKit.Data.SpacingData.PaddingLeft"/> property.</summary>
+            <param name="left">Space reserved for the left edge of the padding during the layout phase.</param>
+        </Left>
+    </Padding>
+    <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-USS-SupportedProperties.html#box-model">USS Box Model</seealso>
+    <returns>The <see cref="T:DisplayKit.Data.SizeData"/> object itself.</returns>
+</doc>

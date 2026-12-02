@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Width>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SizeData.Width"/> property.</summary>
+        <param name="width">Fixed width of an element for the layout.</param>
+    </Width>
+    <Height>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SizeData.Height"/> property.</summary>
+        <param name="height">Fixed height of an element for the layout.</param>
+    </Height>
+    <MinWidth>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SizeData.MinWidth"/> property.</summary>
+        <param name="minWidth">Minimum width for an element, when it is flexible or measures its own size.</param>
+    </MinWidth>
+    <MaxWidth>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SizeData.MaxWidth"/> property.</summary>
+        <param name="maxWidth">Maximum width for an element, when it is flexible or measures its own size.</param>
+    </MaxWidth>
+    <MinHeight>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SizeData.MinHeight"/> property.</summary>
+        <param name="minHeight">Minimum height for an element, when it is flexible or measures its own size.</param>
+    </MinHeight>
+    <MaxHeight>
+        <summary>Sets the <see cref="P:DisplayKit.Data.SizeData.MaxHeight"/> property.</summary>
+        <param name="maxHeight">Maximum height for an element, when it is flexible or measures its own size.</param>
+    </MaxHeight>
+    <returns>The <see cref="T:DisplayKit.Data.SizeData"/> object itself.</returns>
+    <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-LayoutEngine.html">Layout Engine</seealso>
+</doc>

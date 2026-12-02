@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Basis>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Basis"/> property.</summary>
+        <param name="basis">Initial main size of a flex item, on the main flex axis. The final layout might be smaller or larger, according to the flex directioning and growing determined by the other flex properties.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-basis">flex-basis CSS property</seealso>
+    </Basis>
+    <Shrink>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Direction"/> property.</summary>
+        <param name="shrink">Specifies how the item will shrink relative to the rest of the flexible items inside the same container.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction">flex-direction CSS property</seealso>
+    </Shrink>
+    <Grow>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Grow"/> property.</summary>
+        <param name="grow">Specifies how the item will grow relative to the rest of the flexible items inside the same container.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-grow">flex-grow CSS property</seealso>
+    </Grow>
+    <Direction>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Direction"/> property.</summary>
+        <param name="direction">Direction of the main axis to layout children in a container.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction">flex-direction CSS property</seealso>
+    </Direction>
+    <Row>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Direction"/> property to <see cref="F:UnityEngine.UIElements.FlexDirection.Row"/>.</summary>
+    </Row>
+    <RowReverse>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Direction"/> property to <see cref="F:UnityEngine.UIElements.FlexDirection.RowReverse"/>.</summary>
+    </RowReverse>
+    <Column>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Direction"/> property to <see cref="F:UnityEngine.UIElements.FlexDirection.Column"/>.</summary>
+    </Column>
+    <ColumnReverse>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Direction"/> property to <see cref="F:UnityEngine.UIElements.FlexDirection.ColumnReverse"/>.</summary>
+    </ColumnReverse>
+    <Wrap>
+        <summary>Sets the <see cref="P:DisplayKit.Data.FlexData.Wrap"/> property.</summary>
+        <param name="wrap">Placement of children over multiple lines if not enough space is available in this container.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-wrap">flex-wrap CSS property</seealso>
+    </Wrap>
+    <FillContainer>
+        <summary>Sets <see cref="P:DisplayKit.Data.FlexData.Shrink"/> to 0 and <see cref="P:DisplayKit.Data.FlexData.Grow"/> to 1. Makes the element fill the remaining space in its parent.</summary>
+    </FillContainer>
+    <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-USS-SupportedProperties.html#flex-layout">USS Flex Layout</seealso>
+    <returns>The <see cref="T:DisplayKit.Data.FlexData"/> object itself.</returns>
+</doc>

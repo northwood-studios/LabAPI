@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Translate>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TransformData.Translate"/> property.</summary>
+        <param name="x">Translation on the X axis.</param>
+        <param name="y">Translation on the Y axis.</param>
+    </Translate>
+    <TranslateX>
+        <summary>Sets the translation on the X axis.</summary>
+        <remarks>Translation on the Y axis is unchanged.</remarks>
+    </TranslateX>
+    <TranslateY>
+        <summary>Sets the translation on the Y axis.</summary>
+        <remarks>Translation on the X axis is unchanged.</remarks>
+    </TranslateY>
+    <Scale>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TransformData.Scale"/> property.</summary>
+        <param name="scale">A scaling transformation.</param>
+        <param name="scalar">Scale multiplier on all axes.</param>
+        <param name="x">Scale multiplier on the X axis.</param>
+        <param name="y">Scale multiplier on the Y axis.</param>
+        <param name="z">Scale multiplier on the Z axis.</param>
+    </Scale>
+    <ScaleX>
+        <summary>Sets the scale multiplier on the X axis.</summary>
+        <remarks>Scale on the Y and Z axes are unchanged.</remarks>
+    </ScaleX>
+    <ScaleY>
+        <summary>Sets the scale multiplier on the Y axis.</summary>
+        <remarks>Scale on the X and Z axes are unchanged.</remarks>
+    </ScaleY>
+    <Rotate>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TransformData.Rotate"/> property.</summary>
+        <param name="angle">The angle applied by the rotation. Positive values represent clockwise rotation and negative values represent counterclockwise rotation.</param>
+    </Rotate>
+    <Origin>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TransformData.TransformOrigin"/> property.</summary>
+        <param name="origin">Represents the point of origin where the transformations (Scale, Translate, and Rotate) are applied.</param>
+        <param name="x">The X component of the point of origin where the transformations are applied.</param>
+        <param name="y">The Y component of the point of origin where the transformations are applied.</param>
+    </Origin>
+    <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-Transform.html">USS Transform</seealso>
+    <returns>The <see cref="T:DisplayKit.Data.TransformData"/> object itself.</returns>
+</doc>
