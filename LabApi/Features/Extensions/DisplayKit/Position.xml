@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Absolute>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Position"/> property to <see cref="F:UnityEngine.UIElements.Position.Absolute"/>.</summary>
+    </Absolute>
+    <Relative>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Position"/> property to <see cref="F:UnityEngine.UIElements.Position.Relative"/>.</summary>
+    </Relative>
+    <Top>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Top"/> property.</summary>
+        <param name="top">Top distance from the element's box during layout.</param>
+    </Top>
+    <Right>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Right"/> property.</summary>
+        <param name="right">Right distance from the element's box during layout.</param>
+    </Right>
+    <Bottom>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Bottom"/> property.</summary>
+        <param name="bottom">Bottom distance from the element's box during layout.</param>
+    </Bottom>
+    <Left>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Left"/> property.</summary>
+        <param name="left">Left distance from the element's box during layout.</param>
+    </Left>
+    <TopLeft>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Top"/> and <see cref="P:DisplayKit.Data.PositionData.Left"/> properties.</summary>
+        <remarks><see cref="P:DisplayKit.Data.PositionData.Right"/> and <see cref="P:DisplayKit.Data.PositionData.Bottom"/> are unchanged.</remarks>
+    </TopLeft>
+    <TopRight>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Top"/> and <see cref="P:DisplayKit.Data.PositionData.Right"/> properties.</summary>
+        <remarks><see cref="P:DisplayKit.Data.PositionData.Left"/> and <see cref="P:DisplayKit.Data.PositionData.Bottom"/> are unchanged.</remarks>
+    </TopRight>
+    <BottomRight>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Bottom"/> and <see cref="P:DisplayKit.Data.PositionData.Right"/> properties.</summary>
+        <remarks><see cref="P:DisplayKit.Data.PositionData.Top"/> and <see cref="P:DisplayKit.Data.PositionData.Left"/> are unchanged.</remarks>
+    </BottomRight>
+    <BottomLeft>
+        <summary>Sets the <see cref="P:DisplayKit.Data.PositionData.Bottom"/> and <see cref="P:DisplayKit.Data.PositionData.Left"/> properties.</summary>
+        <remarks><see cref="P:DisplayKit.Data.PositionData.Right"/> and <see cref="P:DisplayKit.Data.PositionData.Top"/> are unchanged.</remarks>
+    </BottomLeft>
+    <returns>The <see cref="T:DisplayKit.Data.PositionData"/> object itself.</returns>
+    <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-LayoutEngine.html">Layout Engine</seealso>
+</doc>

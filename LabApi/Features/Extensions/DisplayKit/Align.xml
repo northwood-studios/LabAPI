@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <CenterChildren>
+        <summary>Specifies that the element (if it's a flex container) should position its children in the center on both axes.</summary>
+    </CenterChildren>
+    <Justify>
+        <summary>Sets the <see cref="P:DisplayKit.Data.AlignData.JustifyContent"/> property.</summary>
+        <param name="justify">Justification of children on the main axis of this container.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-content">justify-content CSS property</seealso>
+    </Justify>
+    <AlignItems>
+        <summary>Sets the <see cref="P:DisplayKit.Data.AlignData.AlignItems"/> property.</summary>
+        <param name="align">Alignment of children on the cross axis of this container.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-items">align-items CSS property</seealso>
+    </AlignItems>
+    <AlignContent>
+        <summary>Sets the <see cref="P:DisplayKit.Data.AlignData.AlignContent"/> property.</summary>
+        <param name="align">Alignment of the whole area of children on the cross axis if they span over multiple lines in this container.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-content">align-content CSS property</seealso>
+    </AlignContent>
+    <AlignSelf>
+        <summary>Sets the <see cref="P:DisplayKit.Data.AlignData.AlignSelf"/> property.</summary>
+        <param name="align">Similar to <see cref="P:DisplayKit.Data.AlignData.AlignItems"/>, but only for this specific element. Specifies the alignment of this element in its parent.</param>
+        <seealso href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-self">align-self CSS property</seealso>
+    </AlignSelf>
+    <returns>The <see cref="T:DisplayKit.Data.AlignData"/> object itself.</returns>
+</doc>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Color>
+        <HTML>
+            <summary>Sets the border colors if the provided color is valid.</summary>
+            <param name="htmlString">The <see href="https://docs.unity3d.com/ScriptReference/ColorUtility.TryParseHtmlString.html">HTML representation</see> of the color to set on all sides.</param>
+        </HTML>
+        <summary>Sets the border colors.</summary>
+        <param name="uniformColor">The color to set on all sides.</param>
+        <param name="top">The color on the top side of the border.</param>
+        <param name="right">The color on the right side of the border.</param>
+        <param name="bottom">The color on the bottom side of the border.</param>
+        <param name="left">The color on the left side of the border.</param>
+        <param name="topAndBottom">The color on the top and bottom sides of the border.</param>
+        <param name="leftAndRight">The color on the left and right sides of the border.</param>
+        <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-USS-SupportedProperties.html#border-color">USS Border Color</seealso>
+    </Color>
+    <Width>
+        <summary>Sets the border widths, measured in pixels.</summary>
+        <param name="uniformWidth">The width to set on all sides.</param>
+        <param name="top">The width on the top side of the border.</param>
+        <param name="right">The width on the right side of the border.</param>
+        <param name="bottom">The width on the bottom side of the border.</param>
+        <param name="left">The width on the left side of the border.</param>
+        <param name="topAndBottom">The width on the top and bottom sides of the border.</param>
+        <param name="leftAndRight">The width on the left and right sides of the border.</param>
+        <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-USS-SupportedProperties.html#box-model">USS Borders</seealso>
+    </Width>
+    <Radius>
+        <summary>Sets the border radii (rounded corners).</summary>
+        <param name="uniform">The border radius to set for all corners.</param>
+        <param name="topLeft">The radius for the top-left corner of the border.</param>
+        <param name="topRight">The radius for the top-right corner of the border.</param>
+        <param name="bottomRight">The radius for the bottom-right corner of the border.</param>
+        <param name="bottomLeft">The radius for the bottom-left corner of the border.</param>
+        <param name="topLeftAndBottomRight">The radius for the top-left and bottom-right corners of the border.</param>
+        <param name="topRightAndBottomLeft">The radius for the top-right and bottom-left corners of the border.</param>
+        <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-USS-SupportedProperties.html#drawing-borders">USS Border Radius</seealso>
+    </Radius>
+    <Top>
+        <summary>Sets the top side of the border.</summary>
+        <param name="width">The width on the top side of the border.</param>
+        <param name="color">The color on the top side of the border.</param>
+    </Top>
+    <Right>
+        <summary>Sets the right side of the border.</summary>
+        <param name="width">The width on the right side of the border.</param>
+        <param name="color">The color on the right side of the border.</param>
+    </Right>
+    <Bottom>
+        <summary>Sets the bottom side of the border.</summary>
+        <param name="width">The width on the bottom side of the border.</param>
+        <param name="color">The color on the bottom side of the border.</param>
+    </Bottom>
+    <Left>
+        <summary>Sets the left side of the border.</summary>
+        <param name="width">The width on the left side of the border.</param>
+        <param name="color">The color on the left side of the border.</param>
+    </Left>
+    <returns>The <see cref="T:DisplayKit.Data.BorderData"/> object itself.</returns>
+</doc>

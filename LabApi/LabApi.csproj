@@ -66,6 +66,8 @@
 		<Reference Include="UnityEngine.CoreModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.CoreModule.dll" Private="false" />
 		<Reference Include="UnityEngine.PhysicsModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.PhysicsModule.dll" Private="false" />
 		<Reference Include="UnityEngine.AudioModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.AudioModule.dll" Private="false" />
+		<Reference Include="UnityEngine.UIElementsModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.UIElementsModule.dll" />
+		<Reference Include="UnityEngine.TextRenderingModule" HintPath="$(UNITY_REFERENCES)\UnityEngine.TextRenderingModule.dll" />
 		<Reference Include="mscorlib" HintPath="$(UNITY_REFERENCES)\mscorlib.dll" />
 		<Reference Include="System" HintPath="$(UNITY_REFERENCES)\System.dll" />
 		<Reference Include="System.Core" HintPath="$(UNITY_REFERENCES)\System.Core.dll" />

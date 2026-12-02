@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Font>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.Font"/> property.</summary>
+        <param name="font">Type of the font to draw the element's text with.</param>
+    </Font>
+    <Style>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.FontStyle"/> property.</summary>
+        <param name="style">Font style and weight (normal, bold, italic) to draw the element's text with.</param>
+    </Style>
+    <Align>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.Align"/> property.</summary>
+        <param name="anchor">Horizontal and vertical text alignment in the element's box.</param>
+    </Align>
+    <Center>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.Align"/> property to <see cref="F:UnityEngine.TextAnchor.MiddleCenter"/>.</summary>
+    </Center>
+    <Wrap>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.Wrap"/> property.</summary>
+        <param name="whiteSpace">Word wrap over multiple lines if not enough space is available to draw the text of an element.</param>
+    </Wrap>
+    <Overflow>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.Overflow"/> property.</summary>
+        <param name="overflow">The element's text overflow mode.</param>
+    </Overflow>
+    <FontSize>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.FontSize"/> property.</summary>
+        <param name="size">Font size to draw the element's text, specified in point size.</param>
+    </FontSize>
+    <LetterSpacing>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.LetterSpacing"/> property.</summary>
+        <param name="spacing">Increases or decreases the space between characters.</param>
+    </LetterSpacing>
+    <WordSpacing>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.WordSpacing"/> property.</summary>
+        <param name="spacing">Increases or decreases the space between words.</param>
+    </WordSpacing>
+    <ParagraphSpacing>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.ParagraphSpacing"/> property.</summary>
+        <param name="spacing">Increases or decreases the space between paragraphs.</param>
+    </ParagraphSpacing>
+    <Color>
+        <HTML>
+            <summary>Sets the color of text in the element if the provided color is valid.</summary>
+            <param name="htmlString">The <see href="https://docs.unity3d.com/ScriptReference/ColorUtility.TryParseHtmlString.html">HTML representation</see> of the text color to set.</param>
+        </HTML>
+        <summary>Sets the color of text in the element.</summary>
+        <param name="color">Color to use when drawing the text of an element.</param>
+    </Color>
+    <OutlineWidth>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.OutlineWidth"/> property.</summary>
+        <param name="width">Outline width of the text.</param>
+    </OutlineWidth>
+    <OutlineColor>
+        <HTML>
+            <summary>Sets the outline color of text in the element if the provided color is valid.</summary>
+            <param name="htmlString">The <see href="https://docs.unity3d.com/ScriptReference/ColorUtility.TryParseHtmlString.html">HTML representation</see> of the outline color to set.</param>
+        </HTML>
+        <summary>Sets the outline color of text in the element.</summary>
+        <param name="color">Outline color of the text.</param>
+        <remarks><see cref="P:DisplayKit.Data.TextData.OutlineWidth"/> must be set for the outline to be visible.</remarks>
+    </OutlineColor>
+    <Shadow>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.TextShadow"/> property.</summary>
+        <param name="shadow">Drop shadow of the text.</param>
+    </Shadow>
+    <ShadowParams>
+        <summary>Sets the <see cref="P:DisplayKit.Data.TextData.TextShadow"/> property.</summary>
+        <param name="color">The color of the shadow.</param>
+        <param name="offsetVector">The offset of the shadow.</param>
+        <param name="blurRadius">The blur radius of the shadow.</param>
+    </ShadowParams>
+    <ShadowColor>
+        <HTML>
+            <summary>Sets the drop shadow color of text in the element if the provided color is valid.</summary>
+            <param name="htmlString">The <see href="https://docs.unity3d.com/ScriptReference/ColorUtility.TryParseHtmlString.html">HTML representation</see> of the shadow color to set.</param>
+        </HTML>
+        <summary>Sets the drop shadow color of text in the element.</summary>
+        <param name="color">The color of the shadow.</param>
+        <remarks>Blur radius and/or offset must be set for the shadow to be visible.</remarks>
+    </ShadowColor>
+    <ShadowOffset>
+        <summary>Sets the drop shadow offset of text in the element.</summary>
+        <param name="offset">Offset on both axes.</param>
+        <param name="offsetX">Offset on the X axis.</param>
+        <param name="offsetY">Offset on the Y axis.</param>
+    </ShadowOffset>
+    <ShadowBlur>
+        <summary>Sets the drop shadow blur radius of text in the element.</summary>
+        <param name="radius">The blur radius of the shadow.</param>
+    </ShadowBlur>
+    <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-text-effects.html">USS Text Effects</seealso>
+    <returns>The <see cref="T:DisplayKit.Data.TextData"/> object itself.</returns>
+</doc>

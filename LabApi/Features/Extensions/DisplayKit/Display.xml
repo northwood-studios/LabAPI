@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <Opacity>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Opacity"/> property.</summary>
+        <param name="opacity">Specifies the transparency of an element and of its children.</param>
+    </Opacity>
+    <Display>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Display"/> property.</summary>
+        <param name="display">Defines how an element is displayed in the layout.</param>
+        <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-USS-SupportedProperties.html#appearance">USS Appearance</seealso>
+        <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-USS-SupportedProperties.html#flex-layout">USS Flex Layout</seealso>
+    </Display>
+    <Visibility>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Visibility"/> property.</summary>
+        <param name="visibility">Specifies whether an element is visible.</param>
+    </Visibility>
+    <Overflow>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Overflow"/> property.</summary>
+        <param name="overflow">How a container behaves if its content overflows its own box.</param>
+    </Overflow>
+    <Flex>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Display"/> property to <see cref="F:UnityEngine.UIElements.DisplayStyle.Flex" />, including the element in the layout.</summary>
+    </Flex>
+    <None>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Display"/> property to <see cref="F:UnityEngine.UIElements.DisplayStyle.None" />, removing the element from the layout.</summary>
+    </None>
+    <Show>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Visibility"/> property to <see cref="F:UnityEngine.UIElements.Visibility.Visible" />.</summary>
+    </Show>
+    <Hide>
+        <summary>Sets the <see cref="P:DisplayKit.Data.DisplayData.Visibility"/> property to <see cref="F:UnityEngine.UIElements.Visibility.Hidden" />.</summary>
+    </Hide>
+    <seealso href="https://docs.unity3d.com/6000.4/Documentation/Manual/UIE-best-practices-for-managing-elements.html#different-approaches-to-hiding-an-element">Hiding elements</seealso>
+    <returns>The <see cref="T:DisplayKit.Data.DisplayData"/> object itself.</returns>
+</doc>
