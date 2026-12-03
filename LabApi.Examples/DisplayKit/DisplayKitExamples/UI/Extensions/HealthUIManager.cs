@@ -67,10 +67,13 @@ public class HealthUIManager : CustomEventsHandler, IDisposable
     /// <inheritdoc />
     public override void OnPlayerLeft(PlayerLeftEventArgs ev)
     {
-        if (_playerHealths.Remove(ev.Player, out PlayerHealthUI ui))
+        if (!_playerHealths.TryGetValue(ev.Player, out PlayerHealthUI ui))
         {
-            ui.Dispose();
+            return;
         }
+
+        ui.Dispose();
+        _playerHealths.Remove(ev.Player);
     }
 
     private void Register(Player player)
