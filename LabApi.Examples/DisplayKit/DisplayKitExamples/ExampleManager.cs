@@ -27,21 +27,22 @@ public static class ExampleManager
 
     public static bool Disable(ExampleName name)
     {
-        if (!Examples.Remove(name, out CustomEventsHandler? example))
+        if (!Examples.TryGetValue(name, out CustomEventsHandler? example))
         {
             return false;
         }
 
         DisableInternal(example);
+        Examples.Remove(name);
         return true;
     }
 
     public static int ReloadActive()
     {
-        foreach ((ExampleName name, CustomEventsHandler? example) in Examples.ToArray())
+        foreach (KeyValuePair<ExampleName, CustomEventsHandler> kvp in Examples.ToArray())
         {
-            DisableInternal(example);
-            EnableInternal(name);
+            DisableInternal(kvp.Value);
+            EnableInternal(kvp.Key);
         }
 
         return Examples.Count;
