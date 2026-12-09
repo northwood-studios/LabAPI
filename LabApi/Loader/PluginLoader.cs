@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Security;
 using System.Text;
 
 namespace LabApi.Loader;
@@ -78,11 +79,28 @@ public static partial class PluginLoader
         // We register all the commands in LabAPI to avoid plugin command conflicts.
         CommandLoader.RegisterCommands();
 
+        // Loading failures are logged rather than thrown, because the server only continues starting up after this method returns.
         // We first load all the dependencies and store them in the dependencies list
-        LoadAllDependencies();
+        try
+        {
+            LoadAllDependencies();
+        }
+        catch (Exception e)
+        {
+            Logger.Error($"{LoggerPrefix} Failed to load the dependencies, continuing server startup");
+            Logger.Error(e);
+        }
 
         // Then we load all the plugins and enable them
-        LoadAllPlugins();
+        try
+        {
+            LoadAllPlugins();
+        }
+        catch (Exception e)
+        {
+            Logger.Error($"{LoggerPrefix} Failed to load the plugins, continuing server startup");
+            Logger.Error(e);
+        }
 
         // Resolve the server modded transparency flag
         ResolveTransparentlyModdedFlag();
@@ -114,7 +132,7 @@ public static partial class PluginLoader
 
             Directory.CreateDirectory(fullPath);
 
-            LoadDependencies(new DirectoryInfo(fullPath).GetFiles(DllSearchPattern, SearchOption.AllDirectories));
+            LoadDependencies(GetAssemblyFiles(new DirectoryInfo(fullPath)));
         }
     }
 
@@ -164,7 +182,7 @@ public static partial class PluginLoader
 
             if (Directory.Exists(fullPath))
             {
-                LoadPlugins(new DirectoryInfo(fullPath).GetFiles(DllSearchPattern, SearchOption.AllDirectories));
+                LoadPlugins(GetAssemblyFiles(new DirectoryInfo(fullPath)));
             }
         }
 
@@ -385,6 +403,42 @@ public static partial class PluginLoader
     private static string ResolvePath(string path)
     {
         return path.Replace("$port", Server.Port.ToString());
+    }
+
+    /// <summary>
+    /// Gets all the assembly files inside a directory and its subdirectories.
+    /// A directory that cannot be read is logged and skipped, so it doesn't prevent the other directories from loading.
+    /// </summary>
+    /// <param name="root">The directory to search.</param>
+    /// <returns>The same files as <see cref="DirectoryInfo.GetFiles(string, SearchOption)"/> with <see cref="SearchOption.AllDirectories"/>, minus those in unreadable directories.</returns>
+    private static List<FileInfo> GetAssemblyFiles(DirectoryInfo root)
+    {
+        List<FileInfo> files = [];
+        Stack<DirectoryInfo> directories = new();
+        directories.Push(root);
+
+        while (directories.Count > 0)
+        {
+            DirectoryInfo directory = directories.Pop();
+
+            try
+            {
+                files.AddRange(directory.GetFiles(DllSearchPattern, SearchOption.TopDirectoryOnly));
+
+                // Subdirectories are pushed in reverse so they are searched in their listed order.
+                DirectoryInfo[] subdirectories = directory.GetDirectories();
+                for (int i = subdirectories.Length - 1; i >= 0; i--)
+                {
+                    directories.Push(subdirectories[i]);
+                }
+            }
+            catch (Exception e) when (e is UnauthorizedAccessException or IOException or SecurityException)
+            {
+                Logger.Error($"{LoggerPrefix} Couldn't read the directory '{directory.FullName}', skipping it: {e.Message}");
+            }
+        }
+
+        return files;
     }
 
     private static void LogMissingDependencies(Assembly assembly)
