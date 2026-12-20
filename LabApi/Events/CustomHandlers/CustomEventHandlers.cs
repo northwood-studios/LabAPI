@@ -21,8 +21,7 @@ public abstract partial class CustomEventsHandler
     }
 
     /// <summary>
-    /// Gets called when an instance of this <see cref="CustomEventsHandler"/> is unregistered
-    /// in <see cref="CustomHandlersManager.UnregisterEventsHandler"/>.
+    /// Gets called when an instance of this <see cref="CustomEventsHandler"/> is unregistered in <see cref="CustomHandlersManager.UnregisterEventsHandler"/>.
     /// </summary>
     public virtual void OnEventHandlerUnregistered()
     {
