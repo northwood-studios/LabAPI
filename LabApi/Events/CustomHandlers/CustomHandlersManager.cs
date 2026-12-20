@@ -41,6 +41,9 @@ public static partial class CustomHandlersManager
 
         // And we clear the internal dictionary.
         handler.InternalEvents.Clear();
+
+        // And finally we call the custom unregister events
+        handler.OnEventHandlerUnregistered();
     }
 
     /// <summary>

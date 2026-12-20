@@ -72,6 +72,7 @@ public class EventSourceGenerator : IIncrementalGenerator
         registerEventsBuilder.AppendLine("{");
         registerEventsBuilder.AppendLine("    static partial void RegisterEvents<T>(T handler, Type handlerType) where T : CustomEventsHandler");
         registerEventsBuilder.AppendLine("    {");
+        registerEventsBuilder.AppendLine("        handler.OnEventHandlerRegistered();");
 
         foreach (IGrouping<string, (FieldDeclarationSyntax, string eventClass, string? eventArgsType, string eventName)> group in eventGroups)
         {
@@ -104,7 +105,7 @@ public class EventSourceGenerator : IIncrementalGenerator
             foreach ((FieldDeclarationSyntax syntax, _, string? eventArgsType, string eventName) in group)
             {
                 bool isObsolete = TryGetObsoleteAttribute(syntax, out string? obsoleteSyntax);
-                
+
                 if (isObsolete)
                 {
                     registerEventsBuilder.AppendLine(Core.DisableObsoleteWarning);
@@ -140,7 +141,7 @@ public class EventSourceGenerator : IIncrementalGenerator
 
                         customEventHandlerBuilder.Append("    ").AppendLine(obsoleteSyntax);
                     }
-                    
+
                     invokeEventsBuilder.AppendLine($"    public static void On{eventName}({eventArgsType} {Core.EventArgsName}) => {eventName}.Invoke({Core.EventArgsName});");
 
                     customEventHandlerBuilder.AppendLine($"    public virtual void On{trimmedEventType}{eventName}({eventArgsType} {Core.EventArgsName}) {{ }}");
@@ -153,7 +154,7 @@ public class EventSourceGenerator : IIncrementalGenerator
 
                         customEventHandlerBuilder.Append("    ").AppendLine(obsoleteSyntax);
                     }
-                    
+
                     invokeEventsBuilder.AppendLine($"    public static void On{eventName}() => {eventName}.Invoke();");
 
                     customEventHandlerBuilder.AppendLine($"    public virtual void On{trimmedEventType}{eventName}() {{ }}");
