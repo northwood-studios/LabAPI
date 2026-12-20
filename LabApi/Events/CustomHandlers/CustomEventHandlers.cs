@@ -14,8 +14,7 @@ public abstract partial class CustomEventsHandler
     internal Dictionary<LabEvent, Delegate> InternalEvents { get; } = [];
 
     /// <summary>
-    /// Gets called when an instance of this <see cref="CustomEventsHandler"/> is registered
-    /// in <see cref="CustomHandlersManager.RegisterEventsHandler"/>.
+    /// Gets called when an instance of this <see cref="CustomEventsHandler"/> is registered in <see cref="CustomHandlersManager.RegisterEventsHandler"/>.
     /// </summary>
     public virtual void OnEventHandlerRegistered()
     {
